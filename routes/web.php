@@ -40,6 +40,9 @@ Route::get('/house', function () {
     return view('house');
 });
 
+Route::get('/restaurant', function () {
+    return view('restaurant');
+});
 
 Route::get('/events/wedding', function () {
     return view('wedding');

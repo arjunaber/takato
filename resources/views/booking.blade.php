@@ -190,7 +190,13 @@
                     class="bg-white p-6 rounded-xl shadow-lg border border-[var(--color-tertiary-accent)] sticky top-32">
                     <h3 class="font-serif text-2xl font-bold mb-6 text-[var(--color-primary-dark)]">Reservation Details
                     </h3>
-
+                    <div class="mb-6">
+                        <label for="guest_name" class="block text-xs font-bold uppercase text-gray-500 mb-1">Atas
+                            Nama</label>
+                        <input type="text" id="guest_name" x-model="guestName" placeholder="Masukkan Nama Anda"
+                            class="w-full text-lg font-medium p-3 bg-white rounded border border-gray-300 focus:border-[var(--color-secondary-accent)] focus:ring focus:ring-[var(--color-secondary-accent)] focus:ring-opacity-50 transition"
+                            aria-label="Nama Pemesan">
+                    </div>
                     <div x-show="clickedStatusInfo" x-transition
                         class="mb-6 p-4 bg-yellow-50 border border-yellow-100 rounded-lg">
                         <h4 class="font-bold text-yellow-800 mb-1" x-text="clickedStatusTitle"></h4>
@@ -285,6 +291,7 @@
                 totalPrice: 0,
                 selectedDates: [],
                 priceDetails: [], // Menyimpan detail per hari dari server
+                guestName: '',
 
                 clickedStatusInfo: false,
                 clickedStatusTitle: '',
@@ -308,10 +315,12 @@
                 // Membuat link WA dengan rincian
                 get whatsappLink() {
                     if (!this.startDate)
-                return 'https://wa.me/6281214831823'; // Default link jika belum pilih tanggal
+                        return 'https://wa.me/6281214831823'; // Default link jika belum pilih tanggal
+                    const nameText = this.guestName.trim() ?
+                        `\nAtas Nama: ${this.guestName.trim()}` : '';
 
                     const text =
-                        `Halo Admin Takato, saya ingin reservasi:\n\nCheck-in: ${this.startDate}\nCheck-out: ${this.endDate}\nDurasi: ${this.dayCount} Malam\n\nTotal Estimasi: Rp ${this.formatPrice(this.totalPrice)}\n\nMohon info ketersediaan.`;
+                        `Halo Admin Takato, saya ingin reservasi:\n\nCheck-in: ${this.startDate}\nCheck-out: ${this.endDate}\nDurasi: ${this.dayCount} Malam${nameText}\n\nTotal Estimasi: Rp ${this.formatPrice(this.totalPrice)}\n\nMohon info ketersediaan.`;
 
                     // Nomor diperbarui ke 6281214831823
                     return `https://wa.me/6281214831823?text=${encodeURIComponent(text)}`;

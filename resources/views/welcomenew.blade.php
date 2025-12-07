@@ -1009,7 +1009,7 @@
                         <p class="text-xs text-gray-600 italic" x-text="t('menuHighlights')">Menu...</p>
                     </div>
                     <div class="pt-2">
-                        <a href="#contact"
+                        <a href="/restaurant"
                             class="inline-flex items-center gap-2 px-6 py-2 bg-white text-[var(--color-primary-dark)] border border-[var(--color-secondary-accent)] hover:bg-[var(--color-secondary-accent)] hover:text-white rounded-full font-semibold text-sm transition-all shadow-md">
                             <span x-text="t('viewMenu')">Menu</span> <i class="fas fa-book-open"></i>
                         </a>
@@ -1267,11 +1267,6 @@
                     </div>
 
                     <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
-                        <a href="#dining"
-                            class="px-6 py-2.5 rounded-full font-semibold text-sm border border-[var(--color-primary-dark)] text-[var(--color-primary-dark)] hover:bg-[var(--color-light-bg)] transition-all text-center">
-                            <i class="fas fa-book-open mr-2"></i> <span x-text="t('viewMenu')">View Menu</span>
-                        </a>
-
                         <a href="https://wa.me/+6281214831823?text=Halo,%20saya%20ingin%20tanya%20tentang%20Catering"
                             target="_blank"
                             class="px-6 py-2.5 rounded-full font-semibold text-sm bg-green-600 text-white hover:bg-green-700 transition-all text-center shadow-md flex items-center justify-center gap-2">
@@ -1299,9 +1294,10 @@
                     <div class="space-y-4">
                         <div class="h-64 md:h-80 rounded-xl overflow-hidden shadow-luxury border border-gray-200">
                             <iframe
-                                src="https://maps.google.com/maps?q=Jalan%20Raya%20Puncak,%20Blok%20Bendungan,%20Ciawi,%20Cijeruk,%20Bogor&t=&z=13&ie=UTF8&iwloc=&output=embed"
-                                width="100%" height="100%" style="border:0;" allowfullscreen=""
-                                loading="lazy"></iframe>
+                                src="https://maps.google.com/maps?q=-6.6678132,106.7981633&amp;z=15&amp;output=embed"
+                                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
                         </div>
                         <div class="card-elegant p-4 md:p-6 rounded-xl shadow-luxury">
                             <div
