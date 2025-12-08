@@ -1009,7 +1009,12 @@
 
                     <div class="form-group">
                         <label>Area *</label>
-                        <select id="tableArea" name="area" required></select>
+                        {{-- Mengganti select dengan input + datalist --}}
+                        <input type="text" id="tableArea" name="area" list="areaList"
+                            placeholder="e.g., Indoor, Terrace, VIP" required>
+                        <datalist id="areaList">
+                            {{-- Opsi akan diisi oleh JavaScript dari variabel `allAreas` --}}
+                        </datalist>
                     </div>
 
                     <div class="form-group">
@@ -1100,6 +1105,7 @@
             filterAreaSelect.value = initialArea;
             filterAreaSelect.dispatchEvent(new Event('change'));
 
+            // Memastikan datalist Area terisi saat DOM dimuat
             updateTableAreaSelect();
         });
 
@@ -1285,55 +1291,55 @@
                     const disabledAttr = isAvailable ? '' : 'disabled';
 
                     let html = `
-                <h4 style="margin-bottom:10px;">${table.name} (${table.area})</h4>
-                <div class="detail-item"><div class="detail-label">Capacity</div><div class="detail-value">${table.capacity} Pax</div></div>
-                <div class="detail-item"><div class="detail-label">Shape</div><div class="detail-value">${capitalizeWords(table.shape)}</div></div>
-            `;
+<h4 style="margin-bottom:10px;">${table.name} (${capitalizeWords(table.area)})</h4>
+<div class="detail-item"><div class="detail-label">Capacity</div><div class="detail-value">${table.capacity} Pax</div></div>
+<div class="detail-item"><div class="detail-label">Shape</div><div class="detail-value">${capitalizeWords(table.shape)}</div></div>
+ `;
 
                     // ✅ Hanya tampilkan detail order jika status OCCUPIED (artinya PAID)
                     if (data.status === 'occupied' && data.order) {
                         html += `<hr>
-                     <h5 style="color:var(--danger); margin:10px 0;">
-                        <i class="fas fa-info-circle"></i> Active Order (PAID)
-                     </h5>
-                     <div class="detail-item">
-                        <div class="detail-label">Invoice</div>
-                        <div class="detail-value">${data.order.invoice_number}</div>
-                     </div>
-                     <div class="detail-item">
-                        <div class="detail-label">Total</div>
-                        <div class="detail-value">Rp ${formatNumber(data.order.total_price)}</div>
-                     </div>
-                     <div class="detail-item">
-                        <div class="detail-label">Created</div>
-                        <div class="detail-value">${data.order.created_at}</div>
-                     </div>
-                     
-                     <button class="btn btn-danger btn-sm" style="margin-top:10px; width:100%;" onclick="clearTable(${table.id}, '${table.name}')">
-                        <i class="fas fa-broom"></i> Free Table (Clear)
-                     </button>`;
+<h5 style="color:var(--danger); margin:10px 0;">
+<i class="fas fa-info-circle"></i> Active Order (PAID)
+</h5>
+<div class="detail-item">
+<div class="detail-label">Invoice</div>
+<div class="detail-value">${data.order.invoice_number}</div>
+</div>
+<div class="detail-item">
+<div class="detail-label">Total</div>
+<div class="detail-value">Rp ${formatNumber(data.order.total_price)}</div>
+</div>
+<div class="detail-item">
+<div class="detail-label">Created</div>
+<div class="detail-value">${data.order.created_at}</div>
+</div>
+
+<button class="btn btn-danger btn-sm" style="margin-top:10px; width:100%;" onclick="clearTable(${table.id}, '${table.name}')">
+<i class="fas fa-broom"></i> Free Table (Clear)
+</button>`;
                     } else if (data.status === 'cleaning') {
                         html +=
                             `<hr><div class="alert alert-warning"><i class="fas fa-broom"></i> Sedang Dibereskan</div>
-                      <button class="btn btn-success btn-sm" onclick="clearTable(${table.id}, '${table.name}')">
-                        <i class="fas fa-check"></i> Selesai
-                      </button>`;
+ <button class="btn btn-success btn-sm" onclick="clearTable(${table.id}, '${table.name}')">
+<i class="fas fa-check"></i> Selesai
+ </button>`;
                     } else {
                         html +=
                             `<hr><p style="color:green; font-weight:bold;"><i class="fas fa-check-circle"></i> Available</p>`;
                     }
 
                     html += `<div style="margin-top:20px; border-top:1px dashed #ccc; padding-top:10px; display:flex; gap:5px;">
-                        <button class="btn btn-primary btn-sm" 
-                            style="flex:1; ${disabledStyle}" 
-                            ${disabledAttr} 
-                            onclick="${isAvailable ? `editTable(${table.id})` : ''}">
-                            <i class="fas fa-edit"></i> Edit
-                        </button>
-                        <button class="btn btn-danger btn-sm" style="flex:1;" onclick="deleteTable(${table.id}, '${table.name}')">
-                            <i class="fas fa-trash"></i> Delete
-                        </button>
-                     </div>`;
+<button class="btn btn-primary btn-sm" 
+ style="flex:1; ${disabledStyle}" 
+ ${disabledAttr} 
+ onclick="${isAvailable ? `editTable(${table.id})` : ''}">
+ <i class="fas fa-edit"></i> Edit
+</button>
+<button class="btn btn-danger btn-sm" style="flex:1;" onclick="deleteTable(${table.id}, '${table.name}')">
+ <i class="fas fa-trash"></i> Delete
+</button>
+</div>`;
 
                     if (!isAvailable) {
                         html +=
@@ -1389,8 +1395,12 @@
             document.getElementById('formMethod').value = 'PUT';
             document.getElementById('tableForm').action = `${ADMIN_TABLES_URL}/${id}`;
             document.getElementById('tableName').value = el.getAttribute('data-table-name');
+
+            // Perubahan: Panggil fungsi update datalist, lalu set nilai input Area
             updateTableAreaSelect();
-            document.getElementById('tableArea').value = el.getAttribute('data-area');
+            // Menyetel nilai input Area, dengan mengkapitalisasi untuk tampilan yang rapi
+            document.getElementById('tableArea').value = capitalizeWords(el.getAttribute('data-area'));
+
             document.getElementById('tableCapacity').value = el.getAttribute('data-capacity');
             document.getElementById('tableShape').value = el.getAttribute('data-shape');
             document.getElementById('tableStatus').value = el.getAttribute('data-status');
@@ -1398,6 +1408,12 @@
         }
 
         function saveTable() {
+            // START PERBAIKAN: Pastikan nilai Area dikirimkan dalam lowercase
+            const areaInput = document.getElementById('tableArea');
+            // Konversi nilai input (yang mungkin diketik user/dari datalist) ke lowercase
+            areaInput.value = areaInput.value.toLowerCase().trim();
+            // END PERBAIKAN
+
             if (document.getElementById('tableForm').checkValidity()) document.getElementById('tableForm').submit();
             else alert('Please fill all fields');
         }
@@ -1413,15 +1429,20 @@
             form.submit();
         }
 
+        /**
+         * Mengisi datalist 'areaList' dengan daftar area yang sudah ada.
+         */
         function updateTableAreaSelect() {
-            const select = document.getElementById('tableArea');
-            select.innerHTML = '';
-            const areas = [...new Set(['indoor', 'outdoor', ...(Array.isArray(allAreas) ? allAreas : [])])].sort();
-            areas.forEach(a => {
+            const dataList = document.getElementById('areaList');
+            dataList.innerHTML = '';
+
+            // Ambil daftar area yang unik dan urutkan. Tambahkan default 'indoor' dan 'outdoor'
+            const uniqueAreas = [...new Set(['indoor', 'outdoor', ...(Array.isArray(allAreas) ? allAreas : [])])].sort();
+
+            uniqueAreas.forEach(a => {
                 const opt = document.createElement('option');
-                opt.value = a;
-                opt.textContent = capitalizeWords(a);
-                select.appendChild(opt);
+                opt.value = capitalizeWords(a); // Kapitalisasi untuk tampilan di datalist
+                dataList.appendChild(opt);
             });
         }
 
@@ -1434,7 +1455,10 @@
                         document.getElementById('formMethod').value = 'POST';
                         document.getElementById('tableForm').reset();
                         document.getElementById('tableForm').action = ADMIN_TABLES_URL;
+
+                        // Memastikan datalist terisi sebelum modal terbuka
                         updateTableAreaSelect();
+
                         document.getElementById('tableModal').classList.add('show');
                     } else if (action === 'save-layout') openSaveModal();
                     else if (action === 'reset-layout') openResetModal();

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Table;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\Rule; // <-- WAJIB DITAMBAHKAN
 
 class TableMonitoringController extends Controller
 {
@@ -169,6 +170,7 @@ class TableMonitoringController extends Controller
     public function clearTable(Table $table)
     {
         try {
+            Log::info("Attempting to clear table:", ['table_id' => $table->id, 'name' => $table->name]);
             $order = $table->activeOrder;
 
             if ($order) {
@@ -176,16 +178,20 @@ class TableMonitoringController extends Controller
                 $order->update([
                     'table_id' => null
                 ]);
+                Log::info("Active Order detached from table:", ['order_id' => $order->id]);
             }
 
             // Ubah status meja fisik menjadi Available
             $table->update(['status' => 'available']);
+            Log::info("Table status updated to 'available'", ['table_id' => $table->id]);
+
 
             return response()->json([
                 'success' => true,
                 'message' => "Meja {$table->name} berhasil dikosongkan."
             ], 200);
         } catch (\Exception $e) {
+            Log::error("TableMonitoringController clearTable Error:", ['table_id' => $table->id, 'error' => $e->getMessage()]);
             return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
         }
     }
@@ -194,58 +200,133 @@ class TableMonitoringController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'name' => 'required|string|max:50|unique:tables,name',
-            'capacity' => 'required|integer|min:1',
-            'area' => 'required|string',
-            'shape' => 'required|string|in:square,round,rectangle',
-            'status' => 'required|string|in:available,occupied,cleaning',
-        ]);
+        // 1. Log data request sebelum validasi
+        Log::info('Table Store Request Received:', $request->all());
 
-        Table::create(array_merge($request->all(), ['position_x' => 50, 'position_y' => 50]));
-        return redirect()->route('admin.tables.index')->with('success', 'Meja berhasil ditambahkan');
+        try {
+            // PERBAIKAN: Gunakan Rule::unique bersyarat (name + area harus unik)
+            $request->validate([
+                'name' => [
+                    'required',
+                    'string',
+                    'max:50',
+                    Rule::unique('tables')->where(function ($query) use ($request) {
+                        return $query->where('area', $request->area);
+                    }),
+                ],
+                'capacity' => 'required|integer|min:1',
+                'area' => 'required|string',
+                'shape' => 'required|string|in:square,round,rectangle',
+                'status' => 'required|string|in:available,occupied,cleaning',
+            ]);
+
+            $table = Table::create(array_merge($request->all(), ['position_x' => 50, 'position_y' => 50]));
+
+            // 2. Log keberhasilan
+            Log::info('Table created successfully:', ['id' => $table->id, 'name' => $table->name]);
+
+            return redirect()->route('admin.tables.index')->with('success', 'Meja berhasil ditambahkan');
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            // 3. Log Validation Error
+            Log::warning('Table Store Validation Failed:', ['errors' => $e->errors(), 'request_data' => $request->all()]);
+            return redirect()->back()->withErrors($e->errors())->withInput();
+        } catch (\Exception $e) {
+            // 4. Log General Error
+            Log::error('Failed to create table:', ['error_message' => $e->getMessage(), 'request_data' => $request->all()]);
+            return redirect()->back()->with('error', 'Gagal menambahkan meja. Silakan cek laravel.log.');
+        }
     }
 
     public function update(Request $request, Table $table)
     {
-        $request->validate([
-            'name' => 'required|string|max:50|unique:tables,name,' . $table->id,
-            'capacity' => 'required|integer|min:1',
-            'area' => 'required|string',
-            'shape' => 'required|string|in:square,round,rectangle',
-            'status' => 'required|string|in:available,occupied,cleaning',
-        ]);
+        // 1. Log data request sebelum validasi
+        Log::info('Table Update Request Received:', ['table_id' => $table->id, 'data' => $request->all()]);
 
-        $table->update($request->all());
-        return redirect()->route('admin.tables.index')->with('success', 'Meja berhasil diperbarui');
+        try {
+            // PERBAIKAN: Gunakan Rule::unique bersyarat (name + area harus unik)
+            $request->validate([
+                'name' => [
+                    'required',
+                    'string',
+                    'max:50',
+                    Rule::unique('tables')->ignore($table->id)->where(function ($query) use ($request) {
+                        return $query->where('area', $request->area);
+                    }),
+                ],
+                'capacity' => 'required|integer|min:1',
+                'area' => 'required|string',
+                'shape' => 'required|string|in:square,round,rectangle',
+                'status' => 'required|string|in:available,occupied,cleaning',
+            ]);
+
+            $table->update($request->all());
+
+            // 2. Log keberhasilan
+            Log::info('Table updated successfully:', ['id' => $table->id, 'name' => $table->name]);
+
+            return redirect()->route('admin.tables.index')->with('success', 'Meja berhasil diperbarui');
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            // 3. Log Validation Error
+            Log::warning('Table Update Validation Failed:', ['table_id' => $table->id, 'errors' => $e->errors(), 'request_data' => $request->all()]);
+            return redirect()->back()->withErrors($e->errors())->withInput();
+        } catch (\Exception $e) {
+            // 4. Log General Error
+            Log::error('Failed to update table:', ['table_id' => $table->id, 'error_message' => $e->getMessage(), 'request_data' => $request->all()]);
+            return redirect()->back()->with('error', 'Gagal memperbarui meja. Silakan cek laravel.log.');
+        }
     }
 
     public function destroy(Table $table)
     {
-        if ($table->activeOrder()->exists()) {
-            return back()->with('error', 'Meja memiliki pesanan aktif.');
+        Log::info('Table Destroy Request Received:', ['table_id' => $table->id, 'name' => $table->name]);
+        try {
+            if ($table->activeOrder()->exists()) {
+                Log::warning('Table deletion failed: Active order exists', ['table_id' => $table->id]);
+                return back()->with('error', 'Meja memiliki pesanan aktif.');
+            }
+            $table->delete();
+            Log::info('Table deleted successfully', ['table_id' => $table->id]);
+            return redirect()->route('admin.tables.index')->with('success', 'Meja dihapus.');
+        } catch (\Exception $e) {
+            Log::error('Failed to delete table:', ['table_id' => $table->id, 'error_message' => $e->getMessage()]);
+            return back()->with('error', 'Gagal menghapus meja. Silakan cek laravel.log.');
         }
-        $table->delete();
-        return redirect()->route('admin.tables.index')->with('success', 'Meja dihapus.');
     }
 
     public function saveLayout(Request $request)
     {
+        Log::info('Save Layout Request Received');
         $tablesData = $request->input('tables');
-        if (empty($tablesData)) return response()->json(['success' => false], 400);
-
-        foreach ($tablesData as $data) {
-            Table::where('id', $data['id'])->update([
-                'position_x' => $data['position_x'],
-                'position_y' => $data['position_y']
-            ]);
+        if (empty($tablesData)) {
+            Log::warning('Save Layout: No table data received.');
+            return response()->json(['success' => false], 400);
         }
-        return response()->json(['success' => true]);
+
+        try {
+            foreach ($tablesData as $data) {
+                Table::where('id', $data['id'])->update([
+                    'position_x' => $data['position_x'],
+                    'position_y' => $data['position_y']
+                ]);
+            }
+            Log::info('Layout saved successfully.');
+            return response()->json(['success' => true]);
+        } catch (\Exception $e) {
+            Log::error('Failed to save layout:', ['error_message' => $e->getMessage()]);
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+        }
     }
 
     public function resetLayout()
     {
-        Table::query()->update(['position_x' => 50, 'position_y' => 50]);
-        return response()->json(['success' => true]);
+        Log::info('Reset Layout Request Received');
+        try {
+            Table::query()->update(['position_x' => 50, 'position_y' => 50]);
+            Log::info('Layout reset successfully.');
+            return response()->json(['success' => true]);
+        } catch (\Exception $e) {
+            Log::error('Failed to reset layout:', ['error_message' => $e->getMessage()]);
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+        }
     }
 }
