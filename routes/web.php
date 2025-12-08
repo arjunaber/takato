@@ -157,6 +157,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin_or_owner'])->
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'owner'])->group(function () {
 
     // Dashboard & Laporan (Akses: Owner Saja)
+    Route::get('/pick', function () {
+        return view('admin.pick');
+    })->name('pick');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::post('/ingredients/adjust-stock', [IngredientController::class, 'adjustStock'])->name('ingredients.adjust-stock');

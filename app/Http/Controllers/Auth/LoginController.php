@@ -33,8 +33,9 @@ class LoginController extends Controller
 
             // 4. Logika Redirect Berdasarkan Peran
             if ($user->isOwner()) {
-                return redirect()->intended(route('admin.dashboard'));
-            } elseif ($user->isAdmin()) {
+                return redirect()->intended(route('admin.pick'));
+            } 
+            elseif ($user->isAdmin()) {
                 return redirect()->intended(route('admin.pos.index'));
             } else {
                 // Pengguna biasa
