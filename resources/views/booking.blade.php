@@ -195,7 +195,11 @@
                             Nama</label>
                         <input type="text" id="guest_name" x-model="guestName" placeholder="Masukkan Nama Anda"
                             class="w-full text-lg font-medium p-3 bg-white rounded border border-gray-300 focus:border-[var(--color-secondary-accent)] focus:ring focus:ring-[var(--color-secondary-accent)] focus:ring-opacity-50 transition"
-                            aria-label="Nama Pemesan">
+                            aria-label="Nama Pemesan" :class="{ '!border-red-500': totalPrice > 0 && !isGuestNameValid }">
+                        <p x-show="totalPrice > 0 && !isGuestNameValid" x-transition
+                            class="text-sm text-red-600 mt-2 flex items-center gap-1">
+                            <i class="fas fa-exclamation-circle"></i> Nama pemesan wajib diisi minimal 3 karakter.
+                        </p>
                     </div>
                     <div x-show="clickedStatusInfo" x-transition
                         class="mb-6 p-4 bg-yellow-50 border border-yellow-100 rounded-lg">
@@ -257,12 +261,11 @@
                     </div>
 
                     <div class="space-y-3 mt-6">
-                        <a :href="whatsappLink" target="_blank"
-                            :class="{ 'opacity-50 pointer-events-none': totalPrice === 0 }"
+                        <a :href="isReservationValid ? whatsappLink : '#'" target="_blank"
+                            :class="{ 'opacity-50 pointer-events-none': !isReservationValid }"
                             class="btn-warm w-full py-4 rounded-lg font-bold flex items-center justify-center gap-2">
                             <i class="fab fa-whatsapp text-xl"></i> Book via WhatsApp
                         </a>
-
                         <a href="https://www.airbnb.co.id/rooms/31336206?guests=1&adults=1&s=67&unique_share_id=8a460253-0073-4a62-a778-8c25c2f589f4"
                             target="_blank"
                             class="block w-full py-4 rounded-lg font-bold text-center border-2 border-[var(--color-primary-dark)] text-[var(--color-primary-dark)] hover:bg-[var(--color-primary-dark)] hover:text-white transition">
@@ -301,6 +304,18 @@
                     this.initCalendar();
                 },
 
+                // START: Logic Validasi Tambahan
+                get isGuestNameValid() {
+                    // Memastikan nama tidak kosong dan minimal 3 karakter
+                    return this.guestName.trim().length >= 3;
+                },
+
+                get isReservationValid() {
+                    // Valid jika nama valid DAN total harga > 0 (tanggal terpilih)
+                    return this.isGuestNameValid && this.totalPrice > 0;
+                },
+                // END: Logic Validasi Tambahan
+
                 formatPrice(value) {
                     return new Intl.NumberFormat('id-ID').format(value);
                 },
@@ -316,6 +331,8 @@
                 get whatsappLink() {
                     if (!this.startDate)
                         return 'https://wa.me/6281214831823'; // Default link jika belum pilih tanggal
+
+                    // Gunakan guestName dari state
                     const nameText = this.guestName.trim() ?
                         `\nAtas Nama: ${this.guestName.trim()}` : '';
 

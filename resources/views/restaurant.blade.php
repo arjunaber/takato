@@ -284,7 +284,7 @@
             <div class="hidden md:flex gap-6 items-center"
                 :class="{ 'text-[var(--color-primary-dark)]': isScrolled, 'text-[var(--color-white-contrast)]': !isScrolled }">
 
-                <a href="#hero" class="nav-link-elegant font-bold text-sm"
+                <a href="/" class="nav-link-elegant font-bold text-sm"
                     :class="{ 'active': currentSection === 'hero' }" x-text="t('home')"></a>
 
                 <a href="#signature" class="nav-link-elegant font-bold text-sm"

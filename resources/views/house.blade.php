@@ -359,7 +359,31 @@
             /* Memberikan snap-align: start pada setiap child section */
             scroll-snap-align: start;
             /* Memastikan setiap section menempati seluruh viewport */
+            /* JIKA INI ADALAH SECTION TERAKHIR, HAPUS min-height: 100vh */
             min-height: 100vh;
+        }
+
+        #contact.snap-section {
+            min-height: auto;
+            /* Biarkan konten + footer menentukan tinggi */
+            /* PERBAIKAN: Hapus padding bottom default dari section terakhir */
+            padding-bottom: 0 !important;
+        }
+
+        /* Penyesuaian mobile */
+        @media (max-width: 640px) {
+
+            /* ... kode lain ... */
+            .mobile-py-10 {
+                padding-top: 2.5rem !important;
+                /* PERBAIKAN: Hapus padding bottom di mobile untuk section terakhir */
+                padding-bottom: 2.5rem !important;
+            }
+
+            /* Tambahan: Pastikan mobile-py-10 tidak memengaruhi #contact.snap-section */
+            #contact.snap-section.mobile-py-10 {
+                padding-bottom: 0 !important;
+            }
         }
     </style>
 </head>
@@ -591,25 +615,26 @@
         class="fixed top-0 left-0 w-full z-50 flex justify-center items-center py-4 md:py-5 px-4 md:px-8 lg:px-16 transition-all duration-300"
         :class="{ 'bg-white/25 backdrop-blur-md shadow-md': isScrolled, 'bg-transparent shadow-none': !isScrolled }">
         <div class="w-full flex flex-row justify-between items-center max-w-7xl">
-            <a href="#home"
+            <a href="/"
                 class="text-xl md:text-2xl font-extrabold font-serif tracking-wider transition-colors duration-300"
                 :class="{ 'text-[var(--color-primary-dark)]': isScrolled, 'text-[var(--color-white-contrast)]': !isScrolled }">
                 Takato.id
             </a>
 
             <div class="hidden md:flex md:gap-4 lg:gap-8 items-center" role="navigation">
-                <a href="#home" class="nav-link-elegant font-bold active md:text-sm" x-text="t('home')"
+                <a href="#home" id="nav-home" class="nav-link-elegant font-bold active md:text-sm" x-text="t('home')"
                     :class="{
                         'white-text': !isScrolled,
                         '!text-[var(--color-secondary-accent)]': $el.classList.contains(
                             'active') && isScrolled
                     }">Home</a>
-                <a href="#residence" class="nav-link-elegant font-bold md:text-sm" x-text="t('villa')"
-                    :class="{ 'white-text': !isScrolled }">Villa</a>
+                <a href="#residence" id="nav-residence" class="nav-link-elegant font-bold md:text-sm"
+                    x-text="t('villa')" :class="{ 'white-text': !isScrolled }">Villa</a>
 
                 <div class="relative" x-data="{ dropdownOpen: false }" @mouseenter="dropdownOpen = true"
                     @mouseleave="dropdownOpen = false">
-                    <a href="#experience" class="nav-link-elegant flex items-center gap-1 md:text-sm"
+                    <a href="#experience" id="nav-experience"
+                        class="nav-link-elegant flex items-center gap-1 md:text-sm"
                         :class="{ 'active': $el.classList.contains('active'), 'white-text': !isScrolled }">
                         <span x-text="t('event')">Event</span>
                         <i class="fas fa-chevron-down text-xs ml-1 transition-transform"
@@ -639,9 +664,9 @@
                     </div>
                 </div>
 
-                <a href="#faq" class="nav-link-elegant font-bold md:text-sm" x-text="t('faq')"
+                <a href="#faq" id="nav-faq" class="nav-link-elegant font-bold md:text-sm" x-text="t('faq')"
                     :class="{ 'white-text': !isScrolled }">FAQ</a>
-                <a href="#contact" class="nav-link-elegant font-bold md:text-sm" x-text="t('contact')"
+                <a href="#contact" id="nav-contact" class="nav-link-elegant font-bold md:text-sm" x-text="t('contact')"
                     :class="{ 'white-text': !isScrolled }">Contact</a>
 
                 <div class="ml-4 flex items-center text-sm font-semibold border border-gray-300 rounded-full p-0.5">
@@ -1076,7 +1101,7 @@
             <div class="w-full">
                 <div class="text-center mb-10 md:mb-16">
                     <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-[var(--color-light-bg)]">
-                        Inside <span class="gradient-text-dark">The Takato</span>
+                        Inside <span class="gradient-text-light">The Takato</span>
                     </h2>
                     <p class="text-base md:text-xl text-white mt-4 max-w-4xl mx-auto">
                         Jelajahi keindahan dan suasana Takato House dalam bidikan terbaik.
@@ -1428,134 +1453,143 @@
                 </div>
             </div>
         </section>
-    </div>
-    <section id="contact" class="py-10 md:py-20 bg-[var(--color-primary-dark)] mobile-py-10 text-white">
-        <div class="max-w-xl md:max-w-4xl mx-auto px-4 md:px-6">
-            <div class="text-center mb-8 md:mb-10">
-                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white">
-                    <span x-text="t('contact')">Contact</span> & <span class="gradient-text-light"
-                        x-text="t('locationTitle')">Location</span>
-                </h2>
-            </div>
 
-            <div class="space-y-6 md:space-y-8">
-                <div class="space-y-4">
-                    <div class="h-64 md:h-80 rounded-xl overflow-hidden shadow-luxury border border-gray-200">
-                        <iframe
-                            src="https://maps.google.com/maps?q=Jalan%20Raya%20Puncak,%20Blok%20Bendungan,%20Ciawi,%20Cijeruk,%20Bogor&t=&z=13&ie=UTF8&iwloc=&output=embed"
-                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade"></iframe>
-                    </div>
-
-                    <div class="card-elegant p-4 md:p-6 rounded-xl shadow-luxury space-y-2 md:space-y-3">
-                        <p class="text-base md:text-xl font-serif font-bold text-[var(--color-primary-dark)]">
-                            Jalan Raya Puncak, Blok Bendungan, Ciawi, Cijeruk, Bogor, Jawa Barat 16740
-                        </p>
-                        <p class="text-sm md:text-lg text-gray-700" x-text="t('opHours')">
-                            Operating Hours: Monday - Sunday, 9:00 AM – 9:00 PM
-                        </p>
-                    </div>
+        <section id="contact" class="snap-section bg-[var(--color-primary-dark)] text-white">
+            <div class="max-w-xl md:max-w-4xl mx-auto px-4 md:px-6 py-10 md:py-20 mobile-py-10">
+                <div class="text-center mb-8 md:mb-10">
+                    <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white">
+                        <span x-text="t('contact')">Contact</span> & <span class="gradient-text-light"
+                            x-text="t('locationTitle')">Location</span>
+                    </h2>
                 </div>
 
-                <div class="card-elegant p-4 md:p-6 rounded-xl shadow-luxury">
-                    <div class="flex justify-center mb-4 md:mb-6">
-                        <a href="https://wa.me/+6281214831823" target="_blank"
-                            class="w-full sm:w-2/3 md:w-1/2 px-8 py-3.5 rounded-md font-semibold text-sm md:text-lg flex items-center justify-center gap-2 hover:shadow-lg
-                                bg-green-600 text-white hover:bg-green-700 transition duration-300">
-                            <i class="fab fa-whatsapp"></i> <span x-text="t('chatSupport')">Chat with
-                                us</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                <div class="space-y-6 md:space-y-8">
+                    <div class="space-y-4">
+                        <div class="h-64 md:h-80 rounded-xl overflow-hidden shadow-luxury border border-gray-200">
+                            <iframe
+                                src="https://maps.google.com/maps?q=Jalan%20Raya%20Puncak,%20Blok%20Bendungan,%20Ciawi,%20Cijeruk,%20Bogor&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
 
-    <footer class="px-4 md:px-6 py-8 md:py-12 text-gray-300" style="background-color: #000000;">
-        <div class="container mx-auto">
-            <div class="grid grid-cols-1 gap-8 md:grid-cols-4">
-
-                <div class="md:col-span-1 text-center md:text-left">
-                    <div class="flex items-center justify-center mb-4 md:justify-start">
-                        <a href="/">
-                            <img src="/image.png" class="w-48 md:w-32 h-auto" alt="Logo Takato House">
-                        </a>
+                        <div class="card-elegant p-4 md:p-6 rounded-xl shadow-luxury space-y-2 md:space-y-3">
+                            <p class="text-base md:text-xl font-serif font-bold text-[var(--color-primary-dark)]">
+                                Jalan Raya Puncak, Blok Bendungan, Ciawi, Cijeruk, Bogor, Jawa Barat 16740
+                            </p>
+                            <p class="text-sm md:text-lg text-gray-700" x-text="t('opHours')">
+                                Operating Hours: Monday - Sunday, 9:00 AM – 9:00 PM
+                            </p>
+                        </div>
                     </div>
-                </div>
-                <div class="grid grid-cols-2 gap-6 md:col-span-2 md:grid-cols-2 md:gap-8">
-                    <div>
-                        <h2 class="mb-4 text-sm font-normal">
-                            <a class="tracking-widest font-secondary text-gradient-light" href="/">
-                                LAYANAN
+
+                    <div class="card-elegant p-4 md:p-6 rounded-xl shadow-luxury">
+                        <div class="flex justify-center mb-4 md:mb-6">
+                            <a href="https://wa.me/+6281214831823" target="_blank"
+                                class="w-full sm:w-2/3 md:w-1/2 px-8 py-3.5 rounded-md font-semibold text-sm md:text-lg flex items-center justify-center gap-2 hover:shadow-lg
+                            bg-green-600 text-white hover:bg-green-700 transition duration-300">
+                                <i class="fab fa-whatsapp"></i> <span x-text="t('chatSupport')">Chat with
+                                    us</span>
                             </a>
-                        </h2>
-                        <ul class="space-y-2 text-xs">
-                            <li><a href="/" class="text-white transition-colors hover:text-accent">Manajemen
-                                    Properti</a></li>
-                            <li><a href="/" class="text-white transition-colors hover:text-accent">Konstruksi
-                                    &
-                                    Renovasi</a>
-                            </li>
-                            <li><a href="/" class="text-white transition-colors hover:text-accent">Desain
-                                    Interior</a></li>
-                            <li><a href="/" class="text-white transition-colors hover:text-accent">Takato
-                                    Catering</a></li>
-                        </ul>
+                        </div>
                     </div>
-                    <div>
-                        <h2 class="mb-4 text-sm font-normal">
-                            <a class="tracking-widest font-secondary text-gradient-light" href="#">
-                                EXPERIENCE
-                            </a>
-                        </h2>
-                        <ul class="space-y-2 text-xs">
-                            <li><a href="/" class="text-white transition-colors hover:text-accent">Wedding
-                                </a></li>
-                            <li><a href="/" class="text-white transition-colors hover:text-accent">Corporate
-                                </a></li>
-                            <li><a href="/" class="text-white transition-colors hover:text-accent">Family
-                                    Gathering
+                </div>
+            </div>
+            <footer id="footer" class="px-4 md:px-6 py-8 md:py-12 text-gray-300 mt-10 md:mt-20"
+                style="background-color: #000000;">
+                <div class="container mx-auto">
+                    <div class="grid grid-cols-1 gap-8 md:grid-cols-4">
+
+                        <div class="md:col-span-1 text-center md:text-left">
+                            <div class="flex items-center justify-center mb-4 md:justify-start">
+                                <a href="/">
+                                    <img src="/image.png" class="w-48 md:w-32 h-auto" alt="Logo Takato House">
                                 </a>
-                            </li>
-                            <li><a href="/"
-                                    class="text-white transition-colors hover:text-accent">Grandschedule</a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="md:col-span-1">
-                    <h2 class="mb-4 text-sm font-normal tracking-widest text-white font-secondary text-center md:text-left"
-                        style="color: var(--color-primary-accent);">Hubungi Kami</h2>
-                    <div class="space-y-3 text-xs md:text-sm text-center md:text-left">
-                        <div class="flex items-center justify-center md:justify-start space-x-2">
-                            <a href="https://wa.me/628113809193?text=Halo%20Takato%20House"
-                                class="flex items-center text-white transition-colors hover:text-accent"
-                                target="_blank">
-                                <i class="fab fa-whatsapp text-lg mr-2"></i>
-                                <span class="font-light">+628113809193</span>
-                            </a>
+                            </div>
                         </div>
-                        <div class="flex items-center justify-center md:justify-start space-x-2">
-                            <a href="mailto:info@takato.house"
-                                class="flex items-center text-white transition-colors hover:text-accent"
-                                target="_blank">
-                                <i class="fas fa-envelope text-lg mr-2"></i>
-                                <span class="font-light">info@takato.house</span>
-                            </a>
+                        <div class="grid grid-cols-2 gap-6 md:col-span-2 md:grid-cols-2 md:gap-8">
+                            <div>
+                                <h2 class="mb-4 text-sm font-normal">
+                                    <a class="tracking-widest font-secondary text-gradient-light" href="/">
+                                        LAYANAN
+                                    </a>
+                                </h2>
+                                <ul class="space-y-2 text-xs">
+                                    <li><a href="/"
+                                            class="text-white transition-colors hover:text-accent">Manajemen
+                                            Properti</a></li>
+                                    <li><a href="/"
+                                            class="text-white transition-colors hover:text-accent">Konstruksi
+                                            &
+                                            Renovasi</a>
+                                    </li>
+                                    <li><a href="/"
+                                            class="text-white transition-colors hover:text-accent">Desain
+                                            Interior</a></li>
+                                    <li><a href="/"
+                                            class="text-white transition-colors hover:text-accent">Takato
+                                            Catering</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h2 class="mb-4 text-sm font-normal">
+                                    <a class="tracking-widest font-secondary text-gradient-light" href="#">
+                                        EXPERIENCE
+                                    </a>
+                                </h2>
+                                <ul class="space-y-2 text-xs">
+                                    <li><a href="/"
+                                            class="text-white transition-colors hover:text-accent">Wedding
+                                        </a></li>
+                                    <li><a href="/"
+                                            class="text-white transition-colors hover:text-accent">Corporate
+                                        </a></li>
+                                    <li><a href="/"
+                                            class="text-white transition-colors hover:text-accent">Family
+                                            Gathering
+                                        </a>
+                                    </li>
+                                    <li><a href="/"
+                                            class="text-white transition-colors hover:text-accent">Grandschedule</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="md:col-span-1">
+                            <h2 class="mb-4 text-sm font-normal tracking-widest text-white font-secondary text-center md:text-left"
+                                style="color: var(--color-primary-accent);">Hubungi Kami</h2>
+                            <div class="space-y-3 text-xs md:text-sm text-center md:text-left">
+                                <div class="flex items-center justify-center md:justify-start space-x-2">
+                                    <a href="https://wa.me/628113809193?text=Halo%20Takato%20House"
+                                        class="flex items-center text-white transition-colors hover:text-accent"
+                                        target="_blank">
+                                        <i class="fab fa-whatsapp text-lg mr-2"></i>
+                                        <span class="font-light">+628113809193</span>
+                                    </a>
+                                </div>
+                                <div class="flex items-center justify-center md:justify-start space-x-2">
+                                    <a href="mailto:info@takato.house"
+                                        class="flex items-center text-white transition-colors hover:text-accent"
+                                        target="_blank">
+                                        <i class="fas fa-envelope text-lg mr-2"></i>
+                                        <span class="font-light">info@takato.house</span>
+                                    </a>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
 
-            <div class="pt-6 mt-8 md:mt-12 border-t text-center md:text-left"
-                style="border-color: rgba(255, 255, 255, 0.1);">
-                <p class="text-xs md:text-sm text-white" x-text="t('copy')">Copyright © 2024 Takato.id. All
-                    Rights
-                    Reserved
-                </p>
-            </div>
-        </div>
-    </footer>
+                    <div class="pt-6 mt-8 md:mt-12 border-t text-center md:text-left"
+                        style="border-color: rgba(255, 255, 255, 0.1);">
+                        <p class="text-xs md:text-sm text-white" x-text="t('copy')">Copyright © 2024 Takato.id. All
+                            Rights
+                            Reserved
+                        </p>
+                    </div>
+                </div>
+            </footer>
+        </section>
+
+    </div>
     <div class="fixed bottom-6 right-4 md:bottom-8 md:right-6 z-[1008]">
         <a href="https://wa.me/+6281214831823" target="_blank" rel="noopener noreferrer"
             class="group w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center shadow-xl shadow-green-500/50 hover:scale-110 transition-all duration-300 animated-whatsapp">
@@ -1570,53 +1604,40 @@
             });
         });
 
+        // PERBAIKAN FUNGSI JAVASCRIPT: Menggunakan scroll position dari snapContainer saja.
         function setActiveLink() {
             let current = 'home';
             const navLinks = document.querySelectorAll('.nav-link-elegant');
             const snapContainer = document.querySelector('.snap-container');
-            const scrollPosWindow = window.scrollY + 150;
 
-            // 1. Cek Section di dalam Snap Container menggunakan scroll snap
-            if (snapContainer) {
-                const snapOffset = snapContainer.scrollTop + 150;
-                const snapSections = snapContainer.querySelectorAll('.snap-section');
+            if (!snapContainer) return;
 
-                snapSections.forEach(section => {
-                    const sectionTop = section.offsetTop - snapContainer.offsetTop;
-                    const sectionHeight = section.clientHeight;
+            // Offset scroll dari snapContainer (ditambah padding/toleransi)
+            const snapOffset = snapContainer.scrollTop + 150;
 
-                    if (snapOffset >= (sectionTop - 100) && snapOffset < (sectionTop + sectionHeight - 100)) {
-                        current = section.getAttribute('id');
-                    }
-                });
-            }
+            // Mengumpulkan semua section yang ada di dalam snap-container
+            const sections = snapContainer.querySelectorAll('.snap-section');
 
-            // 2. Cek Section di luar Snap Container (Contact & Footer) menggunakan window.scrollY
-            const contactSection = document.getElementById('contact');
-            const footerSection = document.querySelector('footer');
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                const sectionId = section.getAttribute('id');
 
-            if (contactSection) {
-                const contactTop = contactSection.offsetTop;
-                if (scrollPosWindow >= (contactTop - 100)) {
-                    current = 'contact';
+                // Periksa apakah offset berada di dalam batas section
+                // Gunakan id section yang ditemukan, atau default ke 'contact' jika di bagian akhir
+                if (snapOffset >= (sectionTop - 100) && snapOffset < (sectionTop + sectionHeight - 100)) {
+                    current = sectionId || 'contact';
                 }
-            }
-
-            if (footerSection) {
-                const footerTop = footerSection.offsetTop;
-                if (scrollPosWindow >= (footerTop - 100)) {
-                    current = 'contact'; // Asumsi footer termasuk dalam kontak
-                }
-            }
+            });
 
 
+            // Mengaktifkan link di Navigasi
             navLinks.forEach(link => {
                 link.classList.remove('active');
                 const targetId = link.getAttribute('href').substring(1);
 
-                if (targetId === current) {
-                    link.classList.add('active');
-                } else if (targetId === 'home' && current === 'home') {
+                // Mengatasi kasus link 'contact' menunjuk ke section 'contact' yang berisi footer
+                if (targetId === current || (targetId === 'contact' && current === 'contact')) {
                     link.classList.add('active');
                 }
             });
@@ -1628,12 +1649,8 @@
             // --- Event Listeners ---
             const snapContainer = document.querySelector('.snap-container');
             if (snapContainer) {
-                // Listener untuk gerakan SNAP (Home, Residence, Experience, Photos, FAQ)
+                // Listener UTAMA: Hanya scroll pada snapContainer yang didengarkan
                 snapContainer.addEventListener('scroll', setActiveLink);
-
-                // Listener untuk gerakan NORMAL (untuk Contact dan Footer)
-                // Ini penting karena Contact/Footer berada di luar snap-container dan membutuhkan scroll body (window).
-                window.addEventListener('scroll', setActiveLink);
             } else {
                 // Fallback jika tidak ada snap container (hanya scroll biasa)
                 window.addEventListener('scroll', setActiveLink);
