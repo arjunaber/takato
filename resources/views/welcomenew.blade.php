@@ -545,7 +545,7 @@
 
                     <div class="text-center">
                         <h3 class="mb-1 md:mb-2">
-                            <a href="#" x-text="resources[lang].house_card_title"
+                            <a href="/house" x-text="resources[lang].house_card_title"
                                 class="font-cinzel-dec font-bold text-2xl md:text-4xl text-[#4e3726] hover-underline hover-underline-dark">
                             </a>
                         </h3>
@@ -576,7 +576,7 @@
 
                     <div class="text-center">
                         <h3 class="mb-1 md:mb-2">
-                            <a href="#" x-text="resources[lang].resto_card_title"
+                            <a href="/restaurant" x-text="resources[lang].resto_card_title"
                                 class="font-cinzel-dec font-bold text-2xl md:text-4xl text-[#4e3726] hover-underline hover-underline-dark">
                             </a>
                         </h3>
