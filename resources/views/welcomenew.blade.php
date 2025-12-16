@@ -301,29 +301,9 @@
 <body x-data="app">
 
     <div id="loading-screen" :class="!isLoading ? 'loader-hidden' : ''">
-        <img src="ranting.png" class="scattered-leaf top-[-15%] left-[-15%] w-[800px] rotate-12 opacity-30">
-        <img src="ranting.png" class="scattered-leaf bottom-[-15%] right-[-15%] w-[800px] rotate-180 opacity-30">
-        <img src="ranting.png" class="scattered-leaf top-[20%] right-[-20%] w-[600px] -rotate-45 opacity-25">
-        <img src="ranting.png" class="scattered-leaf bottom-[10%] left-[-10%] w-[600px] -rotate-12 opacity-25">
-        <img src="ranting.png"
-            class="scattered-leaf top-1/2 left-1/2 w-[900px] -translate-x-1/2 -translate-y-1/2 opacity-10 rotate-90">
+        <img src="loading-asset.png" class="scattered-leaf top-[-15%] left-[-15%] w-[900px] opacity-80">
 
-        <img src="ranting.png" class="scattered-leaf top-[5%] left-[30%] w-96 rotate-45 opacity-15">
-        <img src="ranting.png" class="scattered-leaf top-[10%] right-[30%] w-80 -rotate-12 opacity-15">
-        <img src="ranting.png" class="scattered-leaf bottom-[20%] left-[30%] w-[400px] rotate-12 opacity-15">
-        <img src="ranting.png" class="scattered-leaf bottom-[5%] right-[20%] w-[500px] -rotate-90 opacity-15">
-
-        <img src="ranting.png" class="scattered-leaf top-0 left-0 w-[500px] rotate-180 opacity-10">
-        <img src="ranting.png" class="scattered-leaf bottom-0 left-0 w-[450px] -rotate-45 opacity-10">
-        <img src="ranting.png" class="scattered-leaf top-0 right-0 w-[400px] rotate-90 opacity-10">
-        <img src="ranting.png" class="scattered-leaf bottom-0 right-0 w-[550px] -rotate-180 opacity-10">
-
-        <img src="ranting.png" class="scattered-leaf top-[40%] left-[5%] w-64 rotate-12 opacity-10">
-        <img src="ranting.png" class="scattered-leaf top-[60%] right-[5%] w-72 -rotate-12 opacity-10">
-        <img src="ranting.png" class="scattered-leaf top-[15%] left-[10%] w-56 -rotate-45 opacity-10">
-        <img src="ranting.png" class="scattered-leaf bottom-[15%] right-[10%] w-60 rotate-45 opacity-10">
-        <img src="ranting.png" class="scattered-leaf top-[80%] left-[20%] w-48 rotate-90 opacity-10">
-        <img src="ranting.png" class="scattered-leaf top-[25%] right-[40%] w-52 -rotate-90 opacity-10">
+        <img src="loading-asset.png" class="scattered-leaf top-[-15%] right-[-15%] w-[900px] opacity-80 scale-x-[-1]">
 
         <div class="water-fill-text tracking-widest text-4xl md:text-7xl uppercase z-10" data-text="TAKATO">TAKATO</div>
     </div>
@@ -333,18 +313,8 @@
         x-transition:enter="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="opacity-100"
         x-transition:leave-end="opacity-0" style="display: none;">
 
-        <img src="ranting.png" class="scattered-leaf top-[-10%] left-[-10%] w-[900px] opacity-10">
-        <img src="ranting.png" class="scattered-leaf bottom-[-10%] right-[-10%] w-[900px] rotate-180 opacity-10">
-        <img src="ranting.png"
-            class="scattered-leaf top-1/2 left-1/2 w-[800px] -translate-x-1/2 -translate-y-1/2 rotate-45 opacity-5">
-        <img src="ranting.png" class="scattered-leaf top-[10%] right-[10%] w-[500px] rotate-90 opacity-10">
-        <img src="ranting.png" class="scattered-leaf bottom-[10%] left-[10%] w-[500px] -rotate-90 opacity-10">
-        <img src="ranting.png" class="scattered-leaf top-[30%] left-[-5%] w-[400px] rotate-12 opacity-10">
-        <img src="ranting.png" class="scattered-leaf bottom-[30%] right-[-5%] w-[400px] -rotate-12 opacity-10">
-        <img src="ranting.png" class="scattered-leaf top-5 left-1/3 w-64 -rotate-45 opacity-5">
-        <img src="ranting.png" class="scattered-leaf bottom-5 right-1/3 w-72 rotate-45 opacity-5">
-        <img src="ranting.png" class="scattered-leaf top-20 right-20 w-80 rotate-180 opacity-5">
-        <img src="ranting.png" class="scattered-leaf bottom-20 left-20 w-80 opacity-5">
+        <img src="loading-asset.png" class="scattered-leaf top-[-10%] left-[-10%] w-[900px] opacity-10">
+        <img src="loading-asset.png" class="scattered-leaf bottom-[-10%] right-[-10%] w-[900px] rotate-180 opacity-10">
 
         <button @click="mobileMenuOpen = false"
             class="absolute top-8 left-8 text-[#f5f5dc] text-3xl md:text-4xl hover:rotate-90 transition-transform z-50">
@@ -353,16 +323,16 @@
 
         <nav class="flex flex-col gap-8 md:gap-10 relative z-10 items-start text-left">
             <a href="#home" @click="mobileMenuOpen = false" x-text="resources[lang].menu_house"
-                class="font-cinzel-dec font-bold text-3xl md:text-6xl text-white hover:text-[#dbc06e] transition-colors uppercase tracking-wider">
+                class="font-cinzel-dec font-bold text-xl md:text-3xl text-white hover:text-[#dbc06e] transition-colors tracking-wider">
             </a>
             <a href="#house-resto" @click="mobileMenuOpen = false" x-text="resources[lang].menu_resto"
-                class="font-cinzel-dec font-bold text-3xl md:text-6xl text-white hover:text-[#dbc06e] transition-colors uppercase tracking-wider">
+                class="font-cinzel-dec font-bold text-xl md:text-3xl text-white hover:text-[#dbc06e] transition-colors tracking-wider">
             </a>
             <a href="#partnership" @click="mobileMenuOpen = false" x-text="resources[lang].menu_partner"
-                class="font-cinzel-dec font-bold text-3xl md:text-6xl text-white hover:text-[#dbc06e] transition-colors uppercase tracking-wider">
+                class="font-cinzel-dec font-bold text-xl md:text-3xl text-white hover:text-[#dbc06e] transition-colors tracking-wider">
             </a>
-            <a href="#" x-text="resources[lang].menu_login"
-                class="font-cinzel-dec font-bold text-xl md:text-4xl text-white mt-8 md:mt-12 hover:text-[#dbc06e] transition-colors uppercase tracking-wider">
+            <a href="/login" x-text="resources[lang].menu_login"
+                class="font-cinzel-dec font-bold text-lg md:text-2xl text-white mt-8 md:mt-12 hover:text-[#dbc06e] transition-colors tracking-wider">
             </a>
         </nav>
     </div>
@@ -382,8 +352,7 @@
             </a>
 
             <div class="flex items-center gap-3 md:gap-6">
-                <a href="https://wa.me/628113771988" x-show="isScrolled" x-transition
-                    x-text="resources[lang].check_avail"
+                <a href="/booking" x-show="isScrolled" x-transition x-text="resources[lang].check_avail"
                     class="hidden md:block bg-[#dbc06e] text-[#4e3726] px-5 py-2 text-xs font-bold font-cinzel tracking-widest hover:bg-[#4e3726] hover:text-[#f5f5dc] transition-all uppercase rounded-sm shadow-md">
                 </a>
 
@@ -424,7 +393,7 @@
                     <a href="#house-resto" x-text="resources[lang].explore_house"
                         class="hover-underline mt-0 uppercase transition-all hover:text-[#dbc06e] pt-2">
                     </a>
-                    <a href="https://wa.me/628113771988" x-text="resources[lang].check_avail"
+                    <a href="/booking" x-text="resources[lang].check_avail"
                         class="md:hover-underline uppercase text-[#dbc06e] transition-all hover:text-white border border-[#dbc06e] px-4 py-2 md:border-none md:p-0 md:mt-12">
                     </a>
                     <a href="#house-resto" x-text="resources[lang].explore_resto"
@@ -434,9 +403,110 @@
             </div>
         </section>
 
+        <section id="group" class="snap-section bg-[#f5f5dc] relative overflow-hidden">
+            <img src="single-asset.png"
+                class="hidden lg:block absolute -left-[5%] -top-[10%] h-[120%] w-auto max-w-none opacity-75 pointer-events-none mix-blend-multiply object-contain">
+
+            <img src="single-asset.png"
+                class="hidden lg:block absolute -right-[5%] -bottom-[10%] h-[120%] w-auto max-w-none opacity-75 pointer-events-none mix-blend-multiply object-contain rotate-180">
+
+            <div class="w-full max-w-5xl px-4 md:px-6 mx-auto text-center z-10 animate-on-scroll py-10"
+                x-intersect:enter="$el.classList.add('is-visible')"
+                x-intersect:leave="$el.classList.remove('is-visible')">
+
+                <h2 class="font-cinzel-dec font-bold text-2xl md:text-5xl text-[#4e3726] tracking-[0.2em] mb-6 md:mb-10"
+                    x-text="resources[lang].group_title">
+                </h2>
+
+                <h3 class="font-cinzel-dec text-lg md:text-3xl text-[#7a6200] leading-relaxed mb-8 md:mb-12 px-2 md:px-4"
+                    x-text="resources[lang].group_subtitle">
+                </h3>
+
+                <div class="w-16 md:w-24 h-[1px] bg-[#4e3726] mx-auto mb-8 md:mb-12 opacity-30"></div>
+
+                <p class="font-marcellus text-[#737373] text-sm md:text-lg max-w-4xl mx-auto leading-loose px-2"
+                    x-text="resources[lang].group_desc">
+                </p>
+            </div>
+        </section>
+
+        <section id="house-resto" class="snap-section bg-[#f5f5dc] px-4 md:px-12 py-12 md:py-0">
+            <div
+                class="max-w-[1920px] mx-auto w-full flex flex-col md:flex-row gap-8 md:gap-6 h-full items-center justify-center">
+
+                <div class="w-full md:w-1/2 flex flex-col h-auto animate-on-scroll"
+                    x-intersect:enter="$el.classList.add('is-visible')"
+                    x-intersect:leave="$el.classList.remove('is-visible')">
+
+                    <a href="/house" class="block w-full">
+                        <div class="relative w-full h-[35vh] md:h-[70vh] overflow-hidden group mb-4 md:mb-6">
+                            <img src="img1.jpg"
+                                class="w-full h-full object-cover transition-transform duration-[800ms] group-hover:scale-110">
+                            <div
+                                class="absolute inset-0 bg-black/0 group-hover:bg-black transition-colors duration-500 z-10">
+                            </div>
+                            <div
+                                class="absolute inset-0 flex items-center justify-center z-20 opacity-0 group-hover:opacity-100 transition-all duration-500 transform scale-75 group-hover:scale-100">
+                                <img src="biko.png"
+                                    onerror="this.src='https://placehold.co/150x150/000000/ffffff/png?text=VIEW'"
+                                    alt="View"
+                                    class="w-32 md:w-48 h-auto object-contain invert brightness-0 filter">
+                            </div>
+                        </div>
+                    </a>
+
+                    <div class="text-left pl-1">
+                        <h3 class="mb-1">
+                            <a href="/house" x-text="resources[lang].house_card_title"
+                                class="font-cinzel-dec font-bold text-xl md:text-2xl text-[#4e3726] hover-underline hover-underline-dark">
+                            </a>
+                        </h3>
+                        <p class="font-marcellus text-[#7a6200] text-[9px] md:text-xs tracking-[0.2em] uppercase"
+                            x-text="resources[lang].house_card_sub">
+                        </p>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-1/2 flex flex-col h-auto animate-on-scroll delay-200"
+                    x-intersect:enter="$el.classList.add('is-visible')"
+                    x-intersect:leave="$el.classList.remove('is-visible')">
+
+                    <a href="/restaurant" class="block w-full">
+                        <div class="relative w-full h-[35vh] md:h-[70vh] overflow-hidden group mb-4 md:mb-6">
+                            <img src="width_800.webp"
+                                onerror="this.src='https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1000&auto=format&fit=crop'"
+                                class="w-full h-full object-cover transition-transform duration-[800ms] group-hover:scale-110">
+                            <div
+                                class="absolute inset-0 bg-black/0 group-hover:bg-black transition-colors duration-500 z-10">
+                            </div>
+                            <div
+                                class="absolute inset-0 flex items-center justify-center z-20 opacity-0 group-hover:opacity-100 transition-all duration-500 transform scale-75 group-hover:scale-100">
+                                <img src="biko.png"
+                                    onerror="this.src='https://placehold.co/150x150/000000/ffffff/png?text=VIEW'"
+                                    alt="View"
+                                    class="w-32 md:w-48 h-auto object-contain invert brightness-0 filter">
+                            </div>
+                        </div>
+                    </a>
+
+                    <div class="text-left pl-1">
+                        <h3 class="mb-1">
+                            <a href="/restaurant" x-text="resources[lang].resto_card_title"
+                                class="font-cinzel-dec font-bold text-xl md:text-2xl text-[#4e3726] hover-underline hover-underline-dark">
+                            </a>
+                        </h3>
+                        <p class="font-marcellus text-[#7a6200] text-[9px] md:text-xs tracking-[0.2em] uppercase"
+                            x-text="resources[lang].resto_card_sub">
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
         <section id="partnership" class="snap-section bg-[#f8f9f0] relative overflow-hidden">
-            <img src="ranting.png"
-                class="hidden lg:block absolute -right-[20%] -top-[10%] h-[120%] w-auto max-w-none object-contain object-right z-0 pointer-events-none opacity-60 filter sepia brightness-50 contrast-125">
+            <img src="group-asset.png"
+                class="hidden lg:block absolute right-0 bottom-0 h-[90%] w-auto max-w-none object-contain z-0 pointer-events-none opacity-30 rotate-180 scale-x-[-1] grayscale">
 
             <div
                 class="w-full max-w-7xl mx-auto px-4 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 items-center relative z-10 h-full py-10 md:py-0">
@@ -495,107 +565,14 @@
             </div>
         </section>
 
-        <section id="group" class="snap-section bg-[#f5f5dc] relative overflow-hidden">
-            <img src="ranting.png"
-                class="hidden lg:block absolute -left-[25%] -top-[10%] h-[120%] w-auto max-w-none opacity-30 pointer-events-none mix-blend-multiply object-contain object-left">
-            <img src="ranting.png"
-                class="hidden lg:block absolute -right-[25%] -top-[10%] h-[120%] w-auto max-w-none opacity-30 scale-x-[-1] pointer-events-none mix-blend-multiply object-contain object-left">
-
-            <div class="w-full max-w-5xl px-4 md:px-6 mx-auto text-center z-10 animate-on-scroll py-10"
-                x-intersect:enter="$el.classList.add('is-visible')"
-                x-intersect:leave="$el.classList.remove('is-visible')">
-
-                <h2 class="font-cinzel-dec font-bold text-2xl md:text-5xl text-[#4e3726] tracking-[0.2em] mb-6 md:mb-10 uppercase"
-                    x-text="resources[lang].group_title">
-                </h2>
-
-                <h3 class="font-cinzel-dec text-lg md:text-3xl text-[#7a6200] leading-relaxed mb-8 md:mb-12 px-2 md:px-4"
-                    x-text="resources[lang].group_subtitle">
-                </h3>
-
-                <div class="w-16 md:w-24 h-[1px] bg-[#4e3726] mx-auto mb-8 md:mb-12 opacity-30"></div>
-
-                <p class="font-marcellus text-[#737373] text-sm md:text-lg max-w-4xl mx-auto leading-loose px-2"
-                    x-text="resources[lang].group_desc">
-                </p>
-            </div>
-        </section>
-
-        <section id="house-resto" class="snap-section bg-[#f5f5dc] px-4 md:px-12 py-12 md:py-0">
-            <div
-                class="max-w-[1920px] mx-auto w-full flex flex-col md:flex-row gap-8 md:gap-6 h-full items-center justify-center">
-
-                <div class="w-full md:w-1/2 flex flex-col h-auto animate-on-scroll"
-                    x-intersect:enter="$el.classList.add('is-visible')"
-                    x-intersect:leave="$el.classList.remove('is-visible')">
-
-                    <div class="relative w-full h-[35vh] md:h-[70vh] overflow-hidden group mb-4 md:mb-6">
-                        <img src="img1.jpg"
-                            class="w-full h-full object-cover transition-transform duration-[800ms] group-hover:scale-110">
-                        <div
-                            class="absolute inset-0 bg-black/0 group-hover:bg-black transition-colors duration-500 z-10">
-                        </div>
-                        <div
-                            class="absolute inset-0 flex items-center justify-center z-20 opacity-0 group-hover:opacity-100 transition-all duration-500 transform scale-75 group-hover:scale-100">
-                            <img src="biko.png"
-                                onerror="this.src='https://placehold.co/150x150/000000/ffffff/png?text=VIEW'"
-                                alt="View" class="w-32 md:w-48 h-auto object-contain invert brightness-0 filter">
-                        </div>
-                    </div>
-
-                    <div class="text-center">
-                        <h3 class="mb-1 md:mb-2">
-                            <a href="/house" x-text="resources[lang].house_card_title"
-                                class="font-cinzel-dec font-bold text-2xl md:text-4xl text-[#4e3726] hover-underline hover-underline-dark">
-                            </a>
-                        </h3>
-                        <p class="font-marcellus text-[#7a6200] text-[10px] md:text-sm tracking-[0.2em] uppercase"
-                            x-text="resources[lang].house_card_sub">
-                        </p>
-                    </div>
-                </div>
-
-                <div class="w-full md:w-1/2 flex flex-col h-auto animate-on-scroll delay-200"
-                    x-intersect:enter="$el.classList.add('is-visible')"
-                    x-intersect:leave="$el.classList.remove('is-visible')">
-
-                    <div class="relative w-full h-[35vh] md:h-[70vh] overflow-hidden group mb-4 md:mb-6">
-                        <img src="width_800.webp"
-                            onerror="this.src='https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1000&auto=format&fit=crop'"
-                            class="w-full h-full object-cover transition-transform duration-[800ms] group-hover:scale-110">
-                        <div
-                            class="absolute inset-0 bg-black/0 group-hover:bg-black transition-colors duration-500 z-10">
-                        </div>
-                        <div
-                            class="absolute inset-0 flex items-center justify-center z-20 opacity-0 group-hover:opacity-100 transition-all duration-500 transform scale-75 group-hover:scale-100">
-                            <img src="biko.png"
-                                onerror="this.src='https://placehold.co/150x150/000000/ffffff/png?text=VIEW'"
-                                alt="View" class="w-32 md:w-48 h-auto object-contain invert brightness-0 filter">
-                        </div>
-                    </div>
-
-                    <div class="text-center">
-                        <h3 class="mb-1 md:mb-2">
-                            <a href="/restaurant" x-text="resources[lang].resto_card_title"
-                                class="font-cinzel-dec font-bold text-2xl md:text-4xl text-[#4e3726] hover-underline hover-underline-dark">
-                            </a>
-                        </h3>
-                        <p class="font-marcellus text-[#7a6200] text-[10px] md:text-sm tracking-[0.2em] uppercase"
-                            x-text="resources[lang].resto_card_sub">
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
         <footer class="snap-section footer-section bg-[#1a120b] text-white py-12 md:py-16">
             <div class="max-w-7xl w-full mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12 text-sm animate-on-scroll"
                 x-intersect:enter="$el.classList.add('is-visible')"
                 x-intersect:leave="$el.classList.remove('is-visible')">
 
                 <div class="col-span-1 flex flex-col items-center md:items-start">
-                    <img src="biko.png" class="w-24 md:w-32 mb-4 opacity-90">
+                    <h2 class="font-libre font-bold text-3xl md:text-5xl text-[#f5f5dc] tracking-widest mb-2">TAKATO
+                    </h2>
                     <p class="font-marcellus text-[#f5f5dc]/50 text-xs">© 2025 Takato.id</p>
                 </div>
 
