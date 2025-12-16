@@ -1,134 +1,123 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TAKATO Kitchen & Coffee - Premium Dining Experience</title>
+    <title>TAKATO - Coffee & Kitchen</title>
+
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="icon" type="image/png" href="/image.png">
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cinzel+Decorative:wght@400;700;900&family=Libre+Baskerville:wght@400;700&family=Marcellus&family=Poppins:wght@400;600;700&display=swap"
         rel="stylesheet">
-    <script src="https://unpkg.com/@alpinejs/collapse@3.x.x/dist/cdn.min.js" defer></script>
+
+    <script src="https://unpkg.com/@alpinejs/intersect@3.x.x/dist/cdn.min.js" defer></script>
     <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
     <style>
-        /* --- CUSTOM PALETTE --- */
+        /* --- VARIABLES --- */
         :root {
-            --color-primary-dark: #3D4F42;
-            --color-primary-accent: #A8956F;
-            --color-secondary-accent: #887B57;
-            --color-tertiary-accent: #B8B097;
-            --color-light-bg: #EAEAE4;
-            --color-white-contrast: #ffffff;
-            --color-black-contrast: #000000;
+            --takato-green-dark: #387a62;
+            --takato-beige: #f5f5dc;
+            --takato-rust: #cb6843;
         }
 
-        /* --- FONT & GLOBAL STYLES --- */
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--color-light-bg);
-            color: var(--color-primary-dark);
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--takato-green-dark);
+            height: 100%;
+            overflow: hidden;
         }
 
-        .font-serif {
-            font-family: 'Playfair Display', serif;
+        /* --- SCROLL SNAP SETUP --- */
+        .snap-container {
+            height: 100vh;
+            width: 100%;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
         }
 
-        /* --- ANIMASI TEKS GRADIENT --- */
-        .animated-gradient-text {
-            background-size: 300% 300%;
-            background-image: linear-gradient(-45deg, var(--color-secondary-accent) 0%, var(--color-white-contrast) 40%, var(--color-tertiary-accent) 60%, var(--color-secondary-accent) 100%);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: gradient-shift 4s linear infinite;
+        .snap-section {
+            scroll-snap-align: start;
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
         }
 
-        @keyframes gradient-shift {
-            0% {
-                background-position: 0% 50%;
-            }
-
-            50% {
-                background-position: 100% 50%;
-            }
-
-            100% {
-                background-position: 0% 50%;
+        @media (max-width: 768px) {
+            .snap-section {
+                height: 100vh;
+                min-height: -webkit-fill-available;
             }
         }
 
-        /* --- UI ELEMENTS --- */
-        .gradient-text-dark {
-            background: linear-gradient(45deg, var(--color-secondary-accent) 20%, var(--color-primary-accent) 80%);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .snap-section.footer-section {
+            height: auto;
+            min-height: auto;
+            scroll-snap-align: start;
         }
 
-        .gradient-text-light {
-            background: linear-gradient(45deg, var(--color-tertiary-accent) 20%, var(--color-white-contrast) 80%);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .snap-container::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
         }
 
-        /* KODE FINAL UNTUK WARNA LINK BERDASARKAN SCROLL/ACTIVE STATE */
-
-        /* Semua link default berwarna putih saat navbar transparan (belum di-scroll) */
-        /* Catatan: Warna diatur di Alpine untuk kemudahan, tapi ini adalah fallback CSS */
-        #fixed-nav:not(.bg-white\\/70) .nav-link-elegant {
-            color: var(--color-white-contrast) !important;
+        /* --- FONTS --- */
+        .font-cinzel-dec {
+            font-family: 'Cinzel Decorative', cursive;
         }
 
-        /* Link active saat navbar transparan (Putih dan TANPA border) */
-        #fixed-nav:not(.bg-white\\/70) .nav-link-elegant.active {
-            color: var(--color-white-contrast) !important;
-            border-bottom: none !important;
-            padding-bottom: 0 !important;
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
         }
 
-        /* Link active saat navbar di-scroll (default dark mode DENGAN border accent) */
-        .nav-link-elegant.active {
-            color: var(--color-secondary-accent);
-            border-bottom: 2px solid var(--color-secondary-accent);
-            padding-bottom: 3px;
+        .font-libre {
+            font-family: 'Libre Baskerville', serif;
         }
 
-        .swiper-pagination-bullet-active {
-            background-color: var(--color-primary-accent) !important;
+        .font-marcellus {
+            font-family: 'Marcellus', serif;
+        }
+
+        .font-poppins {
+            font-family: 'Poppins', sans-serif;
         }
 
         /* --- LOADING SCREEN --- */
         #loading-screen {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: var(--color-primary-dark);
+            inset: 0;
+            background-color: var(--takato-green-dark);
             display: flex;
             justify-content: center;
             align-items: center;
             z-index: 9999;
-            opacity: 1;
-            visibility: visible;
-            transition: opacity 0.5s ease, visibility 0.5s ease;
+            transition: opacity 1.5s ease, visibility 1.5s ease;
+            overflow: hidden;
+        }
+
+        .loader-hidden {
+            opacity: 0 !important;
+            visibility: hidden !important;
         }
 
         .water-fill-text {
-            font-family: 'Playfair Display', serif;
-            font-size: 6rem;
-            font-weight: 800;
+            font-family: 'Libre Baskerville', serif;
+            font-weight: 700;
             position: relative;
-            -webkit-text-fill-color: var(--color-white-contrast);
+            color: rgba(245, 245, 220, 0.1);
+            -webkit-text-stroke: 0px;
         }
 
         .water-fill-text::after {
@@ -136,12 +125,11 @@
             position: absolute;
             top: 0;
             left: 0;
-            overflow: hidden;
             height: 0%;
             width: 100%;
-            color: #A8956F;
-            -webkit-text-fill-color: #A8956F;
-            animation: fill-up 2s ease-out forwards;
+            overflow: hidden;
+            color: #f5f5dc;
+            animation: fill-up 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
         }
 
         @keyframes fill-up {
@@ -154,588 +142,464 @@
             }
         }
 
-        @media (max-width: 640px) {
-            .water-fill-text {
-                font-size: 3rem;
-            }
+        /* --- NAVBAR TRANSITION --- */
+        .nav-transition {
+            transition: background-color 0.5s ease, padding 0.5s ease;
         }
 
-        /* --- PET FRIENDLY PARALLAX SECTION --- */
-        .parallax-bg {
-            background-image: url('https://s3.cosmopolitan.co.id/rsz_photo-1534243420028-d7b79ea1c703_42_20210519155538Tba1hc.jpg');
-            min-height: 500px;
-            background-attachment: fixed;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-size: cover;
+        /* --- DECORATIVE LINES --- */
+        .triple-line-separator {
+            border-top: 3px solid #f5f5dc;
+            border-bottom: 3px solid #f5f5dc;
+            height: 12px;
             position: relative;
-            z-index: 1;
         }
 
-        .parallax-overlay {
+        .triple-line-separator::after {
+            content: '';
             position: absolute;
-            inset: 0;
-            background-color: rgba(0, 0, 0, 0.8);
-            z-index: 2;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #f5f5dc;
+            transform: translateY(-50%);
         }
 
-        .parallax-content {
-            position: relative;
-            z-index: 3;
-            height: 500px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        /* --- SCATTERED ASSETS --- */
+        .scattered-leaf {
+            position: absolute;
+            pointer-events: none;
+            mix-blend-mode: overlay;
+            z-index: 0;
         }
     </style>
-</head>
-
-<body class="bg-[var(--color-light-bg)] text-[var(--color-primary-dark)]" x-data="{
-    lang: 'en',
-    setLang(newLang) { this.lang = newLang; },
-    isScrolled: false,
-    currentSection: 'hero', // State untuk Scrollspy
-
-    translations: {
-        en: {
-            home: 'Home',
-            dining: 'Dining',
-            contact: 'Contact',
-
-            // Section 1: Hero
-            heroSubtitle: 'TAKATO Kitchen & Coffee Presents',
-            heroTitle: 'A Taste of The Tropical Nusantara',
-            reserveNow: 'Reserve Now',
-
-            // Section 2: Signatures
-            signatureTitle: 'Our Signature Delights',
-            coffeeTitle: 'Premium Handcrafted Coffee',
-            coffeeDesc: 'Experience the rich aroma of local Bogor coffee, manually brewed to perfection. The perfect companion to your leisurely afternoon.',
-            foodTitle: 'Authentic Nusantara Cuisine',
-            foodDesc: 'Savor the warmth of authentic Indonesian flavors. Our best-selling dishes are crafted using fresh, local ingredients for a genuine culinary experience.',
-
-            // Section 3: Parallax
-            petFriendly: 'Pet Friendly Area',
-            petFriendlyText: 'Enjoy your meal with your beloved furry friends in our dedicated outdoor space.',
-
-            // Section 4: Menu
-            menuTitle: 'Menu',
-            menuSubtitle: 'See Our Food, Coffee & Dessert Collection',
-            viewMenu: 'View Menu',
-
-            // Section 5: Contact
-            locationTitle: 'Location',
-            opHours: 'Open Daily: 09:00 AM - 09:00 PM',
-            chatSupport: 'Chat with us',
-            copy: '© 2024 Takato.id. All Rights Reserved.',
-        },
-        id: {
-            home: 'Beranda',
-            dining: 'Restoran',
-            contact: 'Kontak',
-
-            // Section 1: Hero
-            heroSubtitle: 'TAKATO Kitchen & Coffee Mempersembahkan',
-            heroTitle: 'Cita Rasa Nusantara di Tengah Keasrian Alam',
-            reserveNow: 'Reservasi Sekarang',
-
-            // Section 2: Signatures
-            signatureTitle: 'Pilihan Menu Favorit Kami',
-            coffeeTitle: 'Kopi Racikan Premium',
-            coffeeDesc: 'Rasakan aroma khas kopi lokal Bogor yang kaya, diracik manual dengan sempurna. Pendamping ideal untuk sore hari Anda yang santai.',
-            foodTitle: 'Masakan Otentik Nusantara',
-            foodDesc: 'Nikmati kehangatan rasa otentik Indonesia. Hidangan terlaris kami dibuat menggunakan bahan-bahan segar lokal untuk pengalaman kuliner yang sejati.',
-
-            // Section 3: Parallax
-            petFriendly: 'Area Ramah Hewan Peliharaan',
-            petFriendlyText: 'Nikmati hidangan Anda bersama teman berbulu kesayangan di area luar ruangan khusus kami.',
-
-            // Section 4: Menu
-            menuTitle: 'Menu',
-            menuSubtitle: 'Lihat Koleksi Makanan, Kopi & Dessert Kami',
-            viewMenu: 'Lihat Menu',
-
-            // Section 5: Contact
-            locationTitle: 'Lokasi',
-            opHours: 'Buka Setiap Hari: 09:00 - 21:00 WIB',
-            chatSupport: 'Chat Kami',
-            copy: 'Hak Cipta © 2024 Takato.id',
-        }
-    },
-    t(key) { return this.translations[this.lang][key] || key; }
-}"
-    @scroll.window="isScrolled = (window.scrollY > 50)" x-init="Alpine.store('global', $data)">
-
-    <div id="loading-screen">
-        <div class="water-fill-text" data-text="TAKATO">TAKATO</div>
-    </div>
-
-    <nav id="fixed-nav"
-        class="fixed top-0 left-0 w-full z-50 flex justify-center items-center py-4 px-4 md:px-8 transition-all duration-300"
-        :class="{
-            'bg-white/50 backdrop-blur-md shadow-md': isScrolled,
-            'bg-black/20 backdrop-blur-sm shadow-none': !
-                isScrolled
-        }">
-        <div class="w-full flex flex-row justify-between items-center max-w-7xl">
-            <a href="/" class="text-xl md:text-2xl font-extrabold font-serif tracking-wider transition-colors"
-                :class="{ 'text-[var(--color-primary-dark)]': isScrolled, 'text-[var(--color-white-contrast)]': !isScrolled }">Takato.id</a>
-
-            <div class="hidden md:flex gap-6 items-center"
-                :class="{ 'text-[var(--color-primary-dark)]': isScrolled, 'text-[var(--color-white-contrast)]': !isScrolled }">
-
-                <a href="/" class="nav-link-elegant font-bold text-sm"
-                    :class="{ 'active': currentSection === 'hero' }" x-text="t('home')"></a>
-
-                <a href="#signature" class="nav-link-elegant font-bold text-sm"
-                    :class="{ 'active': currentSection === 'signature' }" x-text="t('dining')"></a>
-
-                <a href="#menu" class="nav-link-elegant font-bold text-sm"
-                    :class="{ 'active': currentSection === 'menu' }" x-text="t('menuTitle')"></a>
-
-                <a href="#contact" class="nav-link-elegant font-bold text-sm"
-                    :class="{ 'active': currentSection === 'contact' }" x-text="t('contact')"></a>
-
-                <div class="ml-2 flex items-center text-xs font-semibold border rounded-full p-0.5 bg-white/10 backdrop-blur-sm"
-                    :class="{ 'border-gray-300': isScrolled, 'border-gray-500/50': !isScrolled }">
-                    <button @click="setLang('id')"
-                        :class="lang === 'id' ? 'bg-[var(--color-primary-accent)] text-white' : (isScrolled ?
-                            'text-gray-500' : 'text-white/80')"
-                        class="px-2 py-1 rounded-full transition">IN</button>
-                    <button @click="setLang('en')"
-                        :class="lang === 'en' ? 'bg-[var(--color-primary-accent)] text-white' : (isScrolled ?
-                            'text-gray-500' : 'text-white/80')"
-                        class="px-2 py-1 rounded-full transition">EN</button>
-                </div>
-            </div>
-
-            <button class="md:hidden text-xl text-[var(--color-primary-dark)]" @click="$store.mobileMenu.open = true">
-                <i class="fas fa-bars"></i>
-            </button>
-        </div>
-    </nav>
-
-    <div x-data class="md:hidden">
-        <div x-show="$store.mobileMenu.open" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm"
-            @click="$store.mobileMenu.open = false" style="display:none;"></div>
-        <div x-show="$store.mobileMenu.open"
-            class="fixed top-0 right-0 z-[60] w-64 h-full bg-[var(--color-light-bg)] shadow-2xl p-6"
-            x-transition:enter="transition ease-out duration-300 transform" x-transition:enter-start="translate-x-full"
-            x-transition:enter-end="translate-x-0" style="display:none;">
-            <div class="flex justify-between items-center pb-6 border-b border-gray-200">
-                <span class="font-serif font-bold text-xl">Takato.id</span>
-                <button @click="$store.mobileMenu.open = false"><i class="fas fa-times text-2xl"></i></button>
-            </div>
-            <nav class="flex flex-col gap-4 mt-6">
-                <a href="/" @click="$store.mobileMenu.open = false" class="text-lg font-semibold">Home</a>
-                <a href="#signature" @click="$store.mobileMenu.open = false" class="text-lg font-semibold">Dining</a>
-                <a href="#menu" @click="$store.mobileMenu.open = false" class="text-lg font-semibold">Menu</a>
-                <a href="#contact" @click="$store.mobileMenu.open = false" class="text-lg font-semibold">Contact</a>
-            </nav>
-        </div>
-    </div>
-
-
-    <section id="hero" class="h-screen w-full relative overflow-hidden flex items-center justify-center">
-        <div class="absolute inset-0 z-0">
-            <video src="https://video.wixstatic.com/video/ea26fd_932d48fb3b324e33a5fcda95e34ab35d/1080p/mp4/file.mp4"
-                class="w-full h-full object-cover" autoplay loop muted playsinline>
-                Your browser does not support the video tag.
-            </video>
-        </div>
-
-        <div class="absolute inset-0 bg-black/40 z-10"></div>
-
-        <div class="relative z-20 text-center p-6 text-white max-w-4xl mx-auto">
-            <p class="text-sm md:text-lg uppercase tracking-widest font-semibold text-[var(--color-tertiary-accent)] mb-4"
-                x-text="t('heroSubtitle')"></p>
-            <h1
-                class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold leading-tight animated-gradient-text transition-opacity duration-500">
-                <span x-text="t('heroTitle')">A Taste of The Tropical Nusantara</span>
-            </h1>
-            <a href="https://wa.me/+6281214831823?text=Halo,%20saya%20ingin%20reservasi%20meja%20di%20Takato%20Kitchen"
-                target="_blank"
-                class="mt-10 inline-flex items-center gap-3 px-8 py-3.5 bg-[var(--color-primary-accent)] text-white rounded-full font-semibold text-base transition-all duration-300 shadow-xl hover:bg-[var(--color-secondary-accent)]">
-                <i class="fas fa-calendar-alt"></i> <span x-text="t('reserveNow')">Reserve Now</span>
-            </a>
-        </div>
-    </section>
-
-    <section id="signature" class="py-12 md:py-16 w-full bg-[var(--color-primary-dark)] overflow-hidden text-white">
-        <div class="max-w-7xl mx-auto px-4 md:px-6">
-
-            <div class="text-center mb-12 md:mb-8">
-                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white">
-                    <span class="gradient-text-light" x-text="t('signatureTitle')">Our Signature Delights</span>
-                </h2>
-                <div class="h-1 w-24 bg-[var(--color-primary-accent)] mt-4 mx-auto"></div>
-            </div>
-        </div>
-
-        <div class="relative w-full">
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 items-center">
-
-                <div class="relative w-full h-[300px] sm:h-[400px] lg:h-auto lg:m-0 lg:pr-8">
-
-                    <div class="relative pt-[75%] lg:pt-[80%] mx-4 md:mx-0">
-
-                        <div
-                            class="absolute inset-0 m-0 w-full h-full lg:w-[calc(100%_+_2rem)] lg:ml-[-2rem] xl:w-[calc(100%_+_4rem)] xl:ml-[-4rem]">
-
-                            <img src="https://finnsbeachclub.com/wp-content/uploads/2024/04/cup-of-coffee-with-coffee-bean-on-the-wood-backgro-2024-01-09-19-54-34-utc-scaled.jpg"
-                                alt="Signature Coffee 1"
-                                class="absolute top-0 left-0 w-[75%] h-2/3 object-cover rounded-xl shadow-2xl transition-transform duration-500 hover:scale-[1.02]">
-
-                            <img src="https://i0.wp.com/melscoffeetravels.com/wp-content/uploads/2019/10/Tomunekogo_Sammeltassen.jpg?resize=768%2C1024&ssl=1"
-                                alt="Signature Coffee 2"
-                                class="absolute bottom-0 right-0 w-[75%] h-2/3 object-cover rounded-xl shadow-2xl transition-transform duration-500 hover:scale-[1.02]">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="space-y-4 text-center lg:text-left pt-12 lg:pt-0 max-w-7xl mx-auto lg:mx-0 px-4 md:px-6">
-                    <p class="uppercase tracking-widest text-sm text-gray-300 font-semibold">Our Story</p>
-                    <h3 class="font-serif text-3xl md:text-4xl font-bold text-[var(--color-light-bg)]"
-                        x-text="t('coffeeTitle')">Premium Handcrafted Coffee</h3>
-                    <p class="text-gray-300 text-base md:text-lg leading-relaxed" x-text="t('coffeeDesc')">Desc...</p>
-                    <div class="pt-4">
-                        <span
-                            class="text-xs font-semibold uppercase tracking-wider text-[var(--color-secondary-accent)] border-b border-[var(--color-secondary-accent)] pb-1">Best
-                            Seller</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 items-center">
-
-                <div
-                    class="space-y-4 text-center lg:text-left pt-12 lg:pt-0 order-2 lg:order-1 max-w-7xl mx-auto lg:mx-0 px-4 md:px-6">
-                    <p class="uppercase tracking-widest text-sm text-gray-300 font-semibold">Authentic Flavors</p>
-                    <h3 class="font-serif text-3xl md:text-4xl font-bold text-[var(--color-light-bg)]"
-                        x-text="t('foodTitle')">Authentic Nusantara Cuisine</h3>
-                    <p class="text-gray-300 text-base md:text-lg leading-relaxed" x-text="t('foodDesc')">Desc...</p>
-                    <div class="pt-4">
-                        <span
-                            class="text-xs font-semibold uppercase tracking-wider text-[var(--color-primary-accent)] border-b border-[var(--color-primary-accent)] pb-1">Chef's
-                            Recommendation</span>
-                    </div>
-                </div>
-
-                <div class="relative w-full h-[300px] sm:h-[400px] lg:h-auto lg:m-0 order-1 lg:order-2 lg:pl-8">
-
-                    <div class="relative pt-[75%] lg:pt-[80%] mx-4 md:mx-0">
-
-                        <div
-                            class="absolute inset-0 m-0 w-full h-full lg:w-[calc(100%_+_2rem)] lg:mr-[-2rem] xl:w-[calc(100%_+_4rem)] xl:mr-[-4rem]">
-
-                            <img src="https://1920lounge.com/wp-content/uploads/2024/08/6.jpg" alt="Signature Food 1"
-                                class="absolute top-0 right-0 w-[75%] h-2/3 object-cover rounded-xl shadow-2xl transition-transform duration-500 hover:scale-[1.02]">
-
-                            <img src="https://1920lounge.com/wp-content/uploads/2024/08/8.jpg" alt="Signature Food 2"
-                                class="absolute bottom-0 left-0 w-[75%] h-2/3 object-cover rounded-xl shadow-2xl transition-transform duration-500 hover:scale-[1.02]">
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section id="pet-friendly" class="parallax-bg" data-text="PET FRIENDLY" style="min-height: 500px;">
-        <div class="parallax-overlay"></div>
-        <div class="parallax-content">
-            <div class="text-center text-white relative z-30 p-4">
-                <i class="fas fa-paw text-5xl md:text-7xl text-[var(--color-primary-accent)] mb-4"></i>
-                <h2 class="font-serif text-4xl md:text-6xl font-extrabold tracking-wider mb-3">
-                    <span x-text="t('petFriendly')">Pet Friendly Area</span>
-                </h2>
-                <p class="text-lg md:text-2xl font-light max-w-2xl mx-auto" x-text="t('petFriendlyText')">
-                    Enjoy your meal with your beloved furry friends...
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <section id="menu" class="py-16 md:py-24 w-full bg-[var(--color-primary-dark)] text-white">
-        <div class="max-w-7xl mx-auto px-4 md:px-6">
-
-            <div class="text-center mb-12 md:mb-16">
-                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white">
-                    <span x-text="t('menuTitle')">Explore Our Complete Menu</span>
-                </h2>
-                <p class="text-base md:text-xl text-gray-300 mt-2" x-text="t('menuSubtitle')">See Our
-                    Food, Coffee & Dessert Collection</p>
-            </div>
-            <div class="swiper menu-swiper w-full mb-8">
-                <div class="swiper-wrapper">
-                    <div class="swiper-slide flex justify-center">
-                        <div class="rounded-xl overflow-hidden shadow-2xl h-[510px] w-full max-w-[410px]">
-                            <img src="https://1920lounge.com/wp-content/uploads/2024/08/6.jpg" alt="Menu Item 1"
-                                class="w-full h-full object-cover">
-                        </div>
-                    </div>
-                    <div class="swiper-slide flex justify-center">
-                        <div class="rounded-xl overflow-hidden shadow-2xl h-[510px] w-full max-w-[410px]">
-                            <img src="https://1920lounge.com/wp-content/uploads/2024/08/1.jpg" alt="Menu Item 2"
-                                class="w-full h-full object-cover">
-                        </div>
-                    </div>
-                    <div class="swiper-slide flex justify-center">
-                        <div class="rounded-xl overflow-hidden shadow-2xl h-[510px] w-full max-w-[410px]">
-                            <img src="https://1920lounge.com/wp-content/uploads/2024/08/12.jpg" alt="Menu Item 3"
-                                class="w-full h-full object-cover">
-                        </div>
-                    </div>
-                    <div class="swiper-slide flex justify-center">
-                        <div class="rounded-xl overflow-hidden shadow-2xl h-[510px] w-full max-w-[410px]">
-                            <img src="https://1920lounge.com/wp-content/uploads/2024/08/7.jpg" alt="Menu Item 1"
-                                class="w-full h-full object-cover">
-                        </div>
-                    </div>
-                    <div class="swiper-slide flex justify-center">
-                        <div class="rounded-xl overflow-hidden shadow-2xl h-[510px] w-full max-w-[410px]">
-                            <img src="https://1920lounge.com/wp-content/uploads/2024/08/10.jpg" alt="Menu Item 2"
-                                class="w-full h-full object-cover">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-pagination mt-4"></div>
-            </div>
-
-            <div class="text-center pt-8">
-                <a href="/menu-pdf-link.pdf" target="_blank"
-                    class="inline-flex items-center gap-2 px-10 py-3.5 bg-[var(--color-primary-accent)] hover:bg-[var(--color-secondary-accent)] text-white rounded-full font-semibold text-base transition-all shadow-xl">
-                    <i class="fas fa-book-open"></i> <span x-text="t('viewMenu')">View Menu</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact"
-        class="min-h-screen h-auto w-full text-white flex flex-col justify-between overflow-y-auto">
-
-        <div class="flex-grow flex flex-col justify-center py-10 md:py-20 px-4 bg-[var(--color-light-bg)]">
-            <div class="max-w-7xl mx-auto w-full px-4 md:px-6">
-                <div class="text-center mb-10 md:mb-16">
-                    <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-[var(--color-primary-dark)]">
-                        <span x-text="t('contact')">Contact</span> & <span class="gradient-text-dark"
-                            x-text="t('locationTitle')">Location</span>
-                    </h2>
-                    <div class="h-1 w-20 bg-[var(--color-primary-accent)] mt-4 mx-auto"></div>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-start">
-
-                    <div
-                        class="h-80 md:h-[450px] rounded-xl overflow-hidden shadow-2xl border-2 border-[var(--color-tertiary-accent)]/50">
-                        <iframe src="https://maps.google.com/maps?q=-6.6678132,106.7981633&amp;z=15&amp;output=embed"
-                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
-                    </div>
-
-                    <div class="flex flex-col space-y-8 h-full justify-between">
-
-                        <div
-                            class="bg-white p-6 md:p-8 rounded-xl shadow-xl border-t-4 border-[var(--color-primary-accent)] h-auto">
-                            <h3 class="font-serif font-extrabold text-2xl mb-4 text-[var(--color-primary-accent)]">
-                                <i class="fas fa-map-marker-alt mr-2"></i> Address
-                            </h3>
-                            <p class="text-lg text-[var(--color-primary-dark)] font-semibold mb-3">
-                                8QJX+V7F, Palasari, Kec. Cijeruk, Kabupaten Bogor, Jawa Barat 16740.
-                            </p>
-                            <p class="text-base text-gray-600 border-t pt-3 mt-3" x-text="t('opHours')">
-                                Open Daily: 06:00 AM - 10:00 PM
-                            </p>
-                        </div>
-
-                        <div
-                            class="bg-[var(--color-primary-dark)] p-6 md:p-8 rounded-xl shadow-xl text-white flex flex-col space-y-5">
-                            <h3 class="font-serif font-extrabold text-2xl text-[var(--color-primary-accent)]">
-                                <i class="fas fa-headset mr-2"></i> Quick Contact
-                            </h3>
-
-                            <a href="https://wa.me/+6281214831823" target="_blank"
-                                class="px-6 py-3 rounded-lg font-semibold text-lg flex items-center justify-center gap-3 bg-green-600 hover:bg-green-700 transition duration-300 shadow-md">
-                                <i class="fab fa-whatsapp text-xl"></i> <span x-text="t('chatSupport')">Chat
-                                    Kami</span>
-                            </a>
-
-                            <a href="https://wa.me/+6281214831823?text=Halo,%20saya%20ingin%20reservasi%20meja%20di%20Takato%20Kitchen"
-                                target="_blank"
-                                class="px-6 py-3 rounded-lg font-semibold text-lg flex items-center justify-center gap-3 bg-[var(--color-primary-accent)] hover:bg-[var(--color-secondary-accent)] transition duration-300 shadow-md">
-                                <i class="fas fa-calendar-alt text-lg"></i> <span x-text="t('reserveNow')">Reserve
-                                    Now</span>
-                            </a>
-
-                            <div class="pt-2 text-center">
-                                <p class="text-sm text-gray-400">
-                                    Email: <a href="mailto:info@takato.house"
-                                        class="text-white hover:text-[var(--color-primary-accent)] font-medium">info@takato.house</a>
-                                </p>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <footer class="w-full px-4 md:px-6 py-8 md:py-12 text-gray-300 shrink-0" style="background-color: #000000;">
-            <div class="container mx-auto">
-                <div class="grid grid-cols-1 gap-8 md:grid-cols-4">
-                    <div class="md:col-span-1 text-center md:text-left">
-                        <div class="flex items-center justify-center mb-4 md:justify-start">
-                            <a href="/"><img src="/image.png" class="w-48 md:w-32 h-auto" alt="Logo"></a>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-6 md:col-span-2 md:grid-cols-2 md:gap-8">
-                        <div>
-                            <h2 class="mb-4 text-sm font-normal"><a
-                                    class="tracking-widest font-secondary text-gradient-light"
-                                    href="/">SERVICES</a> </h2>
-                            <ul class="space-y-2 text-xs">
-                                <li><a href="/" class="text-white hover:text-accent">Property Management</a>
-                                </li>
-                                <li><a href="/" class="text-white hover:text-accent">Construction</a></li>
-                                <li><a href="/" class="text-white hover:text-accent">Interior Design</a></li>
-                                <li><a href="/" class="text-white hover:text-accent">Catering</a></li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h2 class="mb-4 text-sm font-normal"><a
-                                    class="tracking-widest font-secondary text-gradient-light"
-                                    href="#">EXPERIENCE</a></h2>
-                            <ul class="space-y-2 text-xs">
-                                <li><a href="/" class="text-white hover:text-accent">Wedding</a></li>
-                                <li><a href="/" class="text-white hover:text-accent">Corporate</a></li>
-                                <li><a href="/" class="text-white hover:text-accent">Family Gathering</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="md:col-span-1">
-                        <h2 class="mb-4 text-sm font-normal tracking-widest text-white font-secondary text-center md:text-left"
-                            style="color: var(--color-primary-accent);">CONTACT US</h2>
-                        <div class="space-y-3 text-xs md:text-sm text-center md:text-left">
-                            <div class="flex items-center justify-center md:justify-start space-x-2">
-                                <a href="https://wa.me/628113809193"
-                                    class="flex items-center text-white hover:text-accent"><i
-                                        class="fab fa-whatsapp text-lg mr-2"></i><span>+628113809193</span></a>
-                            </div>
-                            <div class="flex items-center justify-center md:justify-start space-x-2">
-                                <a href="mailto:info@takato.house"
-                                    class="flex items-center text-white hover:text-accent"><i
-                                        class="fas fa-envelope text-lg mr-2"></i><span>info@takato.house</span></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pt-6 mt-8 md:mt-12 border-t text-center md:text-left"
-                    style="border-color: rgba(255, 255, 255, 0.1);">
-                    <p class="text-xs md:text-sm text-white" x-text="t('copy')">Copyright © 2024 Takato.id. All Rights
-                        Reserved.</p>
-                </div>
-            </div>
-        </footer>
-    </section>
-
-    <div class="fixed bottom-6 right-4 md:bottom-8 md:right-6 z-[1008]">
-        <a href="https://wa.me/+6281214831823" target="_blank"
-            class="group w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-all duration-300 animated-whatsapp text-white text-3xl">
-            <i class="fab fa-whatsapp"></i>
-        </a>
-    </div>
 
     <script>
         document.addEventListener('alpine:init', () => {
-            // Inisialisasi Alpine Store untuk mengelola status menu mobile
-            Alpine.store('mobileMenu', {
-                open: false // Default: menu mobile tertutup
-            });
-        });
+            Alpine.data('restoApp', () => ({
+                mobileMenuOpen: false,
+                isScrolled: false,
+                isLoading: true,
 
-        document.addEventListener('DOMContentLoaded', () => {
-            // --- INISIALISASI SWIPER SLIDER UNTUK BAGIAN MENU ---
-            const menuSwiper = new Swiper('.menu-swiper', {
-                // Konfigurasi umum
-                slidesPerView: 1.2,
-                spaceBetween: 15,
-                centeredSlides: true,
-                loop: true,
-                grabCursor: true,
+                // Slides
+                currentSlide: 0,
+                slides: [
+                    'width_1600.webp',
+                    'width_2400.webp'
+                ],
+                slideInterval: null,
 
-                // Pagination
-                pagination: {
-                    el: '.swiper-pagination',
-                    clickable: true,
-                },
+                // Swipe Logic Variables
+                touchStartX: 0,
+                touchEndX: 0,
 
-                // --- PENGATURAN AUTOPLAY (AUTO SLIDE) ---
-                autoplay: {
-                    delay: 2000, // 2.5 detik
-                    disableOnInteraction: false,
-                    pauseOnMouseEnter: true
-                },
+                // Gallery
+                gallerySlide: 0,
+                galleryImages: [
+                    'https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=800&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=800&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=800&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1507133750069-bef72f3707a9?q=80&w=800&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop'
+                ],
+                galleryInterval: null,
 
-                // Pengaturan Responsif (Breakpoints)
-                breakpoints: {
-                    // Ketika lebar viewport >= 0px (Mobile)
-                    0: {
-                        slidesPerView: 1.1,
-                        spaceBetween: 15,
-                        centeredSlides: true
-                    },
-                    // Ketika lebar viewport >= 640px (Small/Tablet)
-                    640: {
-                        slidesPerView: 2.1,
-                        spaceBetween: 20,
-                        centeredSlides: false
-                    },
-                    // Ketika lebar viewport >= 1024px (Desktop)
-                    1024: {
-                        slidesPerView: 3.1, // Menampilkan 3 slide dengan sedikit preview slide ke-4
-                        spaceBetween: 30,
-                        centeredSlides: false
-                    },
-                },
-            });
-
-            // --- LOGIKA LOADING SCREEN AWAL ---
-            const loadingScreen = document.getElementById('loading-screen');
-            setTimeout(() => {
-                loadingScreen.style.opacity = '0';
-                loadingScreen.style.visibility = 'hidden';
-
-                setTimeout(() => loadingScreen.style.display = 'none', 500);
-            }, 2000);
-
-            // --- SCROLLSPY LOGIC UNTUK ACTIVE MENU (BARU) ---
-            // Ambil semua section yang memiliki ID
-            const sections = document.querySelectorAll('section[id]');
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        // Jika elemen terlihat, perbarui currentSection di Alpine.js Store
-                        // Menggunakan Alpine.store('global') karena Intersection Observer berada di luar scope Alpine
-                        Alpine.store('global').currentSection = entry.target.id;
+                lang: 'EN',
+                resources: {
+                    EN: {
+                        footer_service: "SERVICES",
+                        footer_policy: "Privacy Policy",
+                        footer_terms: "Terms and Condition",
+                        footer_contact: "CONTACT US"
                     }
-                });
-            }, {
-                root: null, // Mengamati dari viewport
-                // Margin root - menentukan kapan Intersection dimulai/berakhir
-                // '0px 0px -50% 0px' berarti intersection terjadi ketika section mencapai 50% dari viewport (center)
-                rootMargin: '0px 0px -50% 0px',
-                threshold: 0.1 // Mulai amati ketika 10% section terlihat
-            });
+                },
 
-            // Mulai amati setiap section
-            sections.forEach(section => {
-                observer.observe(section);
-            });
-        });
+                init() {
+                    setTimeout(() => {
+                        this.isLoading = false;
+                        this.startSlideshow();
+                        this.startGallerySlideshow();
+                    }, 3000);
+                },
+
+                startSlideshow() {
+                    this.slideInterval = setInterval(() => {
+                        this.nextSlide();
+                    }, 5000);
+                },
+                nextSlide() {
+                    this.currentSlide = (this.currentSlide + 1) % this.slides.length;
+                },
+                prevSlide() {
+                    this.currentSlide = (this.currentSlide - 1 + this.slides.length) % this.slides
+                        .length;
+                },
+
+                // Swipe Handlers for Home Section
+                swipeStart(e) {
+                    // Check if it's touch or mouse
+                    this.touchStartX = e.changedTouches ? e.changedTouches[0].screenX : e.screenX;
+                },
+                swipeEnd(e) {
+                    this.touchEndX = e.changedTouches ? e.changedTouches[0].screenX : e.screenX;
+                    this.handleSwipeGesture();
+                },
+                handleSwipeGesture() {
+                    // Threshold of 50px for swipe
+                    if (this.touchEndX < this.touchStartX - 50) {
+                        this.nextSlide(); // Swipe Left -> Next
+                        // Reset timer to avoid double jump
+                        clearInterval(this.slideInterval);
+                        this.startSlideshow();
+                    }
+                    if (this.touchEndX > this.touchStartX + 50) {
+                        this.prevSlide(); // Swipe Right -> Prev
+                        clearInterval(this.slideInterval);
+                        this.startSlideshow();
+                    }
+                },
+
+                startGallerySlideshow() {
+                    this.galleryInterval = setInterval(() => {
+                        this.nextGallery();
+                    }, 4000);
+                },
+                nextGallery() {
+                    if (this.gallerySlide >= this.galleryImages.length - 3) {
+                        this.gallerySlide = 0;
+                    } else {
+                        this.gallerySlide++;
+                    }
+                },
+                prevGallery() {
+                    if (this.gallerySlide <= 0) {
+                        this.gallerySlide = this.galleryImages.length - 3;
+                    } else {
+                        this.gallerySlide--;
+                    }
+                }
+            }))
+        })
     </script>
+</head>
+
+<body x-data="restoApp" class="bg-[#f5f5dc]">
+
+    <div id="loading-screen" :class="!isLoading ? 'loader-hidden' : ''">
+        <img src="ranting.png"
+            class="scattered-leaf top-[-10%] left-[-10%] w-[300px] md:w-[600px] rotate-12 opacity-30">
+        <img src="ranting.png"
+            class="scattered-leaf bottom-[-10%] right-[-10%] w-[300px] md:w-[600px] rotate-180 opacity-30">
+        <img src="ranting.png"
+            class="scattered-leaf top-[-5%] right-[-5%] w-[250px] md:w-[500px] -rotate-45 opacity-25">
+        <img src="ranting.png"
+            class="scattered-leaf bottom-[-5%] left-[-5%] w-[250px] md:w-[500px] -rotate-12 opacity-25">
+        <img src="ranting.png" class="scattered-leaf top-[10%] left-[20%] w-48 md:w-96 rotate-45 opacity-10">
+        <img src="ranting.png" class="scattered-leaf top-[20%] right-[30%] w-40 md:w-80 -rotate-90 opacity-10">
+        <img src="ranting.png" class="scattered-leaf bottom-[30%] left-[10%] w-36 md:w-72 rotate-180 opacity-10">
+        <img src="ranting.png" class="scattered-leaf bottom-[10%] right-[40%] w-48 md:w-96 rotate-12 opacity-10">
+        <img src="ranting.png" class="scattered-leaf top-[50%] left-[-5%] w-32 md:w-64 -rotate-45 opacity-10">
+        <img src="ranting.png" class="scattered-leaf top-[40%] right-[-5%] w-40 md:w-80 rotate-90 opacity-10">
+        <img src="ranting.png"
+            class="scattered-leaf top-1/2 left-1/4 w-[200px] md:w-[400px] -translate-y-1/2 rotate-12 opacity-5">
+        <img src="ranting.png" class="scattered-leaf top-1/3 right-1/4 w-[175px] md:w-[350px] -rotate-12 opacity-5">
+        <img src="ranting.png" class="scattered-leaf bottom-[20%] right-[20%] w-56 md:w-80 rotate-45 opacity-5">
+        <img src="ranting.png" class="scattered-leaf top-[15%] left-[40%] w-48 md:w-72 -rotate-12 opacity-5">
+
+        <div class="water-fill-text tracking-widest text-3xl md:text-7xl uppercase z-10 text-center" data-text="TAKATO">
+            TAKATO</div>
+    </div>
+
+    <div x-show="mobileMenuOpen"
+        class="fixed inset-0 z-[100] bg-[#387a62] flex flex-col justify-center items-start pl-8 md:pl-32 transition-opacity duration-500 overflow-hidden"
+        x-transition:enter="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="opacity-100"
+        x-transition:leave-end="opacity-0" style="display: none;">
+
+        <img src="ranting.png" class="scattered-leaf top-[-10%] left-[-5%] w-[400px] md:w-[700px] opacity-10 rotate-12">
+        <img src="ranting.png"
+            class="scattered-leaf bottom-[-10%] right-[-5%] w-[400px] md:w-[700px] opacity-10 rotate-180">
+        <img src="ranting.png"
+            class="scattered-leaf top-[20%] right-[-10%] w-[300px] md:w-[500px] opacity-10 -rotate-45">
+        <img src="ranting.png"
+            class="scattered-leaf bottom-[20%] left-[-10%] w-[300px] md:w-[500px] opacity-10 rotate-45">
+        <img src="ranting.png" class="scattered-leaf top-[50%] right-[10%] w-64 md:w-80 opacity-5 rotate-90">
+        <img src="ranting.png" class="scattered-leaf top-[10%] left-[40%] w-56 md:w-72 opacity-5 -rotate-12">
+        <img src="ranting.png" class="scattered-leaf bottom-[30%] left-[30%] w-72 md:w-96 opacity-5 rotate-180">
+        <img src="ranting.png" class="scattered-leaf top-[5%] right-[30%] w-48 md:w-64 opacity-5 rotate-45">
+        <img src="ranting.png" class="scattered-leaf bottom-[5%] left-[20%] w-60 md:w-80 opacity-5 -rotate-90">
+
+        <button @click="mobileMenuOpen = false"
+            class="absolute top-6 left-6 md:top-8 md:left-8 text-[#f5f5dc] text-3xl md:text-4xl hover:rotate-90 transition-transform z-50">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <nav
+            class="flex flex-col gap-6 md:gap-8 relative z-10 items-start text-left font-poppins font-bold text-white text-3xl md:text-5xl uppercase tracking-wider">
+            <a href="/house" class="hover:text-[#cb6843] transition-colors">House</a>
+            <a href="#" class="hover:text-[#cb6843] transition-colors">Coffee & Kitchen</a>
+            <a href="/login" class="hover:text-[#cb6843] transition-colors">Login</a>
+            <a href="/partnership" class="hover:text-[#cb6843] transition-colors">Partnership</a>
+        </nav>
+    </div>
+
+    <header class="fixed top-0 left-0 w-full z-50 nav-transition flex flex-col"
+        :class="isScrolled ? 'bg-[#387a62]' : 'bg-transparent'">
+
+        <div
+            class="max-w-[1920px] mx-auto w-full px-6 md:px-12 py-3 md:py-4 flex justify-between items-center relative text-white">
+            <button @click="mobileMenuOpen = true"
+                class="text-xl md:text-3xl focus:outline-none font-bold font-poppins">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="absolute left-1/2 transform -translate-x-1/2 flex flex-col items-center">
+                <div class="font-poppins font-bold text-xl md:text-3xl tracking-widest mb-0 md:mb-1">
+                    TAKATO
+                </div>
+            </div>
+
+            <div class="font-poppins font-bold text-[10px] md:text-xl tracking-wider text-right">
+                COFFEE & <br class="md:hidden">KITCHEN
+            </div>
+        </div>
+
+        <div class="w-full h-1 md:h-1.5 transition-colors duration-500"
+            :class="isScrolled ? 'bg-black' : 'bg-white opacity-90'"></div>
+
+        <div class="w-full py-2 md:py-4 hidden md:block">
+            <div
+                class="max-w-[1920px] mx-auto w-full px-6 md:px-12 flex justify-center gap-6 md:gap-16 font-poppins font-bold text-xs md:text-sm tracking-[0.2em] text-white">
+                <a href="#happening" class="hover:text-[#cb6843] transition-colors">HAPPENING</a>
+                <a href="#gallery" class="hover:text-[#cb6843] transition-colors">GALERI</a>
+                <a href="#menu-contact" class="hover:text-[#cb6843] transition-colors">MENU</a>
+                <a href="#menu-contact" class="hover:text-[#cb6843] transition-colors">CONTACT</a>
+            </div>
+        </div>
+
+        <div class="w-full h-1 md:h-1.5 transition-colors duration-500 hidden md:block"
+            :class="isScrolled ? 'bg-black' : 'bg-white'"></div>
+    </header>
+
+    <main class="snap-container" @scroll="isScrolled = ($el.scrollTop > 50)">
+
+        <section id="home" class="snap-section bg-black group" @touchstart="swipeStart" @touchend="swipeEnd"
+            @mousedown="swipeStart" @mouseup="swipeEnd">
+
+            <template x-for="(slide, index) in slides" :key="index">
+                <div class="absolute inset-0 transition-opacity duration-1000 ease-in-out"
+                    :class="currentSlide === index ? 'opacity-100' : 'opacity-0'">
+                    <img :src="slide" class="w-full h-full object-cover">
+                </div>
+            </template>
+            <div class="absolute inset-0 bg-black/20 pointer-events-none"></div>
+
+            <div class="absolute inset-0 flex items-center justify-center z-30 pointer-events-none">
+                <img src="biko.png" alt="Takato Symbol" class="w-48 md:w-96 opacity-90 drop-shadow-2xl">
+            </div>
+        </section>
+
+        <section id="happening" class="snap-section flex flex-col pt-16 md:pt-28">
+            <div class="relative w-full h-[55%] md:h-[60%] flex flex-col justify-center bg-[#cb6843]">
+                <div
+                    class="px-6 pt-8 md:pt-16 pb-4 text-center text-white font-poppins max-w-4xl mx-auto overflow-y-auto">
+                    <p class="text-xs md:text-xl leading-relaxed">
+                        <span class="font-bold">Takato Coffee and Kitchen</span> adalah perwujudan dari pengalaman
+                        kuliner yang hangat dan bersahabat. Melalui racikan rasa yang jujur dan suasana yang ramah
+                        keluarga, kami menghadirkan tempat di mana tamu dapat beristirahat, berbagi cerita, atau sekadar
+                        menikmati waktu bersama.
+                    </p>
+                    <p class="text-xs md:text-xl mt-3 md:mt-4 leading-relaxed">
+                        Setiap hidangan kami bukan hanya makanan—tetapi undangan untuk merasakan kedekatan dan
+                        kebahagiaan.
+                    </p>
+                </div>
+                <div class="triple-line-separator w-full mt-2 md:mt-4"></div>
+            </div>
+
+            <div
+                class="bg-[#f5f5dc] py-2 md:py-4 text-center shrink-0 border-t-2 md:border-t-4 border-b-2 md:border-b-4 border-black">
+                <h2 class="font-poppins font-bold text-lg md:text-3xl text-[#387a62] tracking-widest uppercase">
+                    HAPPENING
+                </h2>
+            </div>
+
+            <div class="flex-grow bg-[#f5f5dc]">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-0 h-full">
+                    <div class="overflow-hidden relative group"><img
+                            src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=600&auto=format&fit=crop"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="overflow-hidden relative group"><img
+                            src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=600&auto=format&fit=crop"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="overflow-hidden relative group"><img
+                            src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?q=80&w=600&auto=format&fit=crop"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="overflow-hidden relative group"><img
+                            src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=600&auto=format&fit=crop"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="snap-section flex flex-col pt-16 md:pt-28 bg-[#f5f5dc]">
+            <div
+                class="py-2 md:py-6 text-center shrink-0 bg-[#f5f5dc] border-t-2 md:border-t-4 border-b-2 md:border-b-4 border-black">
+                <h2
+                    class="font-poppins font-bold text-2xl md:text-5xl text-[#387a62] tracking-widest uppercase underline underline-offset-4 md:underline-offset-8 decoration-2 md:decoration-4 decoration-[#387a62]">
+                    GALLERY
+                </h2>
+            </div>
+
+            <div class="relative w-full flex-grow overflow-hidden flex items-center group">
+                <div class="flex h-full w-full transition-transform duration-700 ease-in-out"
+                    :style="`transform: translateX(-${gallerySlide * (100/3)}%)`">
+
+                    <template x-for="(img, index) in galleryImages" :key="index">
+                        <div class="min-w-[33.33%] h-full border-r border-white/50 relative">
+                            <img :src="img"
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                    </template>
+                </div>
+                <button @click="prevGallery()"
+                    class="absolute left-2 md:left-4 z-20 text-white bg-[#387a62]/50 hover:bg-[#387a62] p-2 md:p-4 rounded-full">
+                    <i class="fas fa-chevron-left text-lg md:text-xl"></i>
+                </button>
+                <button @click="nextGallery()"
+                    class="absolute right-2 md:right-4 z-20 text-white bg-[#387a62]/50 hover:bg-[#387a62] p-2 md:p-4 rounded-full">
+                    <i class="fas fa-chevron-right text-lg md:text-xl"></i>
+                </button>
+            </div>
+        </section>
+
+        <section id="menu-contact" class="snap-section flex flex-col pt-16 md:pt-28 bg-[#f5f5dc]">
+
+            <div class="flex flex-col w-full h-full">
+
+                <div class="flex flex-col h-1/2 w-full">
+                    <div
+                        class="bg-[#f5f5dc] py-2 md:py-3 text-center shrink-0 border-t-2 md:border-t-4 border-b-2 md:border-b-4 border-black">
+                        <h2
+                            class="font-poppins font-bold text-lg md:text-2xl text-[#387a62] tracking-widest uppercase underline mt-1 md:mt-2">
+                            MENU
+                        </h2>
+                    </div>
+                    <div class="relative w-full flex-grow flex items-center justify-center bg-[#cb6843]">
+                        <div class="absolute left-1/2 top-0 bottom-0 w-1 md:w-2 bg-black -translate-x-1/2 z-20"></div>
+
+                        <div
+                            class="relative z-10 flex flex-row w-full max-w-5xl px-2 md:px-6 justify-center items-center text-white">
+                            <a href="menu.pdf" target="_blank"
+                                class="text-center group cursor-pointer flex-1 pr-2 md:pr-12 block mt-2">
+                                <h3
+                                    class="font-poppins font-bold text-2xl md:text-5xl underline decoration-2 decoration-white underline-offset-4 md:underline-offset-8 group-hover:text-[#f5f5dc] group-hover:decoration-[#f5f5dc] transition-all">
+                                    FOOD
+                                </h3>
+                            </a>
+
+                            <div class="w-2 md:w-8"></div>
+
+                            <a href="menu.pdf" target="_blank"
+                                class="text-center group cursor-pointer flex-1 pl-2 md:pl-12 block mt-2">
+                                <h3
+                                    class="font-poppins font-bold text-2xl md:text-5xl underline decoration-2 decoration-white underline-offset-4 md:underline-offset-8 group-hover:text-[#f5f5dc] group-hover:decoration-[#f5f5dc] transition-all">
+                                    DRINKS
+                                </h3>
+                            </a>
+                        </div>
+
+                        <div
+                            class="absolute bottom-2 md:bottom-4 left-0 w-full flex flex-col gap-1 items-center opacity-50">
+                            <div class="w-[95%] h-[1px] md:h-[2px] bg-white"></div>
+                            <div class="w-[95%] h-[1px] md:h-[2px] bg-white"></div>
+                            <div class="w-[95%] h-[1px] md:h-[2px] bg-white"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col h-1/2 w-full">
+                    <div
+                        class="bg-[#f5f5dc] py-2 md:py-3 text-center shrink-0 border-t-2 md:border-t-4 border-b-2 md:border-b-4 border-black">
+                        <h2
+                            class="font-poppins font-bold text-lg md:text-2xl text-[#387a62] tracking-widest uppercase underline mt-1 md:mt-2">
+                            CONTACT
+                        </h2>
+                    </div>
+
+                    <div class="flex flex-row w-full flex-grow overflow-hidden">
+                        <div class="w-1/2 h-full relative border-r-2 md:border-r-4 border-black">
+                            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2694&auto=format&fit=crop"
+                                class="w-full h-full object-cover">
+                        </div>
+
+                        <div
+                            class="w-1/2 h-full bg-[#cb6843] flex flex-col justify-center px-4 md:px-12 py-2 md:py-4 text-black font-poppins overflow-y-auto">
+                            <h3 class="font-bold text-base md:text-2xl mb-1 md:mb-4 leading-tight">Takato Coffee and
+                                Kitchen</h3>
+                            <div class="text-xs md:text-lg space-y-0.5 md:space-y-1 leading-relaxed font-medium">
+                                <p>Jalan Babakan Palasari, No. 1</p>
+                                <p>Kab. Bogor</p>
+                                <p>16740</p>
+                                <p class="mt-2 md:mt-4 font-bold text-xs md:text-lg">(+62) 811 3771 988</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <footer class="snap-section footer-section bg-[#1a120b] text-white py-8 md:py-16">
+            <div
+                class="max-w-7xl w-full mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12 text-sm text-center md:text-left">
+                <div class="col-span-1 flex flex-col items-center md:items-start">
+                    <img src="biko.png" class="w-16 md:w-24 mb-4 opacity-90" onerror="this.style.display='none'">
+                    <p class="font-marcellus text-[#f5f5dc]/50 text-xs">© 2025 Takato.id</p>
+                </div>
+
+                <div class="col-span-1 md:col-span-2 flex flex-col md:flex-row justify-around gap-8 md:gap-0">
+                    <div>
+                        <h4 class="font-cinzel font-bold text-[#f5f5dc] mb-2 md:mb-6 tracking-widest uppercase">
+                            SERVICES</h4>
+                        <ul class="space-y-2 font-marcellus text-[#f5f5dc]/80">
+                            <li><a href="#" class="hover:text-[#dbc06e] transition-colors">Privacy Policy</a>
+                            </li>
+                            <li><a href="#" class="hover:text-[#dbc06e] transition-colors">Terms and
+                                    Condition</a></li>
+                            <li><a href="#" class="hover:text-[#dbc06e] transition-colors">FAQ</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-span-1">
+                    <h4 class="font-cinzel font-bold text-[#f5f5dc] mb-2 md:mb-6 tracking-widest uppercase">CONTACT US
+                    </h4>
+                    <ul class="space-y-2 font-marcellus">
+                        <li>
+                            <a href="https://wa.me/628113771988"
+                                class="hover:text-[#dbc06e] transition-colors flex items-center justify-center md:justify-start gap-2">
+                                <i class="fab fa-whatsapp"></i> +62 811 377 1988
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:info.takato@gmail.com"
+                                class="hover:text-[#dbc06e] transition-colors flex items-center justify-center md:justify-start gap-2">
+                                <i class="fas fa-envelope"></i> info.takato@gmail.com
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
 </body>
 
 </html>
