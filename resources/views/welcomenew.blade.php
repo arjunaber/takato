@@ -1,277 +1,118 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TAKATO.id - Luxury Residence, Premium Dining & Events</title>
+    <title>TAKATO - Luxury Sanctuary</title>
+
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cinzel+Decorative:wght@400;700;900&family=Libre+Baskerville:wght@400;700&family=Marcellus&display=swap"
         rel="stylesheet">
-    <script src="https://unpkg.com/@alpinejs/collapse@3.x.x/dist/cdn.min.js" defer></script>
+
+    <script src="https://unpkg.com/@alpinejs/intersect@3.x.x/dist/cdn.min.js" defer></script>
     <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
     <style>
-        /* --- CUSTOM PALETTE --- */
+        /* --- VARIABLES --- */
         :root {
-            --color-primary-dark: #3D4F42;
-            --color-primary-accent: #A8956F;
-            --color-secondary-accent: #887B57;
-            --color-tertiary-accent: #B8B097;
-            --color-light-bg: #EAEAE4;
-            --color-white-contrast: #ffffff;
-            --color-black-contrast: #000000;
+            --takato-brown: #4e3726;
+            --takato-beige: #f5f5dc;
+            --takato-light: #f8f9f0;
+            --takato-gold: #dbc06e;
+            --takato-gold-dark: #7a6200;
+            --takato-gray: #737373;
         }
 
-        /* --- FLIP CARD STYLES (ELASTIC EFFECT) --- */
-        .flip-card {
-            perspective: 1000px;
-            width: 100%;
-            height: 300px;
-            cursor: pointer;
-            position: relative;
-            z-index: 10;
-            transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-
-        /* --- LOGIC KHUSUS DESKTOP (ELASTIC / ACCORDION) --- */
-        @media (min-width: 768px) {
-            .perspective-container {
-                display: flex;
-                flex-direction: row;
-                align-items: center;
-                justify-content: center;
-                gap: 1.5rem;
-                width: 100%;
-                max-width: 1100px !important;
-            }
-
-            .flip-card {
-                flex: 1;
-                height: 300px;
-                transition: flex 0.6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.6s ease, transform 0.6s ease;
-            }
-
-            .perspective-container:hover .flip-card:not(:hover) {
-                flex: 0.8;
-                filter: brightness(0.2) grayscale(0.8);
-                transform: scale(0.95);
-            }
-
-            .perspective-container .flip-card:hover {
-                flex: 1.3;
-                filter: brightness(1) grayscale(0);
-                z-index: 20;
-                transform: scale(1.05);
-                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            }
-
-            .perspective-container:hover .flip-card:not(:hover) .card-content-wrapper {
-                opacity: 0;
-                transform: scale(0.9);
-                transition: opacity 0.3s ease, transform 0.3s ease;
-            }
-
-            .perspective-container .flip-card:hover .card-content-wrapper {
-                opacity: 1;
-                transform: scale(1);
-                transition: opacity 0.5s ease 0.2s, transform 0.5s ease 0.2s;
-            }
-        }
-
-        .card-content-wrapper {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.4s ease;
-        }
-
-        /* --- INTERAKSI KLIK --- */
-        .flip-card.zoom-active {
-            transform: scale(25) !important;
-            flex: 10 !important;
-            opacity: 0;
-            transition: transform 1.2s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.5s ease-in 0.6s;
-            z-index: 50;
-            pointer-events: none;
-        }
-
-        .flip-card.zoom-inactive {
-            flex: 0.01 !important;
-            opacity: 0;
-            filter: blur(10px);
-            margin: 0 !important;
-            padding: 0 !important;
-            transition: all 0.5s ease;
-        }
-
-        /* --- STRUKTUR KARTU --- */
-        .flip-card-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-            transform-style: preserve-3d;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-            border-radius: 20px;
-        }
-
-        .flip-card:hover .flip-card-inner {
-            transform: rotateY(180deg);
-        }
-
-        .flip-card.zoom-active .flip-card-inner {
-            transform: rotateY(0deg) !important;
-        }
-
-        .flip-card-front,
-        .flip-card-back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            backface-visibility: hidden;
-            border-radius: 20px;
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Marcellus', serif;
+            background-color: var(--takato-brown);
             overflow: hidden;
-        }
-
-        .flip-card-front {
-            background-color: rgba(255, 255, 255, 0.95);
-        }
-
-        .flip-card-back {
-            transform: rotateY(180deg);
-            background-color: var(--color-primary-dark);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .flip-card-back img {
-            width: 100%;
             height: 100%;
-            object-fit: cover;
         }
 
-        .flip-card-back-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        /* --- FONTS --- */
+        .font-cinzel-dec {
+            font-family: 'Cinzel Decorative', cursive;
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        .font-libre {
+            font-family: 'Libre Baskerville', serif;
+        }
+
+        .font-marcellus {
+            font-family: 'Marcellus', serif;
         }
 
         /* --- SCROLL SNAP --- */
-        html {
-            scroll-snap-type: y mandatory;
+        .snap-container {
             height: 100vh;
+            width: 100%;
             overflow-y: scroll;
+            scroll-snap-type: y mandatory;
             scroll-behavior: smooth;
         }
 
-        section {
+        .snap-section {
             scroll-snap-align: start;
-            scroll-snap-stop: always;
+            min-height: 100vh;
             width: 100%;
             position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--color-light-bg);
-            color: var(--color-primary-dark);
-        }
-
-        .font-serif {
-            font-family: 'Playfair Display', serif;
-        }
-
-        .animated-gradient-text {
-            background-size: 300% 300%;
-            background-image: linear-gradient(-45deg, var(--color-secondary-accent) 0%, var(--color-white-contrast) 40%, var(--color-tertiary-accent) 60%, var(--color-secondary-accent) 100%);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: gradient-shift 2s linear infinite;
-        }
-
-        @keyframes gradient-shift {
-            0% {
-                background-position: 0% 50%;
-            }
-
-            100% {
-                background-position: 100% 50%;
+        @media (max-width: 768px) {
+            .snap-section {
+                height: auto;
+                padding-top: 5rem;
+                padding-bottom: 2rem;
             }
         }
 
-        /* UI Elements */
-        .card-elegant {
-            background-color: var(--color-white-contrast);
-            border: 1px solid var(--color-light-bg);
-            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        .snap-section.footer-section {
+            height: auto;
+            min-height: auto;
+            scroll-snap-align: start;
         }
 
-        .card-elegant:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(61, 79, 66, 0.1);
-        }
-
-        .gradient-text-dark {
-            background: linear-gradient(45deg, var(--color-secondary-accent) 20%, var(--color-primary-accent) 80%);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .gradient-text-light {
-            background: linear-gradient(45deg, var(--color-tertiary-accent) 20%, var(--color-white-contrast) 80%);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .nav-link-elegant.white-text {
-            color: var(--color-white-contrast);
-        }
-
-        .nav-link-elegant.active {
-            color: var(--color-secondary-accent);
-            border-bottom: 2px solid var(--color-secondary-accent);
-            padding-bottom: 3px;
-        }
-
+        /* --- LOADING SCREEN --- */
         #loading-screen {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: var(--color-primary-dark);
+            inset: 0;
+            background-color: var(--takato-brown);
             display: flex;
             justify-content: center;
             align-items: center;
             z-index: 9999;
-            opacity: 1;
-            visibility: visible;
-            transition: opacity 0.5s ease, visibility 0.5s ease;
+            transition: opacity 1.5s ease, visibility 1.5s ease;
+        }
+
+        .loader-hidden {
+            opacity: 0 !important;
+            visibility: hidden !important;
         }
 
         .water-fill-text {
-            font-family: 'Playfair Display', serif;
-            font-size: 6rem;
-            font-weight: 800;
+            font-family: 'Libre Baskerville', serif;
+            font-weight: 700;
             position: relative;
-            -webkit-text-fill-color: var(--color-white-contrast);
+            color: rgba(245, 245, 220, 0.1);
+            -webkit-text-stroke: 0px;
         }
 
         .water-fill-text::after {
@@ -279,12 +120,11 @@
             position: absolute;
             top: 0;
             left: 0;
-            overflow: hidden;
             height: 0%;
             width: 100%;
-            color: #A8956F;
-            -webkit-text-fill-color: #A8956F;
-            animation: fill-up 2s ease-out forwards;
+            overflow: hidden;
+            color: #f5f5dc;
+            animation: fill-up 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
         }
 
         @keyframes fill-up {
@@ -297,1194 +137,509 @@
             }
         }
 
-        @media (max-width: 640px) {
-            .water-fill-text {
-                font-size: 3rem;
+        /* --- GRADIENT TEXT --- */
+        .luxury-gradient-text {
+            background-image: linear-gradient(90deg, #f8f4f4, #b49b4f, #dbc06e, #f8f4f4);
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
             }
         }
 
-        @keyframes calm-dribble {
-            0% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-10px);
-                box-shadow: 0 10px 20px rgba(37, 211, 102, 0.4);
-            }
-
-            100% {
-                transform: translateY(0);
-            }
-        }
-
-        .animated-whatsapp {
-            animation: calm-dribble 2s ease-in-out infinite;
-        }
-
-        .swiper-pagination-bullet-active {
-            background-color: var(--color-primary-accent) !important;
-        }
-
-        .compact-img {
-            height: 280px;
-        }
-
-        @media (min-height: 800px) {
-            .compact-img {
-                height: 350px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .compact-img {
-                height: 200px;
-            }
-        }
-
-        /* --- FALLING LEAVES --- */
-        .falling-leaf {
-            position: absolute;
-            top: -15%;
+        /* --- MOTION --- */
+        .animate-on-scroll {
             opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+            will-change: opacity, transform;
+        }
+
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- NAVBAR --- */
+        .nav-scrolled {
+            background-color: rgba(245, 245, 220, 0.95);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding-top: 1rem !important;
+            padding-bottom: 1rem !important;
+        }
+
+        .nav-scrolled .nav-text,
+        .nav-scrolled .nav-logo,
+        .nav-scrolled .burger-icon {
+            color: #4e3726 !important;
+        }
+
+        /* Hover Underline */
+        .hover-underline {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 2px;
+            text-decoration: none;
+        }
+
+        .hover-underline::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background: #dbc06e;
+            transition: width 0.4s ease;
+        }
+
+        .hover-underline:hover::after {
+            width: 100%;
+        }
+
+        .hover-underline-dark::after {
+            background: #4e3726;
+        }
+
+        /* Assets Scattering */
+        .scattered-leaf {
+            position: absolute;
             pointer-events: none;
-            z-index: 40;
-            will-change: transform, opacity;
-            backdrop-filter: blur(1px);
+            mix-blend-mode: overlay;
         }
 
-        .leaf-gold {
-            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
-            opacity: 0.4 !important;
-        }
-
-        .leaf-watercolor {
-            mix-blend-mode: multiply;
-            opacity: 0.25 !important;
-        }
-
-        .blur-sm-leaf {
-            filter: blur(2px);
-        }
-
-        .blur-md-leaf {
-            filter: blur(4px);
-            opacity: 0.2 !important;
-        }
-
-        @keyframes drift-gentle {
-            0% {
-                opacity: 0;
-                top: -15%;
-                transform: translateX(0) rotate(0deg);
-            }
-
-            10% {
-                opacity: 1;
-            }
-
-            25% {
-                transform: translateX(15px) rotate(5deg);
-            }
-
-            50% {
-                transform: translateX(-15px) rotate(-5deg);
-            }
-
-            75% {
-                transform: translateX(10px) rotate(3deg);
-            }
-
-            100% {
-                opacity: 0;
-                top: 110%;
-                transform: translateX(-5px) rotate(-2deg);
-            }
-        }
-
-        @keyframes slow-sway {
-            0% {
-                opacity: 0;
-                top: -15%;
-                transform: translateX(-20px) rotate(-10deg);
-            }
-
-            10% {
-                opacity: 1;
-            }
-
-            50% {
-                transform: translateX(20px) rotate(10deg);
-            }
-
-            100% {
-                opacity: 0;
-                top: 110%;
-                transform: translateX(-20px) rotate(-5deg);
-            }
-        }
-
-        @keyframes soft-tumble {
-            0% {
-                opacity: 0;
-                top: -15%;
-                transform: translateX(0) rotate(0deg) scale(1);
-            }
-
-            10% {
-                opacity: 1;
-            }
-
-            100% {
-                opacity: 0;
-                top: 110%;
-                transform: translateX(30px) rotate(45deg) scale(0.95);
-            }
-        }
-
-        .animate-leaf-1 {
-            animation: drift-gentle linear infinite;
-        }
-
-        .animate-leaf-2 {
-            animation: slow-sway linear infinite;
-        }
-
-        .animate-leaf-3 {
-            animation: soft-tumble linear infinite;
+        .snap-container::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
         }
     </style>
-</head>
-
-<body class="bg-[var(--color-light-bg)] text-[var(--color-primary-dark)]" x-data="{
-    lang: 'en',
-    setLang(newLang) { this.lang = newLang; },
-    isScrolled: false,
-
-    navigateTo(url) {
-        const loader = document.getElementById('loading-screen');
-        loader.style.display = 'flex';
-        void loader.offsetWidth;
-        loader.style.opacity = '1';
-        loader.style.visibility = 'visible';
-
-        setTimeout(() => {
-            const target = document.querySelector(url);
-            if (target) {
-                target.scrollIntoView({ behavior: 'auto' });
-                history.pushState(null, null, url);
-            }
-            setTimeout(() => {
-                loader.style.opacity = '0';
-                loader.style.visibility = 'hidden';
-                setTimeout(() => {
-                    loader.style.display = 'none';
-                    this.zooming = false;
-                    this.activeCard = null;
-                }, 500);
-            }, 500);
-        }, 1500);
-    },
-
-    translations: {
-        en: {
-            home: 'Home',
-            villa: 'Villa',
-            dining: 'Dining',
-            diningNav: 'Restaurant',
-            event: 'Events',
-            contact: 'Contact',
-
-            // Hero
-            heroTitle1: 'A Luxury Sanctuary',
-            heroTitle2: 'for Every Story',
-
-            // Buttons
-            exploreHouse: 'Explore Villa',
-            visitResto: 'Visit Restaurant',
-            checkAvailability: 'Check Availability',
-            viewMenu: 'View Menu',
-            getQuote: 'Get Quotation',
-            seePackages: 'View Packages',
-            bookStay: 'Book Your Stay',
-            inquireCatering: 'Inquire Catering',
-
-            // Special Offers (BARU)
-            promoTitle: 'Special Prize & Exclusive Offers',
-            promoDesc: 'Unlock exclusive privileges for reservations made this month. Contact us to reveal our bespoke packages.',
-            getYours: 'Claim Offer',
-
-            // Short Descs
-            villaShort: 'Exclusive private villa with a pool & lush gardens.',
-            diningShort: 'Authentic cuisine & premium coffee in nature.',
-
-            // Residence
-            welcomeHouse: 'Welcome to Takato House',
-            residenceTitle: 'Private Villa',
-            residenceDesc: 'Takato House is an exclusive luxury villa, designed for private stays and grand events. Featuring a private pool, a professional kitchen, and expansive garden areas.',
-            facilities: 'Facilities: 11 Bedrooms, Private Pool, Kitchen, Spacious Garden',
-
-            // Dining
-            welcomeKitchen: 'Welcome to Takato Kitchen & Coffee',
-            diningTitle: 'Taste of Nusantara',
-            diningDesc: 'Experience the warmth of Indonesian cuisine amidst lush greenery. The perfect sanctuary to relax with family and friends over premium coffee and authentic dishes.',
-            menuHighlights: 'Signatures: Nasi Goreng, Soto Ayam, Premium Bogor Coffee',
-
-            // Events
-            ourFriends: 'Our Friends',
-            expSubtitle: 'Curated',
-            expDesc: 'Host your most cherished moments in our magnificent venue.',
-            event: 'Experiences',
-            weddingTitle: 'Weddings',
-            weddingDesc: 'A magical venue for your special day.',
-            retreatTitle: 'Corporate Retreats',
-            retreatDesc: 'Ideal for team building and productivity.',
-            gatheringTitle: 'Family Gatherings',
-            gatheringDesc: 'Perfect spacious venue for large family reunions.',
-
-            // Catering & Footer
-            cateringTitle: 'Catering Services',
-            cateringDesc: 'Bespoke menus crafted for every occasion.',
-            locationTitle: 'Location',
-            opHours: 'Open Daily: 09:00 AM - 09:00 PM',
-            chatSupport: 'Chat with us',
-            copy: '© 2024 Takato.id. All Rights Reserved.',
-        },
-        id: {
-            home: 'Beranda',
-            villa: 'Villa',
-            dining: 'Coffee & Kitchen',
-            diningNav: 'Restoran',
-            event: 'Acara',
-            contact: 'Kontak',
-
-            // Hero
-            heroTitle1: 'Sebuah Ruang Mewah',
-            heroTitle2: 'untuk Setiap Kisah',
-
-            // Buttons
-            exploreHouse: 'Jelajahi Villa',
-            visitResto: 'Kunjungi Restoran',
-            checkAvailability: 'Cek Ketersediaan',
-            viewMenu: 'Lihat Menu',
-            getQuote: 'Dapatkan Penawaran',
-            seePackages: 'Lihat Paket',
-            bookStay: 'Reservasi Sekarang',
-            inquireCatering: 'Tanya Katering',
-
-            // Special Offers (BARU)
-            promoTitle: 'Penawaran Spesial & Eksklusif',
-            promoDesc: 'Dapatkan penawaran spesial untuk pemesanan bulan ini. Hubungi kami untuk detail paket eksklusif.',
-            getYours: 'Ambil Penawaran',
-
-            // Short Descs
-            villaShort: 'Villa pribadi eksklusif dengan kolam renang & taman.',
-            diningShort: 'Masakan otentik & kopi premium di alam terbuka.',
-
-            // Residence
-            welcomeHouse: 'Selamat Datang di Takato House',
-            residenceTitle: 'Villa Pribadi',
-            residenceDesc: 'Takato House adalah vila mewah pribadi yang sempurna untuk penginapan eksklusif atau acara besar. Dilengkapi fasilitas lengkap termasuk kolam renang pribadi, dapur luas, dan taman yang asri.',
-            facilities: 'Fasilitas: 11 Kamar Tidur, Kolam Renang, Dapur, Taman Luas',
-
-            // Dining
-            welcomeKitchen: 'Selamat Datang di Takato Kitchen & Coffee',
-            diningTitle: 'Cita Rasa Nusantara',
-            diningDesc: 'Rasakan kehangatan masakan Indonesia di tengah taman yang asri. Tempat sempurna untuk bersantai bersama keluarga dan teman ditemani kopi premium dan hidangan otentik.',
-            menuHighlights: 'Menu Favorit: Nasi Goreng, Soto Ayam, Kopi Bogor Premium',
-
-            // Events
-            ourFriends: 'Sahabat Kami',
-            expSubtitle: 'Kurasi',
-            expDesc: 'Wujudkan momen paling berharga Anda di venue megah kami.',
-            event: 'Pengalaman',
-            weddingTitle: 'Pernikahan',
-            weddingDesc: 'Tempat magis untuk hari istimewa Anda.',
-            retreatTitle: 'Corporate Retreat',
-            retreatDesc: 'Ideal untuk kegiatan team building perusahaan.',
-            gatheringTitle: 'Kumpul Keluarga',
-            gatheringDesc: 'Sangat nyaman dan luas untuk keluarga besar.',
-
-            // Catering & Footer
-            cateringTitle: 'Layanan Katering',
-            cateringDesc: 'Menu spesial untuk melengkapi setiap acara.',
-            locationTitle: 'Lokasi',
-            opHours: 'Buka: 09:00 - 21:00 WIB',
-            chatSupport: 'Chat Kami',
-            copy: 'Hak Cipta © 2024 Takato.id',
-        }
-    },
-    t(key) { return this.translations[this.lang][key] || key; }
-}"
-    @scroll.window="isScrolled = (window.scrollY > 50)">
-
-    <div id="loading-screen">
-        <div class="water-fill-text" data-text="TAKATO">TAKATO</div>
-    </div>
-
-    <div class="fixed inset-0 pointer-events-none z-[40] overflow-hidden" aria-hidden="true">
-        <img src="leaf.png" class="falling-leaf leaf-gold animate-leaf-2 w-8 md:w-12 blur-[1px]"
-            style="left: 10%; animation-duration: 18s; animation-delay: 0s;">
-        <img src="leaf.png" class="falling-leaf leaf-gold animate-leaf-3 w-10 blur-sm-leaf hidden md:block"
-            style="left: 85%; animation-duration: 22s; animation-delay: 5s;">
-        <img src="leaf.png" class="falling-leaf leaf-gold animate-leaf-2 w-14 blur-md-leaf hidden md:block"
-            style="left: 50%; animation-duration: 25s; animation-delay: 10s;">
-        <img src="leaf2.png" class="falling-leaf leaf-watercolor animate-leaf-1 w-10 md:w-16 blur-[1px]"
-            style="left: 5%; animation-duration: 15s; animation-delay: 2s;">
-        <img src="leaf2.png" class="falling-leaf leaf-watercolor animate-leaf-1 w-12 hidden md:block"
-            style="left: 25%; animation-duration: 17s; animation-delay: -5s;">
-        <img src="leaf2.png" class="falling-leaf leaf-watercolor animate-leaf-3 w-14 blur-sm-leaf hidden md:block"
-            style="left: 65%; animation-duration: 20s; animation-delay: 1s;">
-    </div>
-
-    <nav id="fixed-nav"
-        class="fixed top-0 left-0 w-full z-50 flex justify-center items-center py-4 px-4 md:px-8 transition-all duration-300"
-        :class="{ 'bg-white/25 backdrop-blur-md shadow-md': isScrolled, 'bg-transparent shadow-none': !isScrolled }">
-        <div class="w-full flex flex-row justify-between items-center max-w-7xl">
-            <a href="#home" class="text-xl md:text-2xl font-extrabold font-serif tracking-wider transition-colors"
-                :class="{ 'text-[var(--color-primary-dark)]': isScrolled, 'text-[var(--color-white-contrast)]': !isScrolled }">Takato.id</a>
-
-            <div class="hidden md:flex gap-6 items-center">
-                <a href="#home" class="nav-link-elegant font-bold text-sm" x-text="t('home')"
-                    :class="{ 'white-text': !isScrolled }"></a>
-                <a href="#residence" class="nav-link-elegant font-bold text-sm" x-text="t('villa')"
-                    :class="{ 'white-text': !isScrolled }"></a>
-                <a href="#dining" class="nav-link-elegant font-bold text-sm" x-text="t('diningNav')"
-                    :class="{ 'white-text': !isScrolled }"></a>
-                <a href="#experience" class="nav-link-elegant font-bold text-sm" x-text="t('event')"
-                    :class="{ 'white-text': !isScrolled }"></a>
-                <a href="#contact" class="nav-link-elegant font-bold text-sm" x-text="t('contact')"
-                    :class="{ 'white-text': !isScrolled }"></a>
-
-                <div
-                    class="ml-2 flex items-center text-xs font-semibold border border-gray-300 rounded-full p-0.5 bg-white/10 backdrop-blur-sm">
-                    <button @click="setLang('id')"
-                        :class="lang === 'id' ? 'bg-[var(--color-primary-accent)] text-white' : 'text-gray-500'"
-                        class="px-2 py-1 rounded-full transition">IN</button>
-                    <button @click="setLang('en')"
-                        :class="lang === 'en' ? 'bg-[var(--color-primary-accent)] text-white' : 'text-gray-500'"
-                        class="px-2 py-1 rounded-full transition">EN</button>
-                </div>
-            </div>
-
-            <button class="md:hidden text-xl"
-                :class="{ 'text-[var(--color-primary-dark)]': isScrolled, 'text-[var(--color-white-contrast)]': !isScrolled }"
-                @click="$store.mobileMenu.open = true">
-                <i class="fas fa-bars"></i>
-            </button>
-        </div>
-    </nav>
-
-    <div x-data class="md:hidden">
-        <div x-show="$store.mobileMenu.open" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm"
-            @click="$store.mobileMenu.open = false" style="display:none;"></div>
-        <div x-show="$store.mobileMenu.open"
-            class="fixed top-0 right-0 z-[60] w-64 h-full bg-[var(--color-light-bg)] shadow-2xl p-6"
-            x-transition:enter="transition ease-out duration-300 transform" x-transition:enter-start="translate-x-full"
-            x-transition:enter-end="translate-x-0" style="display:none;">
-            <div class="flex justify-between items-center pb-6 border-b border-gray-200">
-                <span class="font-serif font-bold text-xl">Takato.id</span>
-                <button @click="$store.mobileMenu.open = false"><i class="fas fa-times text-2xl"></i></button>
-            </div>
-            <nav class="flex flex-col gap-4 mt-6">
-                <a href="#home" @click="$store.mobileMenu.open = false" class="text-lg font-semibold">Home</a>
-                <a href="#residence" @click="$store.mobileMenu.open = false" class="text-lg font-semibold">Villa</a>
-                <a href="#dining" @click="$store.mobileMenu.open = false" class="text-lg font-semibold">Dining</a>
-                <a href="#experience" @click="$store.mobileMenu.open = false" class="text-lg font-semibold">Event</a>
-                <a href="#contact" @click="$store.mobileMenu.open = false" class="text-lg font-semibold">Contact</a>
-            </nav>
-        </div>
-    </div>
-
-    <section id="home" class="h-screen w-full relative overflow-hidden" x-data="{ cardHovered: false, zooming: false, activeCard: null }">
-
-        <div class="absolute inset-0 z-0">
-            <img src="/img2.jpg" class="w-full h-full object-cover">
-        </div>
-
-        <div class="absolute inset-0 bg-black transition-opacity duration-500 ease-in-out z-1"
-            :class="cardHovered ? 'opacity-90' : 'opacity-30'"></div>
-
-        <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 z-10"
-            :class="{ 'pointer-events-none': zooming }">
-
-            <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold mb-8 leading-tight animated-gradient-text mt-12 md:mt-0 transition-opacity duration-500"
-                :class="{ 'opacity-0': zooming }">
-                <span x-text="t('heroTitle1')">A Luxury Space</span><br />
-                <span x-text="t('heroTitle2')">for Every Story</span>
-            </h1>
-
-            <div class="perspective-container w-full px-4 relative flex flex-col md:flex-row gap-4 md:gap-6">
-
-                <a href="#residence" class="flip-card" @mouseenter="cardHovered = true"
-                    @mouseleave="cardHovered = false" @click.prevent="navigateTo('#residence')">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front">
-                            <div class="card-content-wrapper p-6 text-center">
-                                <div
-                                    class="bg-[var(--color-light-bg)] p-4 rounded-full mb-4 text-[var(--color-primary-dark)]">
-                                    <i class="fas fa-home text-2xl"></i>
-                                </div>
-                                <h3 class="text-xl font-bold text-[var(--color-primary-dark)] font-serif mb-2"
-                                    x-text="t('residenceTitle')">TAKATO HOUSE</h3>
-                                <p class="text-gray-600 mb-6 text-sm flex-grow flex items-center justify-center"
-                                    x-text="t('villaShort')">Short description...</p>
-                                <button
-                                    class="bg-[var(--color-primary-dark)] text-white px-6 py-2 rounded-full hover:bg-[var(--color-primary-accent)] transition text-sm shadow-md whitespace-nowrap">
-                                    <span x-text="t('exploreHouse')">Click</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="flip-card-back bg-black rounded-[20px] overflow-hidden">
-                            <img src="image.png" alt="Villa" class="w-full h-full !object-contain rounded-[20px]">
-
-                            <div class="flip-card-back-overlay rounded-[20px] !justify-end pr-8 !bg-transparent">
-                                <div
-                                    class="flex flex-col items-center gap-2 group-hover:scale-110 transition-transform duration-300">
-                                    <div
-                                        class="bg-white/20 backdrop-blur-md p-3 rounded-full border border-white/40 shadow-lg">
-                                        <i class="fas fa-arrow-right text-white text-2xl"></i>
-                                    </div>
-                                    <span
-                                        class="text-white text-xs font-bold tracking-widest uppercase shadow-black drop-shadow-md">Click</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="#dining" class="flip-card" @mouseenter="cardHovered = true"
-                    @mouseleave="cardHovered = false" @click.prevent="navigateTo('#dining')">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front">
-                            <div class="card-content-wrapper p-6 text-center">
-                                <div
-                                    class="bg-[var(--color-light-bg)] p-4 rounded-full mb-4 text-[var(--color-primary-dark)]">
-                                    <i class="fas fa-utensils text-2xl"></i>
-                                </div>
-                                <h3 class="text-xl font-bold text-[var(--color-primary-dark)] font-serif mb-2"
-                                    x-text="t('diningNav')">TAKATO RESTO</h3>
-                                <p class="text-gray-600 mb-6 text-sm flex-grow flex items-center justify-center"
-                                    x-text="t('diningShort')">Short description...</p>
-                                <button
-                                    class="bg-[var(--color-secondary-accent)] text-white px-6 py-2 rounded-full hover:bg-[var(--color-primary-accent)] transition text-sm shadow-md whitespace-nowrap">
-                                    <span x-text="t('visitResto')">Order</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="flip-card-back bg-white rounded-[20px] overflow-hidden">
-                            <img src="cafe.png" alt="Restaurant"
-                                class="w-full h-full !object-contain rounded-[20px]">
-
-                            <div class="flip-card-back-overlay rounded-[20px] !justify-end pr-8 !bg-transparent">
-                                <div
-                                    class="flex flex-col items-center gap-2 group-hover:scale-110 transition-transform duration-300">
-                                    <div
-                                        class="bg-black/5 backdrop-blur-md p-3 rounded-full border border-black/10 shadow-lg">
-                                        <i class="fas fa-arrow-right text-black text-2xl"></i>
-                                    </div>
-                                    <span class="text-black text-xs font-bold tracking-widest uppercase">Click</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-            </div>
-
-            <div class="absolute bottom-8 animate-bounce text-white hidden md:block transition-opacity duration-300"
-                :class="{ 'opacity-0': zooming }">
-                <span class="text-xs tracking-widest block mb-2 opacity-80">SCROLL</span>
-                <i class="fas fa-chevron-down"></i>
-            </div>
-        </div>
-    </section>
-
-    <section id="residence"
-        class="min-h-screen h-auto md:h-screen w-full bg-[var(--color-primary-dark)] text-white relative flex flex-col justify-center py-8">
-        <div class="max-w-7xl mx-auto px-4 w-full h-full flex flex-col justify-center">
-
-            <div class="flex flex-col items-center justify-center mb-6 text-center shrink-0">
-                <div class="animate-bounce mb-2">
-                    <i class="fas fa-long-arrow-alt-up text-2xl text-[var(--color-secondary-accent)]"></i>
-                </div>
-                <h2 class="font-serif text-2xl md:text-4xl font-bold tracking-wide" x-text="t('welcomeHouse')">Welcome
-                    to Takato House</h2>
-                <div class="h-1 w-16 bg-[var(--color-secondary-accent)] mt-2"></div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center mb-6 shrink-0">
-                <div class="relative group mx-auto w-full max-w-lg">
-                    <div class="absolute -inset-2 bg-[var(--color-secondary-accent)] rounded-lg opacity-30 blur-sm">
-                    </div>
-                    <div
-                        class="relative w-full rounded-lg overflow-hidden border border-[var(--color-secondary-accent)] shadow-2xl compact-img">
-                        <img src="https://masterpiece.co.id/wp-content/uploads/2023/12/Denah-Lantai-Bawah.webp"
-                            alt="Takato House Residence" class="w-full h-full object-cover">
-                        <div class="absolute bottom-2 left-2 bg-black/60 px-3 py-1 rounded backdrop-blur-sm">
-                            <p class="text-xs font-semibold text-[var(--color-tertiary-accent)]">5,600 m² Area</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="space-y-4 text-center lg:text-left">
-                    <h3 class="font-serif text-2xl md:text-3xl font-bold text-[var(--color-light-bg)]"
-                        x-text="t('residenceTitle')">Private Villa</h3>
-                    <p class="text-gray-300 text-sm md:text-base leading-snug line-clamp-3"
-                        x-text="t('residenceDesc')">Desc...</p>
-                    <div class="p-3 bg-white/5 rounded-lg border border-white/10 backdrop-blur-sm inline-block w-full">
-                        <p class="text-[var(--color-secondary-accent)] text-xs font-semibold mb-1"><i
-                                class="fas fa-star mr-1"></i>Highlight</p>
-                        <p class="text-xs text-gray-300" x-text="t('facilities')">Facilities...</p>
-                    </div>
-                    <div class="pt-2">
-                        <a href="/house" target="_blank"
-                            class="inline-flex items-center gap-2 px-6 py-2 bg-[var(--color-secondary-accent)] hover:bg-[var(--color-primary-accent)] text-white rounded-full font-semibold text-sm transition-all shadow-md">
-                            <span x-text="t('checkAvailability')">Check</span> <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="border-t border-white/10 pt-4 shrink-0">
-                <div class="flex items-center justify-center gap-4 mb-4">
-                    <div class="h-px bg-white/20 w-12 md:w-24"></div>
-                    <h3 class="font-serif text-lg md:text-xl font-bold text-[var(--color-tertiary-accent)] uppercase tracking-wider"
-                        x-text="t('ourFriends')">Our Friends</h3>
-                    <div class="h-px bg-white/20 w-12 md:w-24"></div>
-                </div>
-
-                <div class="swiper reviews-swiper w-full">
-                    <div class="swiper-wrapper">
-                        <div class="swiper-slide h-auto">
-                            <div
-                                class="bg-white/10 backdrop-blur-sm p-4 rounded-lg border border-white/5 h-full flex flex-col justify-between">
-                                <div>
-                                    <div class="flex text-[var(--color-secondary-accent)] text-xs mb-2">
-                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i>
-                                    </div>
-                                    <p class="text-gray-300 italic text-xs mb-2 line-clamp-3">"The villa is massive!
-                                        Perfect for our big family reunion. The pool is clean and the air is so fresh."
-                                    </p>
-                                </div>
-                                <span class="font-semibold text-xs text-white">- Budi Santoso</span>
-                            </div>
-                        </div>
-                        <div class="swiper-slide h-auto">
-                            <div
-                                class="bg-white/10 backdrop-blur-sm p-4 rounded-lg border border-white/5 h-full flex flex-col justify-between">
-                                <div>
-                                    <div class="flex text-[var(--color-secondary-accent)] text-xs mb-2">
-                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i>
-                                    </div>
-                                    <p class="text-gray-300 italic text-xs mb-2 line-clamp-3">"Very private. We loved
-                                        the kitchen facilities, complete and clean. Highly recommended."</p>
-                                </div>
-                                <span class="font-semibold text-xs text-white">- Sarah Jenkins</span>
-                            </div>
-                        </div>
-                        <div class="swiper-slide h-auto">
-                            <div
-                                class="bg-white/10 backdrop-blur-sm p-4 rounded-lg border border-white/5 h-full flex flex-col justify-between">
-                                <div>
-                                    <div class="flex text-[var(--color-secondary-accent)] text-xs mb-2">
-                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i>
-                                    </div>
-                                    <p class="text-gray-300 italic text-xs mb-2 line-clamp-3">"Best healing spot near
-                                        Jakarta. No traffic noise, just nature sounds."</p>
-                                </div>
-                                <span class="font-semibold text-xs text-white">- Andi Pratama</span>
-                            </div>
-                        </div>
-                        <div class="swiper-slide h-auto">
-                            <div
-                                class="bg-white/10 backdrop-blur-sm p-4 rounded-lg border border-white/5 h-full flex flex-col justify-between">
-                                <div>
-                                    <div class="flex text-[var(--color-secondary-accent)] text-xs mb-2">
-                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i>
-                                    </div>
-                                    <p class="text-gray-300 italic text-xs mb-2 line-clamp-3">"Halaman luas banget,
-                                        anak-anak puas lari-larian. Staff sangat ramah."</p>
-                                </div>
-                                <span class="font-semibold text-xs text-white">- Citra Lestari</span>
-                            </div>
-                        </div>
-                        <div class="swiper-slide h-auto">
-                            <div
-                                class="bg-white/10 backdrop-blur-sm p-4 rounded-lg border border-white/5 h-full flex flex-col justify-between">
-                                <div>
-                                    <div class="flex text-[var(--color-secondary-accent)] text-xs mb-2">
-                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i>
-                                    </div>
-                                    <p class="text-gray-300 italic text-xs mb-2 line-clamp-3">"Held our intimate
-                                        wedding here. The garden setup was magical."</p>
-                                </div>
-                                <span class="font-semibold text-xs text-white">- Dimas & Rina</span>
-                            </div>
-                        </div>
-                        <div class="swiper-slide h-auto">
-                            <div
-                                class="bg-white/10 backdrop-blur-sm p-4 rounded-lg border border-white/5 h-full flex flex-col justify-between">
-                                <div>
-                                    <div class="flex text-[var(--color-secondary-accent)] text-xs mb-2">
-                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i>
-                                    </div>
-                                    <p class="text-gray-300 italic text-xs mb-2 line-clamp-3">"Luxury vibes with
-                                        affordable price for large groups. Will come back!"</p>
-                                </div>
-                                <span class="font-semibold text-xs text-white">- Michael T.</span>
-                            </div>
-                        </div>
-                        <div class="swiper-slide h-auto">
-                            <div
-                                class="bg-white/10 backdrop-blur-sm p-4 rounded-lg border border-white/5 h-full flex flex-col justify-between">
-                                <div>
-                                    <div class="flex text-[var(--color-secondary-accent)] text-xs mb-2">
-                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i>
-                                    </div>
-                                    <p class="text-gray-300 italic text-xs mb-2 line-clamp-3">"Kamar tidurnya banyak
-                                        dan bersih. AC dingin, water heater lancar."</p>
-                                </div>
-                                <span class="font-semibold text-xs text-white">- Ibu Ratna</span>
-                            </div>
-                        </div>
-                        <div class="swiper-slide h-auto">
-                            <div
-                                class="bg-white/10 backdrop-blur-sm p-4 rounded-lg border border-white/5 h-full flex flex-col justify-between">
-                                <div>
-                                    <div class="flex text-[var(--color-secondary-accent)] text-xs mb-2">
-                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i>
-                                    </div>
-                                    <p class="text-gray-300 italic text-xs mb-2 line-clamp-3">"Pengalaman menginap yang
-                                        luar biasa. Sangat recommended!"</p>
-                                </div>
-                                <span class="font-semibold text-xs text-white">- Ferry Irawan</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="dining"
-        class="min-h-screen h-auto md:h-screen w-full bg-[var(--color-light-bg)] text-[var(--color-primary-dark)] relative flex flex-col justify-center py-8">
-        <div class="max-w-7xl mx-auto px-4 w-full h-full flex flex-col justify-center">
-
-            <div class="flex flex-col items-center justify-center mb-6 text-center shrink-0">
-                <div class="animate-bounce mb-2"><i
-                        class="fas fa-long-arrow-alt-up text-2xl text-[var(--color-secondary-accent)]"></i></div>
-                <h2 class="font-serif text-2xl md:text-4xl font-bold tracking-wide" x-text="t('welcomeKitchen')">
-                    Welcome to Takato Kitchen</h2>
-                <div class="h-1 w-16 bg-[var(--color-secondary-accent)] mt-2"></div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center mb-6 shrink-0">
-                <div class="space-y-4 text-center lg:text-left order-2 lg:order-1">
-                    <h3 class="font-serif text-2xl md:text-3xl font-bold text-[var(--color-primary-dark)]"
-                        x-text="t('diningTitle')">Taste of Nusantara</h3>
-                    <p class="text-gray-600 text-sm md:text-base leading-snug line-clamp-3" x-text="t('diningDesc')">
-                        Desc...</p>
-                    <div
-                        class="p-3 bg-white rounded-lg border border-[var(--color-tertiary-accent)] shadow-sm inline-block w-full">
-                        <p class="text-[var(--color-primary-accent)] text-xs font-semibold mb-1"><i
-                                class="fas fa-utensils mr-1"></i>Favorite</p>
-                        <p class="text-xs text-gray-600 italic" x-text="t('menuHighlights')">Menu...</p>
-                    </div>
-                    <div class="pt-2">
-                        <a href="/restaurant"
-                            class="inline-flex items-center gap-2 px-6 py-2 bg-white text-[var(--color-primary-dark)] border border-[var(--color-secondary-accent)] hover:bg-[var(--color-secondary-accent)] hover:text-white rounded-full font-semibold text-sm transition-all shadow-md">
-                            <span x-text="t('viewMenu')">Menu</span> <i class="fas fa-book-open"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="relative group mx-auto w-full max-w-lg order-1 lg:order-2">
-                    <div class="absolute -inset-2 bg-[var(--color-primary-dark)] rounded-lg opacity-10 blur-sm"></div>
-                    <div
-                        class="relative w-full rounded-lg overflow-hidden border border-[var(--color-primary-dark)] shadow-2xl compact-img">
-                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=2574&auto=format&fit=crop"
-                            alt="Takato Kitchen" class="w-full h-full object-cover">
-                        <div class="absolute top-2 right-2 bg-white/80 px-3 py-1 rounded backdrop-blur-sm">
-                            <p class="text-xs font-bold text-[var(--color-primary-dark)]">09:00 - 21:00</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="border-t border-[var(--color-tertiary-accent)] pt-4 shrink-0">
-                <div class="flex items-center justify-center gap-4 mb-4 text-[var(--color-primary-dark)]">
-                    <div class="h-px bg-[var(--color-primary-dark)] w-12 md:w-24"></div>
-                    <h3 class="font-serif text-lg md:text-xl font-bold uppercase tracking-wider"
-                        x-text="t('ourFriends')">Our Friends</h3>
-                    <div class="h-px bg-[var(--color-primary-dark)] w-12 md:w-24"></div>
-                </div>
-
-                <div class="swiper reviews-swiper w-full">
-                    <div class="swiper-wrapper">
-                        <div class="swiper-slide h-auto">
-                            <div
-                                class="bg-white p-4 rounded-lg border border-[var(--color-tertiary-accent)] shadow-sm h-full flex flex-col justify-between">
-                                <div>
-                                    <div class="flex text-[var(--color-primary-accent)] text-xs mb-2">
-                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i>
-                                    </div>
-                                    <p class="text-gray-600 italic text-xs mb-2 line-clamp-3">"Great coffee, chill
-                                        vibes. The manual brew is a must try!"</p>
-                                </div>
-                                <span class="font-semibold text-xs text-gray-800">- Dina M.</span>
-                            </div>
-                        </div>
-                        <div class="swiper-slide h-auto">
-                            <div
-                                class="bg-white p-4 rounded-lg border border-[var(--color-tertiary-accent)] shadow-sm h-full flex flex-col justify-between">
-                                <div>
-                                    <div class="flex text-[var(--color-primary-accent)] text-xs mb-2">
-                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i>
-                                    </div>
-                                    <p class="text-gray-600 italic text-xs mb-2 line-clamp-3">"Nasi Goreng Kampoeng
-                                        nya
-                                        juara! Rasanya otentik banget."</p>
-                                </div>
-                                <span class="font-semibold text-xs text-gray-800">- Rahmat Hidayat</span>
-                            </div>
-                        </div>
-                        <div class="swiper-slide h-auto">
-                            <div
-                                class="bg-white p-4 rounded-lg border border-[var(--color-tertiary-accent)] shadow-sm h-full flex flex-col justify-between">
-                                <div>
-                                    <div class="flex text-[var(--color-primary-accent)] text-xs mb-2">
-                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i>
-                                    </div>
-                                    <p class="text-gray-600 italic text-xs mb-2 line-clamp-3">"Cozy place for work
-                                        (WFC). Wifi kencang, colokan banyak."</p>
-                                </div>
-                                <span class="font-semibold text-xs text-gray-800">- Fajar Nugraha</span>
-                            </div>
-                        </div>
-                        <div class="swiper-slide h-auto">
-                            <div
-                                class="bg-white p-4 rounded-lg border border-[var(--color-tertiary-accent)] shadow-sm h-full flex flex-col justify-between">
-                                <div>
-                                    <div class="flex text-[var(--color-primary-accent)] text-xs mb-2">
-                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i>
-                                    </div>
-                                    <p class="text-gray-600 italic text-xs mb-2 line-clamp-3">"Hidden gem in Bogor.
-                                        The
-                                        ambiance at night is so romantic."</p>
-                                </div>
-                                <span class="font-semibold text-xs text-gray-800">- Clara S.</span>
-                            </div>
-                        </div>
-                        <div class="swiper-slide h-auto">
-                            <div
-                                class="bg-white p-4 rounded-lg border border-[var(--color-tertiary-accent)] shadow-sm h-full flex flex-col justify-between">
-                                <div>
-                                    <div class="flex text-[var(--color-primary-accent)] text-xs mb-2">
-                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i>
-                                    </div>
-                                    <p class="text-gray-600 italic text-xs mb-2 line-clamp-3">"Soto Ayam nya enak,
-                                        kuahnya seger. Harga juga reasonable."</p>
-                                </div>
-                                <span class="font-semibold text-xs text-gray-800">- Ibu Wati</span>
-                            </div>
-                        </div>
-                        <div class="swiper-slide h-auto">
-                            <div
-                                class="bg-white p-4 rounded-lg border border-[var(--color-tertiary-accent)] shadow-sm h-full flex flex-col justify-between">
-                                <div>
-                                    <div class="flex text-[var(--color-primary-accent)] text-xs mb-2">
-                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i>
-                                    </div>
-                                    <p class="text-gray-600 italic text-xs mb-2 line-clamp-3">"Pelayanan ramah,
-                                        tempat
-                                        bersih. Cocok buat nongkrong sore."</p>
-                                </div>
-                                <span class="font-semibold text-xs text-gray-800">- Dedi K.</span>
-                            </div>
-                        </div>
-                        <div class="swiper-slide h-auto">
-                            <div
-                                class="bg-white p-4 rounded-lg border border-[var(--color-tertiary-accent)] shadow-sm h-full flex flex-col justify-between">
-                                <div>
-                                    <div class="flex text-[var(--color-primary-accent)] text-xs mb-2">
-                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i>
-                                    </div>
-                                    <p class="text-gray-600 italic text-xs mb-2 line-clamp-3">"Tempatnya
-                                        instagramable
-                                        banget, banyak spot foto."</p>
-                                </div>
-                                <span class="font-semibold text-xs text-gray-800">- Sisca E.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="experience" class="py-10 md:py-20 mobile-py-10">
-        <div class="max-w-7xl mx-auto px-4 md:px-6">
-
-            <div class="text-center mb-10 md:mb-16">
-                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-[var(--color-primary-dark)]">
-                    <span x-text="t('expSubtitle')">Curated</span> <span class="gradient-text-dark"
-                        x-text="t('event')">Experiences</span>
-                </h2>
-                <p class="text-base md:text-xl text-gray-600 mt-4 max-w-4xl mx-auto" x-text="t('expDesc')">Host your
-                    moments...</p>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-6 md:gap-8">
-                <a href="/events/wedding"
-                    class="card-elegant rounded-xl shadow-luxury space-y-4 cursor-pointer group block" @click.stop>
-                    <div class="h-48 w-full overflow-hidden rounded-t-xl">
-                        <img src="/wedding.jpg" alt="Wedding"
-                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                    </div>
-                    <div class="p-6 md:p-8 space-y-4">
-                        <h3 class="font-serif text-xl md:text-2xl font-bold mb-3 text-[var(--color-primary-dark)]"
-                            x-text="t('weddingTitle')">Weddings</h3>
-                        <p class="text-sm md:text-base text-gray-700 mb-4" x-text="t('weddingDesc')">Desc...</p>
-                        <span
-                            class="text-xs md:text-sm text-[var(--color-primary-accent)] font-semibold hover:underline"
-                            x-text="t('seePackages')">See Packages <i
-                                class="fas fa-arrow-right text-xs ml-1"></i></span>
-                    </div>
-                </a>
-
-                <a href="/events/retreat"
-                    class="card-elegant rounded-xl shadow-luxury space-y-4 cursor-pointer group block" @click.stop>
-                    <div class="h-48 w-full overflow-hidden rounded-t-xl">
-                        <img src="https://cdn.prod.website-files.com/61eb3f79cfe8dd4bf6350818/63ff7b38bcf6a055318acdfd_PACE-EmmaCrystalWorkshop-2-scaled.webp"
-                            alt="Retreat"
-                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                    </div>
-                    <div class="p-6 md:p-8 space-y-4">
-                        <h3 class="font-serif text-xl md:text-2xl font-bold mb-3 text-[var(--color-primary-dark)]"
-                            x-text="t('retreatTitle')">Corporate Retreats</h3>
-                        <p class="text-sm md:text-base text-gray-700 mb-4" x-text="t('retreatDesc')">Desc...</p>
-                        <span
-                            class="text-xs md:text-sm text-[var(--color-primary-accent)] font-semibold hover:underline"
-                            x-text="t('getQuote')">Get Quotation <i
-                                class="fas fa-arrow-right text-xs ml-1"></i></span>
-                    </div>
-                </a>
-
-                <a href="/events/gathering"
-                    class="card-elegant rounded-xl shadow-luxury space-y-4 cursor-pointer group block" @click.stop>
-                    <div class="h-48 w-full overflow-hidden rounded-t-xl">
-                        <img src="https://images.stockcake.com/public/8/5/7/8570134f-7780-4b73-a459-59c5257e2615_large/family-dinner-gathering-stockcake.jpg"
-                            alt="Gathering"
-                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                    </div>
-                    <div class="p-6 md:p-8 space-y-4">
-                        <h3 class="font-serif text-xl md:text-2xl font-bold mb-3 text-[var(--color-primary-dark)]"
-                            x-text="t('gatheringTitle')">Family Gatherings</h3>
-                        <p class="text-sm md:text-base text-gray-700 mb-4" x-text="t('gatheringDesc')">Desc...</p>
-                        <span
-                            class="text-xs md:text-sm text-[var(--color-primary-accent)] font-semibold hover:underline"
-                            x-text="t('bookStay')">Book Your Stay <i
-                                class="fas fa-arrow-right text-xs ml-1"></i></span>
-                    </div>
-                </a>
-            </div>
-
-            <div class="mt-8 space-y-6">
-
-                <div
-                    class="card-elegant rounded-xl shadow-luxury p-6 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 group relative overflow-hidden">
-                    <div
-                        class="absolute top-0 right-0 w-32 h-32 bg-[var(--color-primary-accent)]/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2">
-                    </div>
-
-                    <div class="relative z-10 text-center md:text-left">
-                        <h3 class="font-serif text-2xl md:text-3xl font-bold text-[var(--color-primary-dark)] mb-2">
-                            <span class="gradient-text-dark" x-text="t('promoTitle')">Special Prize & Exclusive
-                                Offers</span>
-                        </h3>
-                        <p class="text-gray-600 text-sm md:text-base max-w-2xl" x-text="t('promoDesc')">
-                            Dapatkan penawaran spesial...
-                        </p>
-                    </div>
-
-                    <a href="https://wa.me/+6281214831823?text=Halo,%20saya%20tertarik%20dengan%20Special%20Prize/Offer%20di%20Takato"
-                        target="_blank"
-                        class="relative z-10 inline-flex items-center gap-2 px-8 py-3 bg-[var(--color-primary-dark)] text-white rounded-full font-semibold hover:bg-[var(--color-primary-accent)] transition-all duration-300 shadow-md whitespace-nowrap group-hover:scale-105">
-                        <span x-text="t('getYours')">Get Yours</span>
-                        <i class="fab fa-whatsapp text-lg"></i>
-                    </a>
-                </div>
-
-                <div
-                    class="card-elegant rounded-xl shadow-luxury p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6 group">
-                    <div class="flex flex-col md:flex-row items-center gap-6 w-full">
-                        <div
-                            class="w-16 h-16 rounded-full bg-[var(--color-light-bg)] flex items-center justify-center shrink-0 text-[var(--color-primary-dark)]">
-                            <i class="fas fa-utensils text-2xl"></i>
-                        </div>
-
-                        <div class="text-center md:text-left flex-grow">
-                            <h3 class="font-serif text-xl md:text-2xl font-bold text-[var(--color-primary-dark)] mb-2"
-                                x-text="t('cateringTitle')">
-                                Catering Services
-                            </h3>
-                            <p class="text-gray-600 text-sm md:text-base" x-text="t('cateringDesc')">
-                                Menu spesial dengan cita rasa otentik untuk setiap acara Anda.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
-                        <a href="https://wa.me/+6281214831823?text=Halo,%20saya%20ingin%20tanya%20tentang%20Catering"
-                            target="_blank"
-                            class="px-6 py-2.5 rounded-full font-semibold text-sm bg-green-600 text-white hover:bg-green-700 transition-all text-center shadow-md flex items-center justify-center gap-2">
-                            <span>Chat</span> <i class="fab fa-whatsapp"></i>
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section id="contact"
-        class="min-h-screen h-auto w-full bg-[var(--color-primary-dark)] text-white flex flex-col justify-between overflow-y-auto">
-
-        <div class="flex-grow flex flex-col justify-center py-10 md:py-20 px-4">
-            <div class="max-w-xl md:max-w-4xl mx-auto px-4 md:px-6 w-full">
-                <div class="text-center mb-8 md:mb-10">
-                    <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white">
-                        <span x-text="t('contact')">Contact</span> & <span class="gradient-text-light"
-                            x-text="t('locationTitle')">Location</span>
-                    </h2>
-                </div>
-                <div class="space-y-6 md:space-y-8">
-                    <div class="space-y-4">
-                        <div class="h-64 md:h-80 rounded-xl overflow-hidden shadow-luxury border border-gray-200">
-                            <iframe
-                                src="https://maps.google.com/maps?q=-6.6678132,106.7981633&amp;z=15&amp;output=embed"
-                                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
-                                referrerpolicy="no-referrer-when-downgrade">
-                            </iframe>
-                        </div>
-                        <div class="card-elegant p-4 md:p-6 rounded-xl shadow-luxury">
-                            <div
-                                class="flex flex-col md:flex-row gap-4 items-center justify-between text-[var(--color-primary-dark)]">
-                                <div class="text-center md:text-left">
-                                    <p class="font-serif font-bold text-lg md:text-xl">Jalan Raya Puncak, Ciawi, Bogor
-                                    </p>
-                                    <p class="text-sm md:text-base mt-1" x-text="t('opHours')">Operating Hours...</p>
-                                </div>
-                                <a href="https://wa.me/+6281214831823" target="_blank"
-                                    class="px-8 py-3.5 rounded-md font-semibold text-sm md:text-lg flex items-center justify-center gap-2 hover:shadow-lg bg-green-600 text-white hover:bg-green-700 transition duration-300 w-full md:w-auto">
-                                    <i class="fab fa-whatsapp"></i> <span x-text="t('chatSupport')">Chat</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <footer class="w-full px-4 md:px-6 py-8 md:py-12 text-gray-300 shrink-0" style="background-color: #000000;">
-            <div class="container mx-auto">
-                <div class="grid grid-cols-1 gap-8 md:grid-cols-4">
-                    <div class="md:col-span-1 text-center md:text-left">
-                        <div class="flex items-center justify-center mb-4 md:justify-start">
-                            <a href="/"><img src="/image.png" class="w-48 md:w-32 h-auto" alt="Logo"></a>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-6 md:col-span-2 md:grid-cols-2 md:gap-8">
-                        <div>
-                            <h2 class="mb-4 text-sm font-normal"><a
-                                    class="tracking-widest font-secondary text-gradient-light"
-                                    href="/">SERVICES</a></h2>
-                            <ul class="space-y-2 text-xs">
-                                <li><a href="/" class="text-white hover:text-accent">Property Management</a>
-                                </li>
-                                <li><a href="/" class="text-white hover:text-accent">Construction</a></li>
-                                <li><a href="/" class="text-white hover:text-accent">Interior Design</a></li>
-                                <li><a href="/" class="text-white hover:text-accent">Catering</a></li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h2 class="mb-4 text-sm font-normal"><a
-                                    class="tracking-widest font-secondary text-gradient-light"
-                                    href="#">EXPERIENCE</a></h2>
-                            <ul class="space-y-2 text-xs">
-                                <li><a href="/" class="text-white hover:text-accent">Wedding</a></li>
-                                <li><a href="/" class="text-white hover:text-accent">Corporate</a></li>
-                                <li><a href="/" class="text-white hover:text-accent">Family Gathering</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="md:col-span-1">
-                        <h2 class="mb-4 text-sm font-normal tracking-widest text-white font-secondary text-center md:text-left"
-                            style="color: var(--color-primary-accent);">CONTACT US</h2>
-                        <div class="space-y-3 text-xs md:text-sm text-center md:text-left">
-                            <div class="flex items-center justify-center md:justify-start space-x-2">
-                                <a href="https://wa.me/628113809193"
-                                    class="flex items-center text-white hover:text-accent"><i
-                                        class="fab fa-whatsapp text-lg mr-2"></i><span>+628113809193</span></a>
-                            </div>
-                            <div class="flex items-center justify-center md:justify-start space-x-2">
-                                <a href="mailto:info@takato.house"
-                                    class="flex items-center text-white hover:text-accent"><i
-                                        class="fas fa-envelope text-lg mr-2"></i><span>info@takato.house</span></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pt-6 mt-8 md:mt-12 border-t text-center md:text-left"
-                    style="border-color: rgba(255, 255, 255, 0.1);">
-                    <p class="text-xs md:text-sm text-white" x-text="t('copy')">Copyright © 2024 Takato.id. All Rights
-                        Reserved.</p>
-                </div>
-            </div>
-        </footer>
-    </section>
-
-    <div class="fixed bottom-6 right-4 md:bottom-8 md:right-6 z-[1008]">
-        <a href="https://wa.me/+6281214831823" target="_blank"
-            class="group w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-all duration-300 animated-whatsapp text-white text-3xl">
-            <i class="fab fa-whatsapp"></i>
-        </a>
-    </div>
 
     <script>
         document.addEventListener('alpine:init', () => {
-            // Inisialisasi Alpine Store untuk mengelola status menu mobile
-            Alpine.store('mobileMenu', {
-                open: false // Default: menu mobile tertutup
-            });
-        });
+            Alpine.data('app', () => ({
+                mobileMenuOpen: false,
+                isScrolled: false,
+                isLoading: true,
+                lang: 'EN',
 
-        document.addEventListener('DOMContentLoaded', () => {
-            // Ambil semua elemen navigasi utama
-            const navLinks = document.querySelectorAll('.nav-link-elegant');
-            // Ambil semua elemen section yang memiliki ID untuk dijadikan target scroll-snap
-            const sections = document.querySelectorAll('section[id]');
-
-            /**
-             * Fungsi untuk mengaktifkan link navigasi berdasarkan posisi scroll.
-             * Ini mendukung fungsionalitas scroll-snap dan penanda posisi aktif.
-             */
-            function onScroll() {
-                let current = 'home'; // Tetapkan default section saat di paling atas
-
-                // Iterasi melalui setiap section
-                sections.forEach(sec => {
-                    const rect = sec.getBoundingClientRect();
-
-                    // Cek jika bagian tengah viewport berada di dalam batas section
-                    // Ini menandakan section tersebut adalah yang aktif (saat ini terlihat)
-                    if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
-                        current = sec.getAttribute('id');
+                resources: {
+                    ID: {
+                        menu_house: "House",
+                        menu_resto: "Coffee & Kitchen",
+                        menu_partner: "Partnership",
+                        menu_login: "Masuk",
+                        check_avail: "Cek Ketersediaan",
+                        hero_title_1: "A Luxury Sanctuary",
+                        hero_title_2: "for Every Story",
+                        explore_house: "Jelajahi House",
+                        explore_resto: "Jelajahi Resto",
+                        partner_title: "Mari bermitra\ndengan kami.",
+                        form_name: "NAMA",
+                        form_email: "E-MAIL",
+                        form_subject: "SUBJEK",
+                        form_submit: "Kirim Pesan",
+                        takato_hideout: "Takato's Hideout",
+                        group_title: "Takato Group",
+                        group_subtitle: "ekosistem perhotelan dan gaya hidup yang berkomitmen menyediakan ruang dan pengalaman yang akan membekas di hati Anda.",
+                        group_desc: "Di Takato Group, setiap ruang diciptakan dengan niat di mana kenyamanan berkelas, keramahan yang hangat, dan pengalaman penuh makna bersatu untuk mengubah momen menjadi kenangan indah.",
+                        house_card_title: "House",
+                        house_card_sub: "Tempat Perlindungan Pribadi",
+                        resto_card_title: "Coffee & Kitchen",
+                        resto_card_sub: "Cita Rasa Otentik",
+                        footer_service: "LAYANAN",
+                        footer_policy: "Kebijakan Privasi",
+                        footer_terms: "Syarat & Ketentuan",
+                        footer_contact: "HUBUNGI KAMI"
+                    },
+                    EN: {
+                        menu_house: "House",
+                        menu_resto: "Coffee & Kitchen",
+                        menu_partner: "Partnership",
+                        menu_login: "Login",
+                        check_avail: "Check Availability",
+                        hero_title_1: "A Luxury Sanctuary",
+                        hero_title_2: "for Every Story",
+                        explore_house: "Explore House",
+                        explore_resto: "Explore Restaurants",
+                        partner_title: "Let's build a\npartnership with us.",
+                        form_name: "NAME",
+                        form_email: "E-MAIL",
+                        form_subject: "SUBJECT",
+                        form_submit: "Submit Inquiry",
+                        takato_hideout: "Takato's Hideout",
+                        group_title: "Takato Group",
+                        group_subtitle: "an ecosystem of hospitality and lifestyle that is committed to providing spaces and experiences that will remain in your heart.",
+                        group_desc: "At Takato Group, every space is created with intention where refined comfort, warm hospitality, and thoughtful experiences unite to turn meaningful moments into cherished memories.",
+                        house_card_title: "House",
+                        house_card_sub: "Private Sanctuary",
+                        resto_card_title: "Coffee & Kitchen",
+                        resto_card_sub: "Authentic Flavors",
+                        footer_service: "SERVICES",
+                        footer_policy: "Privacy Policy",
+                        footer_terms: "Terms and Condition",
+                        footer_contact: "CONTACT US"
                     }
-                });
-
-                // Update kelas 'active' pada link navigasi yang sesuai
-                navLinks.forEach(link => {
-                    link.classList.remove('active'); // Hapus kelas 'active' dari semua link
-
-                    // Tambahkan kelas 'active' jika href link cocok dengan ID section yang aktif
-                    if (link.getAttribute('href').substring(1) === current) link.classList.add('active');
-                });
-            }
-
-            // Tambahkan event listener untuk memanggil fungsi onScroll saat halaman digulir
-            // Penggunaan { passive: true } untuk meningkatkan performa scroll
-            window.addEventListener('scroll', onScroll, {
-                passive: true
-            });
-
-            // --- INISIALISASI SWIPER SLIDER UNTUK BAGIAN REVIEWS/TESTIMONIALS ---
-            /**
-             * Inisialisasi Swiper untuk bagian reviews/testimonials.
-             * Pengaturan ini mengaktifkan fitur auto-slide/autoplay.
-             */
-            const reviewsSwiper = new Swiper('.reviews-swiper', {
-                // Konfigurasi umum
-                slidesPerView: 1.2, // Jumlah slide yang terlihat (default untuk mobile)
-                spaceBetween: 15, // Jarak antar slide (dalam piksel)
-                centeredSlides: true, // Memposisikan slide aktif di tengah
-                loop: true, // Mengaktifkan mode loop (geser tak terbatas)
-                grabCursor: true, // Mengubah kursor menjadi 'grab' saat hover
-
-                // --- PENGATURAN AUTOPLAY (AUTO SLIDE) ---
-                autoplay: {
-                    delay: 1000, // Durasi tunggu (dalam ms) sebelum geser ke slide berikutnya (3 detik)
-                    disableOnInteraction: false, // JANGAN hentikan autoplay saat pengguna berinteraksi (menggeser manual)
-                    pauseOnMouseEnter: true // Jeda autoplay saat kursor mouse di atas slider
                 },
 
-                // Pengaturan Responsif (Breakpoints)
-                breakpoints: {
-                    // Ketika lebar viewport >= 0px (Mobile)
-                    0: {
-                        slidesPerView: 1.2,
-                        spaceBetween: 15,
-                        centeredSlides: true
-                    },
-                    // Ketika lebar viewport >= 640px (Small/Tablet)
-                    640: {
-                        slidesPerView: 2.5,
-                        spaceBetween: 20,
-                        centeredSlides: false // Geser tidak lagi di tengah
-                    },
-                    // Ketika lebar viewport >= 1024px (Desktop)
-                    1024: {
-                        slidesPerView: 3,
-                        spaceBetween: 30,
-                        centeredSlides: false
-                    },
-                },
-            });
-
-            // --- LOGIKA LOADING SCREEN AWAL ---
-            const loadingScreen = document.getElementById('loading-screen');
-            // Menunggu 2 detik (2000ms) sebelum memulai animasi fade out
-            setTimeout(() => {
-                loadingScreen.style.opacity = '0'; // Mulai transisi opacity ke 0 (fade out)
-                loadingScreen.style.visibility = 'hidden'; // Sembunyikan setelah fade out
-
-                // Setelah transisi opacity selesai (500ms), atur display ke 'none'
-                setTimeout(() => loadingScreen.style.display = 'none', 500);
-            }, 2000);
-        });
+                init() {
+                    setTimeout(() => {
+                        this.isLoading = false;
+                    }, 3000);
+                }
+            }))
+        })
     </script>
+</head>
+
+<body x-data="app">
+
+    <div id="loading-screen" :class="!isLoading ? 'loader-hidden' : ''">
+        <img src="ranting.png" class="scattered-leaf top-[-15%] left-[-15%] w-[800px] rotate-12 opacity-30">
+        <img src="ranting.png" class="scattered-leaf bottom-[-15%] right-[-15%] w-[800px] rotate-180 opacity-30">
+        <img src="ranting.png" class="scattered-leaf top-[20%] right-[-20%] w-[600px] -rotate-45 opacity-25">
+        <img src="ranting.png" class="scattered-leaf bottom-[10%] left-[-10%] w-[600px] -rotate-12 opacity-25">
+        <img src="ranting.png"
+            class="scattered-leaf top-1/2 left-1/2 w-[900px] -translate-x-1/2 -translate-y-1/2 opacity-10 rotate-90">
+
+        <img src="ranting.png" class="scattered-leaf top-[5%] left-[30%] w-96 rotate-45 opacity-15">
+        <img src="ranting.png" class="scattered-leaf top-[10%] right-[30%] w-80 -rotate-12 opacity-15">
+        <img src="ranting.png" class="scattered-leaf bottom-[20%] left-[30%] w-[400px] rotate-12 opacity-15">
+        <img src="ranting.png" class="scattered-leaf bottom-[5%] right-[20%] w-[500px] -rotate-90 opacity-15">
+
+        <img src="ranting.png" class="scattered-leaf top-0 left-0 w-[500px] rotate-180 opacity-10">
+        <img src="ranting.png" class="scattered-leaf bottom-0 left-0 w-[450px] -rotate-45 opacity-10">
+        <img src="ranting.png" class="scattered-leaf top-0 right-0 w-[400px] rotate-90 opacity-10">
+        <img src="ranting.png" class="scattered-leaf bottom-0 right-0 w-[550px] -rotate-180 opacity-10">
+
+        <img src="ranting.png" class="scattered-leaf top-[40%] left-[5%] w-64 rotate-12 opacity-10">
+        <img src="ranting.png" class="scattered-leaf top-[60%] right-[5%] w-72 -rotate-12 opacity-10">
+        <img src="ranting.png" class="scattered-leaf top-[15%] left-[10%] w-56 -rotate-45 opacity-10">
+        <img src="ranting.png" class="scattered-leaf bottom-[15%] right-[10%] w-60 rotate-45 opacity-10">
+        <img src="ranting.png" class="scattered-leaf top-[80%] left-[20%] w-48 rotate-90 opacity-10">
+        <img src="ranting.png" class="scattered-leaf top-[25%] right-[40%] w-52 -rotate-90 opacity-10">
+
+        <div class="water-fill-text tracking-widest text-4xl md:text-7xl uppercase z-10" data-text="TAKATO">TAKATO</div>
+    </div>
+
+    <div x-show="mobileMenuOpen"
+        class="fixed inset-0 z-[100] bg-[#4e3726] flex flex-col justify-center items-start pl-8 md:pl-32 transition-opacity duration-500 overflow-hidden"
+        x-transition:enter="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="opacity-100"
+        x-transition:leave-end="opacity-0" style="display: none;">
+
+        <img src="ranting.png" class="scattered-leaf top-[-10%] left-[-10%] w-[900px] opacity-10">
+        <img src="ranting.png" class="scattered-leaf bottom-[-10%] right-[-10%] w-[900px] rotate-180 opacity-10">
+        <img src="ranting.png"
+            class="scattered-leaf top-1/2 left-1/2 w-[800px] -translate-x-1/2 -translate-y-1/2 rotate-45 opacity-5">
+        <img src="ranting.png" class="scattered-leaf top-[10%] right-[10%] w-[500px] rotate-90 opacity-10">
+        <img src="ranting.png" class="scattered-leaf bottom-[10%] left-[10%] w-[500px] -rotate-90 opacity-10">
+        <img src="ranting.png" class="scattered-leaf top-[30%] left-[-5%] w-[400px] rotate-12 opacity-10">
+        <img src="ranting.png" class="scattered-leaf bottom-[30%] right-[-5%] w-[400px] -rotate-12 opacity-10">
+        <img src="ranting.png" class="scattered-leaf top-5 left-1/3 w-64 -rotate-45 opacity-5">
+        <img src="ranting.png" class="scattered-leaf bottom-5 right-1/3 w-72 rotate-45 opacity-5">
+        <img src="ranting.png" class="scattered-leaf top-20 right-20 w-80 rotate-180 opacity-5">
+        <img src="ranting.png" class="scattered-leaf bottom-20 left-20 w-80 opacity-5">
+
+        <button @click="mobileMenuOpen = false"
+            class="absolute top-8 left-8 text-[#f5f5dc] text-3xl md:text-4xl hover:rotate-90 transition-transform z-50">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <nav class="flex flex-col gap-8 md:gap-10 relative z-10 items-start text-left">
+            <a href="#home" @click="mobileMenuOpen = false" x-text="resources[lang].menu_house"
+                class="font-cinzel-dec font-bold text-3xl md:text-6xl text-white hover:text-[#dbc06e] transition-colors uppercase tracking-wider">
+            </a>
+            <a href="#house-resto" @click="mobileMenuOpen = false" x-text="resources[lang].menu_resto"
+                class="font-cinzel-dec font-bold text-3xl md:text-6xl text-white hover:text-[#dbc06e] transition-colors uppercase tracking-wider">
+            </a>
+            <a href="#partnership" @click="mobileMenuOpen = false" x-text="resources[lang].menu_partner"
+                class="font-cinzel-dec font-bold text-3xl md:text-6xl text-white hover:text-[#dbc06e] transition-colors uppercase tracking-wider">
+            </a>
+            <a href="#" x-text="resources[lang].menu_login"
+                class="font-cinzel-dec font-bold text-xl md:text-4xl text-white mt-8 md:mt-12 hover:text-[#dbc06e] transition-colors uppercase tracking-wider">
+            </a>
+        </nav>
+    </div>
+
+    <nav class="fixed top-0 left-0 w-full z-50 py-4 md:py-6 px-4 md:px-12 transition-all duration-500 border-b border-white/5"
+        :class="isScrolled ? 'nav-scrolled' : 'bg-transparent'">
+        <div class="flex justify-between items-center max-w-[1920px] mx-auto w-full relative">
+
+            <button @click="mobileMenuOpen = true"
+                class="burger-icon text-white text-xl md:text-3xl focus:outline-none hover:text-[#dbc06e] transition-colors">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <a href="#home"
+                class="nav-logo font-libre font-bold text-xl md:text-4xl text-white tracking-widest absolute left-1/2 transform -translate-x-1/2 transition-colors">
+                TAKATO
+            </a>
+
+            <div class="flex items-center gap-3 md:gap-6">
+                <a href="https://wa.me/628113771988" x-show="isScrolled" x-transition
+                    x-text="resources[lang].check_avail"
+                    class="hidden md:block bg-[#dbc06e] text-[#4e3726] px-5 py-2 text-xs font-bold font-cinzel tracking-widest hover:bg-[#4e3726] hover:text-[#f5f5dc] transition-all uppercase rounded-sm shadow-md">
+                </a>
+
+                <div
+                    class="nav-text text-white font-cinzel text-xs md:text-sm cursor-pointer hover:text-[#dbc06e] transition-colors">
+                    <span :class="lang === 'ID' ? 'font-bold border-b border-[#dbc06e]' : 'opacity-70'"
+                        @click="lang = 'ID'">ID</span>
+                    <span class="mx-1 opacity-50">|</span>
+                    <span :class="lang === 'EN' ? 'font-bold border-b border-[#dbc06e]' : 'opacity-70'"
+                        @click="lang = 'EN'">EN</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="snap-container" @scroll="isScrolled = ($el.scrollTop > 50)">
+
+        <section id="home" class="snap-section bg-black h-screen" x-data="{ inView: true }"
+            x-intersect:enter="inView = true" x-intersect:leave="inView = false">
+
+            <div class="absolute inset-0 z-0">
+                <img src="img2.jpg" alt="Takato Home" class="w-full h-full object-cover opacity-60">
+                <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/70"></div>
+            </div>
+
+            <div class="relative z-10 text-center px-4 w-full max-w-7xl mt-10 animate-on-scroll"
+                :class="(!isLoading && inView) ? 'is-visible' : ''">
+
+                <h1
+                    class="font-cinzel-dec font-bold text-3xl sm:text-4xl md:text-6xl lg:text-7xl leading-tight luxury-gradient-text mb-12 md:mb-24 drop-shadow-2xl tracking-wide">
+                    <span x-text="resources[lang].hero_title_1"></span><br>
+                    <span class="text-2xl sm:text-3xl md:text-5xl lg:text-6xl"
+                        x-text="resources[lang].hero_title_2"></span>
+                </h1>
+
+                <div
+                    class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-16 text-white font-cinzel font-bold tracking-widest text-[10px] md:text-sm drop-shadow-md">
+                    <a href="#house-resto" x-text="resources[lang].explore_house"
+                        class="hover-underline mt-0 uppercase transition-all hover:text-[#dbc06e] pt-2">
+                    </a>
+                    <a href="https://wa.me/628113771988" x-text="resources[lang].check_avail"
+                        class="md:hover-underline uppercase text-[#dbc06e] transition-all hover:text-white border border-[#dbc06e] px-4 py-2 md:border-none md:p-0 md:mt-12">
+                    </a>
+                    <a href="#house-resto" x-text="resources[lang].explore_resto"
+                        class="hover-underline mt-0 uppercase transition-all hover:text-[#dbc06e] pt-2">
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="partnership" class="snap-section bg-[#f8f9f0] relative overflow-hidden">
+            <img src="ranting.png"
+                class="hidden lg:block absolute -right-[20%] -top-[10%] h-[120%] w-auto max-w-none object-contain object-right z-0 pointer-events-none opacity-60 filter sepia brightness-50 contrast-125">
+
+            <div
+                class="w-full max-w-7xl mx-auto px-4 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 items-center relative z-10 h-full py-10 md:py-0">
+
+                <div class="animate-on-scroll" x-intersect:enter="$el.classList.add('is-visible')"
+                    x-intersect:leave="$el.classList.remove('is-visible')">
+
+                    <h2 class="font-cinzel-dec font-bold text-2xl md:text-5xl text-[#4e3726] mb-6 md:mb-10 leading-tight whitespace-pre-line"
+                        x-text="resources[lang].partner_title">
+                    </h2>
+
+                    <form action="mailto:info.takato@gmail.com" method="post" enctype="text/plain"
+                        class="space-y-4 md:space-y-6 w-full lg:w-5/6 relative z-20">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                            <div class="border-b border-[#4e3726] pb-2">
+                                <label
+                                    class="block font-marcellus text-[10px] md:text-xs text-[#4e3726] uppercase mb-1 tracking-wider"
+                                    x-text="resources[lang].form_name"></label>
+                                <input type="text" name="name"
+                                    class="w-full bg-transparent outline-none text-[#4e3726] font-marcellus text-base md:text-lg">
+                            </div>
+                            <div class="border-b border-[#4e3726] pb-2">
+                                <label
+                                    class="block font-marcellus text-[10px] md:text-xs text-[#4e3726] uppercase mb-1 tracking-wider"
+                                    x-text="resources[lang].form_email"></label>
+                                <input type="email" name="email"
+                                    class="w-full bg-transparent outline-none text-[#4e3726] font-marcellus text-base md:text-lg">
+                            </div>
+                        </div>
+                        <div class="border-b border-[#4e3726] pb-2">
+                            <label
+                                class="block font-marcellus text-[10px] md:text-xs text-[#4e3726] uppercase mb-1 tracking-wider"
+                                x-text="resources[lang].form_subject"></label>
+                            <input type="text" name="subject"
+                                class="w-full bg-transparent outline-none text-[#4e3726] font-marcellus text-base md:text-lg">
+                        </div>
+                        <button type="submit" x-text="resources[lang].form_submit"
+                            class="bg-[#4e3726] text-[#f5f5dc] px-6 md:px-10 py-2 md:py-3 font-cinzel text-xs md:text-sm uppercase tracking-[0.2em] hover:bg-[#dbc06e] hover:text-[#4e3726] transition-all duration-300 mt-4">
+                        </button>
+                    </form>
+                </div>
+
+                <div class="flex flex-col justify-center items-start text-left h-full animate-on-scroll delay-300 mt-8 md:mt-0"
+                    x-intersect:enter="$el.classList.add('is-visible')"
+                    x-intersect:leave="$el.classList.remove('is-visible')">
+
+                    <h3 class="font-marcellus text-2xl md:text-4xl text-[#4e3726] mb-4 md:mb-8"
+                        x-text="resources[lang].takato_hideout">
+                    </h3>
+                    <div class="font-marcellus text-base md:text-xl text-[#4e3726] leading-relaxed space-y-2">
+                        <p>Jalan Babakan Palasari, No. 1,</p>
+                        <p>Cijeruk, Kab. Bogor.</p>
+                        <p class="mt-4 md:mt-6 font-bold tracking-wider">(+62) 811 377 1988</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="group" class="snap-section bg-[#f5f5dc] relative overflow-hidden">
+            <img src="ranting.png"
+                class="hidden lg:block absolute -left-[25%] -top-[10%] h-[120%] w-auto max-w-none opacity-30 pointer-events-none mix-blend-multiply object-contain object-left">
+            <img src="ranting.png"
+                class="hidden lg:block absolute -right-[25%] -top-[10%] h-[120%] w-auto max-w-none opacity-30 scale-x-[-1] pointer-events-none mix-blend-multiply object-contain object-left">
+
+            <div class="w-full max-w-5xl px-4 md:px-6 mx-auto text-center z-10 animate-on-scroll py-10"
+                x-intersect:enter="$el.classList.add('is-visible')"
+                x-intersect:leave="$el.classList.remove('is-visible')">
+
+                <h2 class="font-cinzel-dec font-bold text-2xl md:text-5xl text-[#4e3726] tracking-[0.2em] mb-6 md:mb-10 uppercase"
+                    x-text="resources[lang].group_title">
+                </h2>
+
+                <h3 class="font-cinzel-dec text-lg md:text-3xl text-[#7a6200] leading-relaxed mb-8 md:mb-12 px-2 md:px-4"
+                    x-text="resources[lang].group_subtitle">
+                </h3>
+
+                <div class="w-16 md:w-24 h-[1px] bg-[#4e3726] mx-auto mb-8 md:mb-12 opacity-30"></div>
+
+                <p class="font-marcellus text-[#737373] text-sm md:text-lg max-w-4xl mx-auto leading-loose px-2"
+                    x-text="resources[lang].group_desc">
+                </p>
+            </div>
+        </section>
+
+        <section id="house-resto" class="snap-section bg-[#f5f5dc] px-4 md:px-12 py-12 md:py-0">
+            <div
+                class="max-w-[1920px] mx-auto w-full flex flex-col md:flex-row gap-8 md:gap-6 h-full items-center justify-center">
+
+                <div class="w-full md:w-1/2 flex flex-col h-auto animate-on-scroll"
+                    x-intersect:enter="$el.classList.add('is-visible')"
+                    x-intersect:leave="$el.classList.remove('is-visible')">
+
+                    <div class="relative w-full h-[35vh] md:h-[70vh] overflow-hidden group mb-4 md:mb-6">
+                        <img src="img1.jpg"
+                            class="w-full h-full object-cover transition-transform duration-[800ms] group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-black/0 group-hover:bg-black transition-colors duration-500 z-10">
+                        </div>
+                        <div
+                            class="absolute inset-0 flex items-center justify-center z-20 opacity-0 group-hover:opacity-100 transition-all duration-500 transform scale-75 group-hover:scale-100">
+                            <img src="biko.png"
+                                onerror="this.src='https://placehold.co/150x150/000000/ffffff/png?text=VIEW'"
+                                alt="View" class="w-32 md:w-48 h-auto object-contain invert brightness-0 filter">
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <h3 class="mb-1 md:mb-2">
+                            <a href="#" x-text="resources[lang].house_card_title"
+                                class="font-cinzel-dec font-bold text-2xl md:text-4xl text-[#4e3726] hover-underline hover-underline-dark">
+                            </a>
+                        </h3>
+                        <p class="font-marcellus text-[#7a6200] text-[10px] md:text-sm tracking-[0.2em] uppercase"
+                            x-text="resources[lang].house_card_sub">
+                        </p>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-1/2 flex flex-col h-auto animate-on-scroll delay-200"
+                    x-intersect:enter="$el.classList.add('is-visible')"
+                    x-intersect:leave="$el.classList.remove('is-visible')">
+
+                    <div class="relative w-full h-[35vh] md:h-[70vh] overflow-hidden group mb-4 md:mb-6">
+                        <img src="width_800.webp"
+                            onerror="this.src='https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1000&auto=format&fit=crop'"
+                            class="w-full h-full object-cover transition-transform duration-[800ms] group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-black/0 group-hover:bg-black transition-colors duration-500 z-10">
+                        </div>
+                        <div
+                            class="absolute inset-0 flex items-center justify-center z-20 opacity-0 group-hover:opacity-100 transition-all duration-500 transform scale-75 group-hover:scale-100">
+                            <img src="biko.png"
+                                onerror="this.src='https://placehold.co/150x150/000000/ffffff/png?text=VIEW'"
+                                alt="View" class="w-32 md:w-48 h-auto object-contain invert brightness-0 filter">
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <h3 class="mb-1 md:mb-2">
+                            <a href="#" x-text="resources[lang].resto_card_title"
+                                class="font-cinzel-dec font-bold text-2xl md:text-4xl text-[#4e3726] hover-underline hover-underline-dark">
+                            </a>
+                        </h3>
+                        <p class="font-marcellus text-[#7a6200] text-[10px] md:text-sm tracking-[0.2em] uppercase"
+                            x-text="resources[lang].resto_card_sub">
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <footer class="snap-section footer-section bg-[#1a120b] text-white py-12 md:py-16">
+            <div class="max-w-7xl w-full mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12 text-sm animate-on-scroll"
+                x-intersect:enter="$el.classList.add('is-visible')"
+                x-intersect:leave="$el.classList.remove('is-visible')">
+
+                <div class="col-span-1 flex flex-col items-center md:items-start">
+                    <img src="biko.png" class="w-24 md:w-32 mb-4 opacity-90">
+                    <p class="font-marcellus text-[#f5f5dc]/50 text-xs">© 2025 Takato.id</p>
+                </div>
+
+                <div
+                    class="col-span-1 md:col-span-2 flex flex-col md:flex-row justify-around text-center md:text-left gap-8 md:gap-0">
+                    <div>
+                        <h4 class="font-cinzel font-bold text-[#f5f5dc] mb-4 md:mb-6 tracking-widest uppercase"
+                            x-text="resources[lang].footer_service"></h4>
+                        <ul class="space-y-2 md:space-y-3 font-marcellus text-[#f5f5dc]/80">
+                            <li><a href="#" x-text="resources[lang].footer_policy"
+                                    class="font-bold text-white hover:text-[#dbc06e] transition-colors">
+                                </a></li>
+                            <li><a href="#" x-text="resources[lang].footer_terms"
+                                    class="font-bold text-white hover:text-[#dbc06e] transition-colors"></a>
+                            </li>
+                            <li><a href="#"
+                                    class="font-bold text-white hover:text-[#dbc06e] transition-colors">FAQ</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-span-1 text-center md:text-left">
+                    <h4 class="font-cinzel font-bold text-[#f5f5dc] mb-4 md:mb-6 tracking-widest uppercase"
+                        x-text="resources[lang].footer_contact"></h4>
+                    <ul class="space-y-2 md:space-y-3 font-marcellus">
+                        <li>
+                            <a href="https://wa.me/628113771988"
+                                class="font-bold text-white hover:text-[#dbc06e] transition-colors flex items-center justify-center md:justify-start gap-2">
+                                <i class="fab fa-whatsapp"></i> +62 811 377 1988
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:info.takato@gmail.com"
+                                class="font-bold text-white hover:text-[#dbc06e] transition-colors flex items-center justify-center md:justify-start gap-2">
+                                <i class="fas fa-envelope"></i> info.takato@gmail.com
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
 </body>
 
 </html>
