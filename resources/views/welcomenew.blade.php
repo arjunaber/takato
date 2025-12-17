@@ -301,10 +301,6 @@
 <body x-data="app">
 
     <div id="loading-screen" :class="!isLoading ? 'loader-hidden' : ''">
-        <img src="loading-asset.png" class="scattered-leaf top-[-15%] left-[-15%] w-[900px] opacity-80">
-
-        <img src="loading-asset.png" class="scattered-leaf top-[-15%] right-[-15%] w-[900px] opacity-80 scale-x-[-1]">
-
         <div class="water-fill-text tracking-widest text-4xl md:text-7xl uppercase z-10" data-text="TAKATO">TAKATO</div>
     </div>
 
@@ -404,11 +400,10 @@
         </section>
 
         <section id="group" class="snap-section bg-[#f5f5dc] relative overflow-hidden">
-            <img src="single-asset.png"
-                class="hidden lg:block absolute -left-[5%] -top-[10%] h-[120%] w-auto max-w-none opacity-75 pointer-events-none mix-blend-multiply object-contain">
-
-            <img src="single-asset.png"
-                class="hidden lg:block absolute -right-[5%] -bottom-[10%] h-[120%] w-auto max-w-none opacity-75 pointer-events-none mix-blend-multiply object-contain rotate-180">
+            <img src="ranting.png"
+                class="hidden lg:block absolute -left-[25%] -top-[10%] h-[120%] w-auto max-w-none opacity-30 pointer-events-none mix-blend-multiply object-contain object-left">
+            <img src="ranting.png"
+                class="hidden lg:block absolute -right-[25%] -top-[10%] h-[120%] w-auto max-w-none opacity-30 scale-x-[-1] pointer-events-none mix-blend-multiply object-contain object-left">
 
             <div class="w-full max-w-5xl px-4 md:px-6 mx-auto text-center z-10 animate-on-scroll py-10"
                 x-intersect:enter="$el.classList.add('is-visible')"
@@ -570,48 +565,55 @@
                 x-intersect:enter="$el.classList.add('is-visible')"
                 x-intersect:leave="$el.classList.remove('is-visible')">
 
-                <div class="col-span-1 flex flex-col items-center md:items-start">
-                    <h2 class="font-libre font-bold text-3xl md:text-5xl text-[#f5f5dc] tracking-widest mb-2">TAKATO
-                    </h2>
-                    <p class="font-marcellus text-[#f5f5dc]/50 text-xs">© 2025 Takato.id</p>
-                </div>
-
-                <div
-                    class="col-span-1 md:col-span-2 flex flex-col md:flex-row justify-around text-center md:text-left gap-8 md:gap-0">
+                <div class="col-span-1 md:col-span-2 flex flex-col text-center md:text-left">
                     <div>
                         <h4 class="font-cinzel font-bold text-[#f5f5dc] mb-4 md:mb-6 tracking-widest uppercase"
                             x-text="resources[lang].footer_service"></h4>
-                        <ul class="space-y-2 md:space-y-3 font-marcellus text-[#f5f5dc]/80">
-                            <li><a href="#" x-text="resources[lang].footer_policy"
-                                    class="font-bold text-white hover:text-[#dbc06e] transition-colors">
-                                </a></li>
-                            <li><a href="#" x-text="resources[lang].footer_terms"
-                                    class="font-bold text-white hover:text-[#dbc06e] transition-colors"></a>
+
+                        <ul
+                            class="flex flex-col md:flex-row items-center md:items-start justify-center md:justify-start gap-4 md:gap-8 font-marcellus text-[#f5f5dc]/80">
+                            <li>
+                                <a href="#" x-text="resources[lang].footer_policy"
+                                    class="font-bold text-white hover:text-[#dbc06e] transition-colors whitespace-nowrap">
+                                </a>
                             </li>
-                            <li><a href="#"
-                                    class="font-bold text-white hover:text-[#dbc06e] transition-colors">FAQ</a></li>
+                            <li>
+                                <a href="#" x-text="resources[lang].footer_terms"
+                                    class="font-bold text-white hover:text-[#dbc06e] transition-colors whitespace-nowrap">
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="font-bold text-white hover:text-[#dbc06e] transition-colors">
+                                    FAQ
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </div>
 
-                <div class="col-span-1 text-center md:text-left">
+                <div class="col-span-1 md:col-span-2 text-center md:text-left">
                     <h4 class="font-cinzel font-bold text-[#f5f5dc] mb-4 md:mb-6 tracking-widest uppercase"
                         x-text="resources[lang].footer_contact"></h4>
-                    <ul class="space-y-2 md:space-y-3 font-marcellus">
+
+                    <ul
+                        class="flex flex-col md:flex-row items-center md:items-start justify-center md:justify-start gap-4 md:gap-8 font-marcellus">
+
                         <li>
                             <a href="https://wa.me/628113771988"
-                                class="font-bold text-white hover:text-[#dbc06e] transition-colors flex items-center justify-center md:justify-start gap-2">
+                                class="font-bold text-white hover:text-[#dbc06e] transition-colors flex items-center justify-center md:justify-start gap-2 whitespace-nowrap">
                                 <i class="fab fa-whatsapp"></i> +62 811 377 1988
                             </a>
                         </li>
+
                         <li>
                             <a href="mailto:info.takato@gmail.com"
-                                class="font-bold text-white hover:text-[#dbc06e] transition-colors flex items-center justify-center md:justify-start gap-2">
+                                class="font-bold text-white hover:text-[#dbc06e] transition-colors flex items-center justify-center md:justify-start gap-2 whitespace-nowrap">
                                 <i class="fas fa-envelope"></i> info.takato@gmail.com
                             </a>
                         </li>
                     </ul>
                 </div>
+
             </div>
         </footer>
 
