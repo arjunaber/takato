@@ -66,7 +66,6 @@
             min-height: auto;
         }
 
-        /* Adjusted for shorter images */
         #gallery {
             height: 600px;
         }
@@ -97,10 +96,6 @@
             transition: background-color 0.5s ease, padding 0.5s ease, color 0.5s ease;
         }
 
-        .nav-text-transition {
-            transition: color 0.5s ease;
-        }
-
         /* --- DECORATIVE LINES --- */
         .triple-line-separator {
             border-top: 3px solid #f5f5dc;
@@ -127,13 +122,24 @@
                 mobileMenuOpen: false,
                 isScrolled: false,
                 isLoading: true,
-                currentSlide: 0,
-                slides: ['width_1600.webp', 'width_2400.webp'],
+
+                // ==========================================
+                // LOGIKA SLIDER HOME (1 Gambar per slide)
+                // ==========================================
+                originalSlides: ['width_1600.webp', 'width_2400.webp'],
+                virtualSlides: [],
+                activeIndex: 1, // Start dari 1 (setelah clone)
                 slideInterval: null,
-                touchStartX: 0,
-                touchEndX: 0,
-                gallerySlide: 0,
-                galleryImages: [
+                transitionDuration: '0.5s',
+                sliderTranslate: 0,
+                isDragging: false,
+                startX: 0,
+                dragOffset: 0,
+
+                // ==========================================
+                // LOGIKA SLIDER GALLERY (3 Gambar per slide)
+                // ==========================================
+                galleryOriginalImages: [
                     'https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=800&auto=format&fit=crop',
                     'https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=800&auto=format&fit=crop',
                     'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=800&auto=format&fit=crop',
@@ -141,9 +147,41 @@
                     'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800&auto=format&fit=crop',
                     'https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop'
                 ],
+                galleryVirtualSlides: [],
+                galleryActiveIndex: 3, // Start dari 3 karena kita clone 3 item di awal
                 galleryInterval: null,
+                galleryTransitionDuration: '0.5s',
+                isGalleryDragging: false,
+                galleryStartX: 0,
+                galleryDragOffset: 0,
+
+                // --- RESOURCES ---
+                lang: 'en',
+                resources: {
+                    en: {
+                        footer_service: 'Services',
+                        footer_policy: 'Privacy Policy',
+                        footer_terms: 'Terms and Conditions',
+                        footer_contact: 'Contact Us'
+                    }
+                },
 
                 init() {
+                    // 1. Setup Home Slider (Clone 1 depan, 1 belakang)
+                    this.virtualSlides = [
+                        this.originalSlides[this.originalSlides.length - 1],
+                        ...this.originalSlides,
+                        this.originalSlides[0]
+                    ];
+
+                    // 2. Setup Gallery Slider (Clone 3 depan, 3 belakang untuk tampilan 3 kolom)
+                    const gImgs = this.galleryOriginalImages;
+                    this.galleryVirtualSlides = [
+                        ...gImgs.slice(-3), // Ambil 3 terakhir taruh depan
+                        ...gImgs, // Gambar asli
+                        ...gImgs.slice(0, 3) // Ambil 3 pertama taruh belakang
+                    ];
+
                     setTimeout(() => {
                         this.isLoading = false;
                         this.startSlideshow();
@@ -151,59 +189,130 @@
                     }, 2500);
                 },
 
+                // ========================
+                // FUNGSI HOME
+                // ========================
                 startSlideshow() {
+                    if (this.slideInterval) clearInterval(this.slideInterval);
                     this.slideInterval = setInterval(() => {
                         this.nextSlide();
                     }, 5000);
                 },
-                nextSlide() {
-                    this.currentSlide = (this.currentSlide + 1) % this.slides.length;
-                },
-                prevSlide() {
-                    this.currentSlide = (this.currentSlide - 1 + this.slides.length) % this.slides
-                        .length;
+                stopSlideshow() {
+                    clearInterval(this.slideInterval);
                 },
 
-                swipeStart(e) {
-                    this.touchStartX = e.changedTouches ? e.changedTouches[0].screenX : e.screenX;
+                nextSlide() {
+                    if (this.isDragging) return;
+                    this.transitionDuration = '0.5s';
+                    this.activeIndex++;
+                    this.handleInfiniteLoop();
                 },
-                swipeEnd(e) {
-                    this.touchEndX = e.changedTouches ? e.changedTouches[0].screenX : e.screenX;
-                    this.handleSwipeGesture();
+                prevSlide() {
+                    this.transitionDuration = '0.5s';
+                    this.activeIndex--;
+                    this.handleInfiniteLoop();
                 },
-                handleSwipeGesture() {
-                    if (this.touchEndX < this.touchStartX - 50) {
-                        this.nextSlide();
-                        this.resetInterval();
-                    }
-                    if (this.touchEndX > this.touchStartX + 50) {
-                        this.prevSlide();
-                        this.resetInterval();
-                    }
+                handleInfiniteLoop() {
+                    setTimeout(() => {
+                        if (this.activeIndex >= this.virtualSlides.length - 1) {
+                            this.transitionDuration = '0s';
+                            this.activeIndex = 1;
+                        } else if (this.activeIndex <= 0) {
+                            this.transitionDuration = '0s';
+                            this.activeIndex = this.virtualSlides.length - 2;
+                        }
+                    }, 500);
                 },
-                resetInterval() {
-                    clearInterval(this.slideInterval);
+
+                // Touch Home
+                touchStart(e) {
+                    this.stopSlideshow();
+                    this.isDragging = true;
+                    this.startX = this.getPositionX(e);
+                    this.transitionDuration = '0s';
+                },
+                touchMove(e) {
+                    if (!this.isDragging) return;
+                    this.dragOffset = this.getPositionX(e) - this.startX;
+                },
+                touchEnd() {
+                    this.isDragging = false;
+                    if (this.dragOffset < -50) this.nextSlide();
+                    else if (this.dragOffset > 50) this.prevSlide();
+                    else this.transitionDuration = '0.3s';
+                    this.dragOffset = 0;
                     this.startSlideshow();
                 },
 
+                // ========================
+                // FUNGSI GALLERY
+                // ========================
                 startGallerySlideshow() {
+                    if (this.galleryInterval) clearInterval(this.galleryInterval);
                     this.galleryInterval = setInterval(() => {
                         this.nextGallery();
                     }, 4000);
                 },
+                stopGallerySlideshow() {
+                    clearInterval(this.galleryInterval);
+                },
+
                 nextGallery() {
-                    if (this.gallerySlide >= this.galleryImages.length - 3) {
-                        this.gallerySlide = 0;
-                    } else {
-                        this.gallerySlide++;
-                    }
+                    if (this.isGalleryDragging) return;
+                    this.galleryTransitionDuration = '0.5s';
+                    this.galleryActiveIndex++;
+                    this.handleGalleryInfiniteLoop();
                 },
                 prevGallery() {
-                    if (this.gallerySlide <= 0) {
-                        this.gallerySlide = this.galleryImages.length - 3;
-                    } else {
-                        this.gallerySlide--;
-                    }
+                    this.galleryTransitionDuration = '0.5s';
+                    this.galleryActiveIndex--;
+                    this.handleGalleryInfiniteLoop();
+                },
+                handleGalleryInfiniteLoop() {
+                    setTimeout(() => {
+                        // Total item: 3 (clone) + N (asli) + 3 (clone)
+                        // Batas kanan: index mencapai (Total - 3)
+                        if (this.galleryActiveIndex >= this.galleryVirtualSlides.length - 3) {
+                            this.galleryTransitionDuration = '0s';
+                            // Reset ke index 3 (item asli pertama) + sisa langkah
+                            // Rumus simpel: Index sekarang dikurangi jumlah item asli
+                            this.galleryActiveIndex = this.galleryActiveIndex - this
+                                .galleryOriginalImages.length;
+                        }
+                        // Batas kiri: index kurang dari 3
+                        else if (this.galleryActiveIndex < 3) {
+                            this.galleryTransitionDuration = '0s';
+                            // Loncat ke belakang: Index sekarang ditambah jumlah item asli
+                            this.galleryActiveIndex = this.galleryActiveIndex + this
+                                .galleryOriginalImages.length;
+                        }
+                    }, 500);
+                },
+
+                // Touch Gallery
+                galleryTouchStart(e) {
+                    this.stopGallerySlideshow();
+                    this.isGalleryDragging = true;
+                    this.galleryStartX = this.getPositionX(e);
+                    this.galleryTransitionDuration = '0s';
+                },
+                galleryTouchMove(e) {
+                    if (!this.isGalleryDragging) return;
+                    this.galleryDragOffset = this.getPositionX(e) - this.galleryStartX;
+                },
+                galleryTouchEnd() {
+                    this.isGalleryDragging = false;
+                    if (this.galleryDragOffset < -50) this.nextGallery();
+                    else if (this.galleryDragOffset > 50) this.prevGallery();
+                    else this.galleryTransitionDuration = '0.3s';
+                    this.galleryDragOffset = 0;
+                    this.startGallerySlideshow();
+                },
+
+                // Helper
+                getPositionX(e) {
+                    return e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
                 }
             }))
         })
@@ -268,7 +377,7 @@
             <div
                 class="max-w-[1920px] mx-auto w-full px-6 md:px-12 flex justify-center gap-6 md:gap-16 font-poppins font-bold text-xs md:text-sm tracking-[0.2em]">
                 <a href="#happening" class="hover:text-[#cb6843] transition-colors">HAPPENING</a>
-                <a href="#gallery" class="hover:text-[#cb6843] transition-colors">GALERI</a>
+                <a href="#gallery" class="hover:text-[#cb6843] transition-colors">GALLERY</a>
                 <a href="#menu-contact" class="hover:text-[#cb6843] transition-colors">MENU</a>
                 <a href="#menu-contact" class="hover:text-[#cb6843] transition-colors">CONTACT</a>
             </div>
@@ -280,16 +389,23 @@
 
     <main class="main-container" @scroll.window="isScrolled = (window.pageYOffset > 50)">
 
-        <section id="home" class="flexible-section bg-black group" @touchstart="swipeStart" @touchend="swipeEnd"
-            @mousedown="swipeStart" @mouseup="swipeEnd">
+        <section id="home" class="flexible-section bg-black group relative cursor-grab active:cursor-grabbing">
+            <div class="h-full w-full flex overflow-hidden">
+                <div class="flex h-full w-full"
+                    :style="`transform: translateX(calc(-${activeIndex * 100}% + ${dragOffset}px)); transition-duration: ${transitionDuration}; transition-property: transform; transition-timing-function: ease-out;`"
+                    @touchstart="touchStart($event)" @touchmove="touchMove($event)" @touchend="touchEnd()"
+                    @mousedown="touchStart($event)" @mousemove="touchMove($event)" @mouseup="touchEnd()"
+                    @mouseleave="touchEnd()">
 
-            <template x-for="(slide, index) in slides" :key="index">
-                <div class="absolute inset-0 transition-opacity duration-1000 ease-in-out"
-                    :class="currentSlide === index ? 'opacity-100' : 'opacity-0'">
-                    <img :src="slide" class="w-full h-full object-cover block">
+                    <template x-for="(slide, index) in virtualSlides" :key="index">
+                        <div class="min-w-full h-full relative select-none shrink-0">
+                            <img :src="slide" class="w-full h-full object-cover block pointer-events-none"
+                                draggable="false">
+                            <div class="absolute inset-0 bg-black/20"></div>
+                        </div>
+                    </template>
                 </div>
-            </template>
-            <div class="absolute inset-0 bg-black/20 pointer-events-none"></div>
+            </div>
 
             <div class="absolute inset-0 flex items-center justify-center z-30 pointer-events-none">
                 <img src="biko.png" alt="Takato Symbol" class="w-[180px] md:w-[280px] opacity-90 drop-shadow-2xl block">
@@ -297,19 +413,19 @@
         </section>
 
         <section id="happening" class="flexible-section flex flex-col pt-16 md:pt-28">
-            <div class="relative w-full flex-grow flex flex-col justify-center bg-[#cb6843]">
-                <div class="px-6 pt-8 md:pt-8 pb-4 text-center text-white font-poppins max-w-4xl mx-auto">
+            <div class="relative w-full flex-grow flex flex-col justify-center bg-[#cb6843] min-h-[367px]">
+                <div
+                    class="px-6 py-12 md:py-0 text-center text-white font-poppins max-w-4xl mx-auto flex-grow flex flex-col justify-center">
                     <p class="text-[10px] md:text-base leading-relaxed">
-                        <span class="font-bold">Takato Coffee and Kitchen</span> adalah perwujudan dari pengalaman
-                        kuliner yang hangat dan bersahabat. Melalui racikan rasa yang jujur dan suasana yang ramah
-                        keluarga, kami menghadirkan tempat di mana tamu dapat beristirahat, berbagi cerita, atau sekadar
-                        menikmati waktu bersama.
+                        <span class="font-bold">Takato Coffee and Kitchen</span> is the embodiment of a warm and
+                        friendly culinary experience. Through honest flavors and a family-friendly atmosphere,
+                        we present a place where guests can rest, share stories, or simply enjoy time together.
                     </p>
                     <p class="text-[10px] md:text-base mt-3 md:mt-4 leading-relaxed">
-                        Setiap hidangan kami bukan hanya makanan—tetapi undangan untuk merasakan kedekatan.
+                        Every dish we serve is not just food—but an invitation to feel connected.
                     </p>
                 </div>
-                <div class="triple-line-separator w-full mt-2 md:mt-4"></div>
+                <div class="triple-line-separator w-full mt-auto mb-4 md:mb-8"></div>
             </div>
 
             <div
@@ -349,25 +465,24 @@
                 </h2>
             </div>
 
-            <div class="relative w-full flex-grow overflow-hidden flex items-center group">
-                <div class="flex h-full w-full transition-transform duration-700 ease-in-out"
-                    :style="`transform: translateX(-${gallerySlide * (100/3)}%)`">
+            <div
+                class="relative w-full flex-grow overflow-hidden flex items-center group cursor-grab active:cursor-grabbing">
 
-                    <template x-for="(img, index) in galleryImages" :key="index">
-                        <div class="min-w-[33.33%] h-full border-r border-white/50 relative">
-                            <img :src="img"
-                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700 block">
+                <div class="flex h-full w-full"
+                    :style="`transform: translateX(calc(-${galleryActiveIndex * (100/3)}% + ${galleryDragOffset}px)); transition-duration: ${galleryTransitionDuration}; transition-property: transform; transition-timing-function: ease-out;`"
+                    @touchstart="galleryTouchStart($event)" @touchmove="galleryTouchMove($event)"
+                    @touchend="galleryTouchEnd()" @mousedown="galleryTouchStart($event)"
+                    @mousemove="galleryTouchMove($event)" @mouseup="galleryTouchEnd()"
+                    @mouseleave="galleryTouchEnd()">
+
+                    <template x-for="(img, index) in galleryVirtualSlides" :key="index">
+                        <div class="w-1/3 shrink-0 h-full border-r border-white/50 relative select-none">
+                            <img :src="img" class="w-full h-full object-cover pointer-events-none block"
+                                draggable="false">
                         </div>
                     </template>
                 </div>
-                <button @click="prevGallery()"
-                    class="absolute left-2 md:left-4 z-20 text-white bg-[#387a62]/50 hover:bg-[#387a62] p-2 md:p-4 rounded-full">
-                    <i class="fas fa-chevron-left text-lg md:text-xl"></i>
-                </button>
-                <button @click="nextGallery()"
-                    class="absolute right-2 md:right-4 z-20 text-white bg-[#387a62]/50 hover:bg-[#387a62] p-2 md:p-4 rounded-full">
-                    <i class="fas fa-chevron-right text-lg md:text-xl"></i>
-                </button>
+
             </div>
         </section>
 
@@ -458,45 +573,67 @@
 
         <footer class="footer-section bg-[#387a62] text-white py-8 md:py-16 border-t-4 border-black">
             <div
-                class="max-w-7xl w-full mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12 text-sm text-center md:text-left">
+                class="max-w-[1920px] w-full mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-12 text-sm text-center md:text-left">
+
                 <div class="col-span-1 flex flex-col items-center md:items-start">
-                    <img src="biko.png" class="w-16 md:w-24 mb-4 opacity-90 block"
+                    <img src="biko.png" class="w-16 md:w-24 mb-3 opacity-90 block"
                         onerror="this.style.display='none'">
                     <p class="font-marcellus text-[#f5f5dc]/80 text-xs">© 2025 Takato.id</p>
                 </div>
 
-                <div class="col-span-1 md:col-span-2 flex flex-col md:flex-row justify-around gap-8 md:gap-0">
+                <div class="col-span-1 md:col-span-2 flex flex-col text-center md:text-left">
                     <div>
-                        <h4 class="font-cinzel font-bold text-[#f5f5dc] mb-2 md:mb-6 tracking-widest uppercase">
-                            SERVICES</h4>
-                        <ul class="space-y-2 font-marcellus text-[#f5f5dc]/80">
-                            <li><a href="#" class="hover:text-[#cb6843] transition-colors">Privacy Policy</a>
+                        <h4 class="font-cinzel font-bold text-[#f5f5dc] mb-4 md:mb-6 tracking-widest uppercase"
+                            x-text="resources[lang].footer_service">
+                            SERVICES
+                        </h4>
+
+                        <ul
+                            class="flex flex-col md:flex-row items-center md:items-start justify-center md:justify-start gap-4 md:gap-8 font-marcellus text-[#f5f5dc]/80">
+                            <li>
+                                <a href="#" class="hover:text-[#cb6843] transition-colors whitespace-nowrap"
+                                    x-text="resources[lang].footer_policy">
+                                    Privacy Policy
+                                </a>
                             </li>
-                            <li><a href="#" class="hover:text-[#cb6843] transition-colors">Terms and
-                                    Condition</a></li>
-                            <li><a href="#" class="hover:text-[#cb6843] transition-colors">FAQ</a></li>
+                            <li>
+                                <a href="#" class="hover:text-[#cb6843] transition-colors whitespace-nowrap"
+                                    x-text="resources[lang].footer_terms">
+                                    Terms and Conditions
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="hover:text-[#cb6843] transition-colors">
+                                    FAQ
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </div>
 
-                <div class="col-span-1">
-                    <h4 class="font-cinzel font-bold text-[#f5f5dc] mb-2 md:mb-6 tracking-widest uppercase">CONTACT US
+                <div class="col-span-1 md:col-span-2 text-center md:text-left">
+                    <h4 class="font-cinzel font-bold text-[#f5f5dc] mb-4 md:mb-6 tracking-widest uppercase"
+                        x-text="resources[lang].footer_contact">
+                        CONTACT US
                     </h4>
-                    <ul class="space-y-2 font-marcellus">
+
+                    <ul
+                        class="flex flex-col md:flex-row items-center md:items-start justify-center md:justify-start gap-4 md:gap-8 font-marcellus">
                         <li>
                             <a href="https://wa.me/628113771988"
-                                class="hover:text-[#cb6843] transition-colors flex items-center justify-center md:justify-start gap-2">
+                                class="hover:text-[#cb6843] transition-colors flex items-center justify-center md:justify-start gap-2 whitespace-nowrap">
                                 <i class="fab fa-whatsapp"></i> +62 811 377 1988
                             </a>
                         </li>
                         <li>
                             <a href="mailto:info.takato@gmail.com"
-                                class="hover:text-[#cb6843] transition-colors flex items-center justify-center md:justify-start gap-2">
+                                class="hover:text-[#cb6843] transition-colors flex items-center justify-center md:justify-start gap-2 whitespace-nowrap">
                                 <i class="fas fa-envelope"></i> info.takato@gmail.com
                             </a>
                         </li>
                     </ul>
                 </div>
+
             </div>
         </footer>
 
