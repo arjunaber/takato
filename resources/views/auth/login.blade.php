@@ -5,8 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Masuk - TAKATO</title>
+
+    {{-- BOOTSTRAP & ICONS --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    {{-- FONTS: CINZEL DECORATIVE & POPPINS --}}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
     <style>
         /* ==========================================================
         * EARTH TONE COLOR PALETTE
@@ -17,6 +27,12 @@
             --accent-color: #436360;
             --text-color: #5D5A53;
             --border-color: #A3A39A;
+
+            /* FONTS VARIABLES */
+            --font-display: 'Cinzel Decorative', cursive;
+            /* Font Judul */
+            --font-body: 'Poppins', sans-serif;
+            /* Font Isi/Input */
 
             /* Ukuran satu set 5 gambar */
             --total-set-width: 150vw;
@@ -59,12 +75,11 @@
         body {
             background-color: var(--secondary-color);
             min-height: 100vh;
-            /* Ganti height menjadi min-height */
             display: flex;
             align-items: center;
             justify-content: center;
-
-            /* PENTING: Memperbolehkan vertical scroll jika konten meluap */
+            font-family: var(--font-body);
+            /* Default font body */
             overflow-x: hidden;
             overflow-y: auto;
             position: relative;
@@ -73,7 +88,6 @@
         /* CONTAINER MARQUEE */
         .background-marquee {
             position: fixed;
-            /* Gunakan fixed agar tetap di viewport */
             top: 0;
             left: 0;
             width: 100%;
@@ -82,12 +96,10 @@
             flex-direction: column;
             z-index: -2;
             overflow: hidden;
-            /* Kontainer Marquee yang menyembunyikan overscroll */
         }
 
         .marquee-row {
             flex: 1;
-            /* Membagi 3 tingkat secara vertikal */
             width: 200%;
             display: flex;
             animation: scrollLeft var(--animation-duration) linear infinite;
@@ -106,29 +118,46 @@
             background-position: center;
         }
 
-        /* SETTING GAMBAR */
+        /* SETTING GAMBAR (Ganti URL sesuai kebutuhan) */
         .marquee-item:nth-child(5n + 1) {
+
             background-image: url('/img1.jpg');
+
         }
+
+
 
         .marquee-item:nth-child(5n + 2) {
+
             background-image: url('/img2.jpg');
+
         }
+
+
 
         .marquee-item:nth-child(5n + 3) {
+
             background-image: url('/img3.jpg');
+
         }
+
+
 
         .marquee-item:nth-child(5n + 4) {
+
             background-image: url('/img4.jpg');
+
         }
+
+
 
         .marquee-item:nth-child(5n + 5) {
+
             background-image: url('/img5.jpg');
+
         }
 
-
-        /* Overlay gelap agar teks terbaca */
+        /* Overlay gelap */
         body::after {
             content: '';
             position: fixed;
@@ -151,7 +180,6 @@
             width: 100%;
             max-width: 450px;
             margin: 1rem;
-            /* Tambahkan margin agar tidak menempel di tepi HP */
         }
 
         .form-side {
@@ -161,12 +189,18 @@
             justify-content: center;
         }
 
+        /* FONT ADJUSTMENT: CINZEL DECORATIVE */
         .form-side h2 {
-            font-weight: 800;
+            font-family: var(--font-display);
+            /* Menggunakan Cinzel Decorative */
+            font-weight: 900;
+            /* Bold agar terlihat jelas */
+            font-size: 2.5rem;
             color: var(--primary-color);
             margin-bottom: 2rem;
             text-align: center;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
+            /* text-transform: uppercase; <--- Dihapus agar bisa huruf kecil */
         }
 
         /* Input & Tombol */
@@ -177,11 +211,14 @@
 
         .btn-login {
             background-color: var(--primary-color);
+            font-family: var(--font-display);
+            /* Menggunakan Cinzel Decorative juga di tombol */
             border: none;
             width: 100%;
             padding: 0.85rem;
             font-weight: 700;
-            letter-spacing: 0.5px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
             border-radius: 8px;
             transition: all 0.3s;
         }
@@ -200,6 +237,8 @@
         .form-control {
             border-left: none;
             border-color: var(--border-color);
+            font-family: var(--font-body);
+            /* Input tetap terbaca jelas */
         }
 
         .login-footer {
@@ -215,27 +254,15 @@
             font-weight: 600;
         }
 
-        /* ==========================================================
-        * MEDIA QUERIES UNTUK RESPONSIVE
-        * =========================================================== */
-
-        /* Tablet dan Mobile (di bawah 768px) */
+        /* RESPONSIVE */
         @media (max-width: 767.98px) {
-
-            /* Mengurangi padding form agar fit di layar kecil */
             .form-side {
                 padding: 2rem 1.5rem;
             }
 
-            /* Mengurangi ukuran gambar marquee agar tidak terlalu besar di HP */
             :root {
                 --image-size: 50vw;
-                /* Setiap gambar 50% lebar layar */
             }
-
-            /* JIKA KONTEN LOGIN TERLALU TINGGI DI HP:
-               Karena kita menggunakan min-height: 100vh di body,
-               scroll vertikal seharusnya sudah berfungsi otomatis. */
         }
     </style>
 </head>
@@ -244,7 +271,7 @@
 
     {{-- BACKGROUND MARQUEE --}}
     <div class="background-marquee">
-
+        {{-- Row 1 --}}
         <div class="marquee-row">
             <div class="marquee-item"></div>
             <div class="marquee-item"></div>
@@ -257,7 +284,7 @@
             <div class="marquee-item"></div>
             <div class="marquee-item"></div>
         </div>
-
+        {{-- Row 2 --}}
         <div class="marquee-row">
             <div class="marquee-item"></div>
             <div class="marquee-item"></div>
@@ -270,7 +297,7 @@
             <div class="marquee-item"></div>
             <div class="marquee-item"></div>
         </div>
-
+        {{-- Row 3 --}}
         <div class="marquee-row">
             <div class="marquee-item"></div>
             <div class="marquee-item"></div>
@@ -292,7 +319,8 @@
 
                     {{-- FORM --}}
                     <div class="form-side">
-                        <h2>TAKATO</h2>
+                        {{-- Judul: Huruf depan besar, sisanya kecil --}}
+                        <h2>Takato</h2>
 
                         {{-- Laravel/Blade Error Handling Block --}}
                         @if (isset($errors) && $errors->any())
@@ -329,17 +357,13 @@
                                     <input class="form-check-input" type="checkbox" id="remember" name="remember">
                                     <label class="form-check-label" for="remember">Ingat Saya</label>
                                 </div>
-                                <a href="#" style="color: var(--primary-color);">Lupa Kata Sandi?</a>
                             </div>
 
+                            {{-- Tombol: Huruf depan besar, sisanya kecil --}}
                             <button type="submit" class="btn btn-primary btn-login">
-                                <i class="fas fa-sign-in-alt me-2"></i> MASUK
+                                Masuk
                             </button>
                         </form>
-
-                        <div class="login-footer">
-                            Belum punya akun? <a href="#">Daftar Sekarang</a>
-                        </div>
                     </div>
                 </div>
             </div>
