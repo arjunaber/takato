@@ -45,6 +45,6 @@ class GrandSchedule extends Model
     public static function getPriceForDate($date)
     {
         $carbonDate = Carbon::parse($date);
-        return $carbonDate->isWeekend() ? 5000000 : 3000000;
+        return $carbonDate->isWeekend() ? 10000000 : 6000000;
     }
 }

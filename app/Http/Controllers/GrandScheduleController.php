@@ -128,42 +128,39 @@ class GrandScheduleController extends Controller
 
             // 1. Jika Status BOOKED -> Merah
             if ($sched->status === 'booked') {
-                $color = '#ef4444';
+                $color = '#6B7280';
                 $title = 'Booked';
-                $className = 'bg-booked';
+                $className = 'bg-booked cursor-not-allowed';
 
                 // 2. Jika Status EVENT atau Day Type SPECIAL EVENT -> KUNING (EAB308)
             } elseif ($sched->status === 'event' || $sched->day_type === 'special_event') {
-                $color = '#EAB308'; // <--- Warna Gold sesuai request
-                $title = 'Event / Special';
+                $color = '#EAB308';
+                $title = 'Event';
                 $className = 'bg-event';
 
-                // 3. Sisanya (Available) -> Hijau
+                // 3. Sisanya (Available) -> Hijau (Atau default transparan/putih di frontend)
             } else {
                 $color = '#28a745';
                 $title = 'Available';
                 $className = 'bg-available';
             }
 
-            // Logic privasi admin
+            // Logic privasi admin (tetap sama)
             if ($request->is_admin && $sched->status == 'booked') {
                 $contactInfo = $sched->booked_email ?? $sched->booked_phone ?? 'No Contact';
-                $title .= " ($contactInfo)";
-            } elseif ($request->is_admin && ($sched->status == 'event' || $sched->day_type == 'special_event')) {
-                $title .= " (" . ($sched->notes ?? 'Special Event') . ")";
+                $title = "Booked ($contactInfo)";
             }
 
             $events[] = [
                 'title' => $title,
                 'start' => $sched->date->format('Y-m-d'),
                 'display' => 'background',
-                'backgroundColor' => $color, // Ini akan mengirim #EAB308 ke frontend
+                'backgroundColor' => $color,
                 'classNames' => [$className],
                 'extendedProps' => [
                     'status' => $sched->status,
                     'price' => $sched->price,
                     'day_type' => $sched->day_type,
-                    // Kita kirim flag khusus is_event untuk validasi frontend
                     'is_event' => ($sched->status === 'event' || $sched->day_type === 'special_event')
                 ]
             ];

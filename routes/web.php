@@ -57,8 +57,8 @@ Route::get('/events/gathering', function () {
 });
 
 Route::get('/booking', [GrandScheduleController::class, 'userView'])->name('booking');
-Route::get('/api/calendar-data', [GrandScheduleController::class, 'getCalendarData']); // API JSON
-Route::post('/api/calculate-price', [GrandScheduleController::class, 'calculatePrice']); // API Kalkulator
+Route::get('/api/grand-schedules/calendar-data', [GrandScheduleController::class, 'getCalendarData'])->name('grand-schedules.calendar-data');
+Route::post('/api/grand-schedules/calculate-price', [GrandScheduleController::class, 'calculatePrice'])->name('grand-schedules.calculate-price');
 
 // Authentication Routes
 Route::controller(LoginController::class)->group(function () {
