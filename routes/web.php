@@ -187,12 +187,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'owner'])->group(fun
     });
 
     Route::get('/grand-schedules', [GrandScheduleController::class, 'index'])->name('grand-schedules.index');
-
-    // 2. Calendar View
+    Route::get('/grand-schedules/dashboard', [GrandScheduleController::class, 'dashboard'])->name('grand-schedules.dashboard');
     Route::get('/grand-schedules/calendar', [GrandScheduleController::class, 'calendar'])->name('grand-schedules.calendar');
+    Route::get('/grand-schedules/export', [App\Http\Controllers\GrandScheduleController::class, 'exportPdf'])->name('grand-schedules.export-pdf');
 
-    // 3. DATA API UNTUK CALENDAR ADMIN (INI YANG HILANG)
-    // Menambahkan parameter ?is_admin=1 agar controller tahu ini request dari admin
     Route::get('/grand-schedules/data', [GrandScheduleController::class, 'getCalendarData'])->name('grand-schedules.calendar-data');
 
     // 4. Create & Update

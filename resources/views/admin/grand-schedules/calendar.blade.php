@@ -4,42 +4,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {{-- PENTING: CSRF Token untuk keamanan AJAX --}}
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Grand Schedule Calendar | Admin</title>
-    <!-- Bootstrap 5 -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cinzel+Decorative:wght@400;700;900&family=Libre+Baskerville:wght@400;700&family=Marcellus&display=swap"
+        rel="stylesheet">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- FullCalendar CSS -->
     <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" rel="stylesheet">
+
     <style>
         :root {
-            --primary: #4e73df;
-            --secondary: #6c757d;
-            --success: #28a745;
-            --danger: #dc3545;
-            --warning: #ffc107;
-            --dark: #343a40;
-            --light: #f8f9fa;
+            /* --- BRAND COLORS (Takato) --- */
+            --takato-brown: #4e3726;
+            --takato-brown-light: #cbbcb3;
+            --takato-beige: #f5f5dc;
+            --takato-light: #f8f9f0;
+            --takato-gold: #dbc06e;
+            --takato-gold-dark: #7a6200;
+
+            --cal-available: #4e3726;
+            /* Available uses Brown */
+            --cal-booked: #9CA3AF;
+            /* Booked uses Grey */
+            --cal-event: #EAB308;
+            /* Event uses Gold */
+
+            /* Styling overrides */
+            --bs-body-font-family: 'Marcellus', serif;
+            --primary: var(--takato-brown);
+            --primary-hover: var(--takato-gold);
+
+            --border-radius: 0px;
+            --box-shadow: 0 4px 20px rgba(78, 55, 38, 0.08);
         }
 
         body {
-            background-color: #f8f9fa;
-            color: #212529;
+            font-family: 'Marcellus', serif;
+            background-color: var(--takato-beige);
+            color: var(--takato-brown);
             overflow-x: hidden;
+            font-size: 0.95rem;
         }
 
-        /* Sidebar Styles */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .navbar-brand,
+        .btn,
+        .nav-link {
+            font-family: 'Cinzel', serif;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* --- Sidebar Styles --- */
         .sidebar {
             width: 250px;
             min-height: 100vh;
-            background: white;
+            background: #ffffff;
             position: fixed;
             top: 0;
             left: 0;
-            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
-            transition: all 0.3s;
-            z-index: 1000;
-            padding-top: 70px;
+            box-shadow: var(--box-shadow);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1040;
+            padding-top: 80px;
+            border-right: 1px solid rgba(78, 55, 38, 0.1);
         }
 
         .sidebar-collapsed {
@@ -48,150 +87,216 @@
 
         .sidebar-menu {
             list-style: none;
-            padding: 0;
+            padding: 0 1rem;
             margin: 0;
         }
 
         .sidebar-item {
-            position: relative;
+            margin-bottom: 0.5rem;
         }
 
         .sidebar-link {
             display: flex;
             align-items: center;
-            padding: 12px 20px;
-            color: #495057;
+            padding: 14px 16px;
+            color: var(--takato-brown);
             text-decoration: none;
-            transition: all 0.3s;
-            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
         }
 
         .sidebar-link:hover {
-            color: var(--primary);
-            background-color: rgba(78, 115, 223, 0.1);
-            border-left-color: var(--primary);
+            color: var(--takato-brown);
+            background-color: var(--takato-beige);
+            padding-left: 20px;
         }
 
         .sidebar-link.active {
-            color: var(--primary);
-            background-color: rgba(78, 115, 223, 0.1);
-            border-left-color: var(--primary);
+            color: var(--takato-beige);
+            background-color: var(--takato-brown);
+            box-shadow: 0 4px 6px rgba(78, 55, 38, 0.25);
+        }
+
+        .sidebar-link.active .sidebar-icon {
+            color: var(--takato-beige);
         }
 
         .sidebar-icon {
-            margin-right: 10px;
+            margin-right: 12px;
             font-size: 1.1rem;
             width: 20px;
             text-align: center;
+            transition: color 0.2s;
         }
 
-        .sidebar-text {
-            flex-grow: 1;
-        }
-
-        /* Main Content Styles */
+        /* --- Main Content --- */
         .main-content {
             margin-left: 250px;
-            padding: 20px;
-            transition: all 0.3s;
+            padding: 30px;
+            padding-top: 100px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            min-height: 100vh;
         }
 
         .content-expanded {
             margin-left: 0;
         }
 
-        /* Navbar Styles */
+        /* --- Navbar --- */
         .navbar {
             height: 70px;
-            background: white;
-            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            background: #ffffff;
+            box-shadow: var(--box-shadow);
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
-            z-index: 1000;
-            padding: 0 20px;
+            z-index: 1050;
+            padding: 0 25px;
+            border-bottom: 1px solid rgba(78, 55, 38, 0.1);
         }
 
         .navbar-brand {
+            font-family: 'Libre Baskerville', serif;
             font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--primary);
+            font-weight: 700;
+            color: var(--takato-brown);
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
-        .navbar-toggler {
-            border: none;
-            font-size: 1.25rem;
+        /* --- Toggle Button --- */
+        .sidebar-toggle {
+            position: fixed;
+            top: 15px;
+            left: 20px;
+            z-index: 1100;
+            background: var(--takato-brown);
+            color: var(--takato-beige);
+            border: 1px solid var(--takato-brown);
+            border-radius: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s;
         }
 
-        /* Card Styles */
+        .sidebar-toggle:hover {
+            background-color: var(--takato-gold);
+            color: var(--takato-brown);
+            border-color: var(--takato-gold);
+        }
+
+        /* --- Card Styles --- */
         .card {
-            background-color: white;
-            border: 1px solid #dee2e6;
-            border-radius: 8px;
-            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            background-color: #ffffff;
+            border: 1px solid rgba(78, 55, 38, 0.1);
+            border-radius: 2px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
         }
 
-        .card-header {
-            background-color: #f8f9fa;
-            border-bottom: 1px solid #dee2e6;
-            color: var(--dark);
+        /* --- Buttons --- */
+        .btn-primary {
+            background-color: var(--takato-brown);
+            border-color: var(--takato-brown);
+            color: var(--takato-beige);
+            border-radius: 0;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
         }
 
-        /* Calendar Custom Styles */
+        .btn-primary:hover,
+        .btn-primary:active {
+            background-color: var(--takato-gold) !important;
+            border-color: var(--takato-gold) !important;
+            color: var(--takato-brown) !important;
+        }
+
+        .btn-outline-secondary {
+            border-radius: 0;
+            border-color: #9CA3AF;
+            color: #4B5563;
+        }
+
+        /* --- Calendar Custom Styles --- */
         #calendar {
             background-color: white;
-            border-radius: 8px;
-            padding: 15px;
-        }
-
-        .fc-header-toolbar {
-            margin-bottom: 1em;
+            padding: 10px;
         }
 
         .fc-toolbar-title {
-            color: var(--dark);
+            color: var(--takato-brown);
+            font-family: 'Cinzel', serif !important;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
         }
 
-        .fc-button {
-            background-color: white;
-            border: 1px solid #ced4da;
-            color: #495057;
+        .fc-button-primary {
+            background-color: var(--takato-brown) !important;
+            border-color: var(--takato-brown) !important;
+            border-radius: 0 !important;
+            text-transform: uppercase;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 0.1em;
+            font-size: 0.8rem !important;
         }
 
-        .fc-button:hover {
-            background-color: #e9ecef;
-            color: #495057;
-        }
-
+        .fc-button-primary:hover,
         .fc-button-active {
-            background-color: var(--primary);
-            color: white;
-            border-color: var(--primary);
+            background-color: var(--takato-gold) !important;
+            border-color: var(--takato-gold) !important;
+            color: var(--takato-brown) !important;
         }
 
-        .fc-daygrid-day {
-            background-color: white;
+        .fc-col-header-cell-cushion {
+            color: var(--takato-brown);
+            font-weight: 700;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            padding-top: 10px !important;
+            padding-bottom: 10px !important;
+        }
+
+        .fc-daygrid-day-number {
+            color: var(--takato-brown);
+            text-decoration: none;
+            font-weight: 600;
+            font-family: 'Marcellus', serif;
         }
 
         .fc-daygrid-day.fc-day-today {
-            background-color: rgba(78, 115, 223, 0.1);
+            background-color: rgba(219, 192, 110, 0.15) !important;
+            /* Gold Tint */
         }
 
-        .fc-daygrid-event {
-            cursor: pointer;
-            font-weight: 500;
+        .fc-event {
+            border-radius: 0;
+            font-size: 0.85em;
             border: none;
+            padding: 2px 4px;
+            font-family: 'Marcellus', serif;
         }
 
         .fc-event-available {
-            background-color: var(--success);
+            background-color: var(--cal-available);
             color: white;
         }
 
         .fc-event-booked {
-            background-color: var(--danger);
+            background-color: var(--cal-booked);
+            /* Grey */
             color: white;
+            text-decoration: line-through;
         }
 
         /* Status Legend */
@@ -199,19 +304,29 @@
             display: flex;
             justify-content: center;
             margin-bottom: 20px;
-            gap: 15px;
+            gap: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 2px;
+            box-shadow: var(--box-shadow);
+            border: 1px solid rgba(78, 55, 38, 0.1);
         }
 
         .legend-item {
             display: flex;
             align-items: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            font-family: 'Cinzel', serif;
+            color: var(--takato-brown);
+            text-transform: uppercase;
         }
 
         .legend-color {
-            width: 20px;
-            height: 20px;
-            margin-right: 5px;
-            border-radius: 3px;
+            width: 15px;
+            height: 15px;
+            margin-right: 8px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
         }
 
         /* Bulk Actions */
@@ -224,43 +339,35 @@
 
         /* Style for selected dates */
         .fc-day.selected-date {
-            background-color: rgba(78, 115, 223, 0.2) !important;
+            background-color: rgba(78, 55, 38, 0.15) !important;
         }
 
-        /* Toggle Button */
-        .sidebar-toggle {
-            position: fixed;
-            top: 20px;
-            left: 20px;
-            z-index: 1100;
-            background: white;
-            border: none;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
-            cursor: pointer;
-        }
-
-        /* Selected Dates Display */
-        #selectedDatesDisplay {
-            margin-bottom: 20px;
-        }
-
-        /* Modal Styles */
+        /* Modal */
         .modal-content {
-            background-color: white;
+            border-radius: 0;
+            font-family: 'Marcellus', serif;
         }
 
         .modal-header {
-            border-bottom: 1px solid #dee2e6;
+            border-radius: 0;
+            font-family: 'Cinzel', serif;
+            background-color: var(--takato-brown);
+            color: var(--takato-beige);
         }
 
-        .modal-footer {
-            border-top: 1px solid #dee2e6;
+        .modal-title {
+            color: var(--takato-beige) !important;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 0;
+            border: 1px solid #cbbcb3;
+        }
+
+        .form-control:focus {
+            border-color: var(--takato-gold);
+            box-shadow: 0 0 0 0.1rem rgba(219, 192, 110, 0.25);
         }
 
         /* Custom scrollbar */
@@ -274,45 +381,50 @@
         }
 
         ::-webkit-scrollbar-thumb {
-            background: #adb5bd;
-            border-radius: 4px;
+            background: var(--takato-brown);
+            border-radius: 0px;
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: #6c757d;
+            background: var(--takato-gold);
         }
     </style>
 </head>
 
 <body>
-    <!-- Sidebar Toggle Button -->
     <button class="sidebar-toggle" id="sidebarToggle">
         <i class="fas fa-bars"></i>
     </button>
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light">
+    <nav class="navbar navbar-expand-lg">
         <div class="container-fluid">
-            <a class="navbar-brand" href="#">TAKATO</a>
+            <div class="d-flex align-items-center" style="padding-left: 50px;">
+                <a class="navbar-brand" href="#">TAKATO</a>
+            </div>
+
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
                 <ul class="navbar-nav">
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
-                            data-bs-toggle="dropdown">
-                            <i class="fas fa-user-circle me-1"></i> Admin
+                        <a class="nav-link dropdown-toggle text-gray-600" href="#" id="navbarDropdown"
+                            role="button" data-bs-toggle="dropdown">
+                            <span class="mr-2 d-none d-lg-inline small fw-bold"
+                                style="color: var(--takato-brown);">Administrator</span>
+                            <i class="fas fa-user-circle fa-lg" style="color: var(--takato-brown);"></i>
                         </a>
-                        <ul class="dropdown-menu dropdown-menu-end">
-                            <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i> Profile</a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 animated--grow-in"
+                            style="border-radius: 0;">
+                            <li><a class="dropdown-item font-marcellus" href="#"><i
+                                        class="fas fa-user fa-sm fa-fw mr-2 text-gray-400 me-2"></i> Profile</a>
                             </li>
                             <li>
                                 <hr class="dropdown-divider">
                             </li>
                             <li>
-                                <a class="dropdown-item" href="#" onclick="logout()">
-                                    <i class="fas fa-sign-out-alt me-2"></i> Logout
+                                <a class="dropdown-item font-marcellus" href="#" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400 me-2"></i> Logout
                                 </a>
                             </li>
                         </ul>
@@ -322,17 +434,16 @@
         </div>
     </nav>
 
-    <!-- Sidebar -->
     <div class="sidebar" id="sidebar">
         <ul class="sidebar-menu">
             <li class="sidebar-item">
-                <a href="#" class="sidebar-link">
+                <a href="{{ route('admin.grand-schedules.dashboard') }}" class="sidebar-link">
                     <span class="sidebar-icon"><i class="fas fa-tachometer-alt"></i></span>
                     <span class="sidebar-text">Dashboard</span>
                 </a>
             </li>
             <li class="sidebar-item">
-                <a href="/admin/grand-schedules" class="sidebar-link">
+                <a href="{{ route('admin.grand-schedules.index') }}" class="sidebar-link">
                     <span class="sidebar-icon"><i class="fas fa-calendar-alt"></i></span>
                     <span class="sidebar-text">Schedule Management</span>
                 </a>
@@ -346,163 +457,172 @@
         </ul>
     </div>
 
-    <!-- Main Content -->
     <div class="main-content" id="mainContent">
         <div class="container-fluid">
-            <!-- Header -->
-            <div class="row mb-4 align-items-center">
-                <div class="col-md-6">
-                    <h1 class="h3 mb-0 text-primary">
-                        <i class="fas fa-calendar me-2"></i> Grand Schedule Calendar
-                    </h1>
-                </div>
-                <div class="col-md-6 text-end">
-                    <a href="#" class="btn btn-outline-primary me-2">
-                        <i class="fas fa-list me-1"></i> List View
-                    </a>
-                </div>
+            <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                <h1 class="h3 mb-0 fw-bold" style="color: var(--takato-brown);">Grand Schedule Calendar</h1>
+                <a href="{{ route('admin.grand-schedules.index') }}"
+                    class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
+                    <i class="fas fa-list fa-sm me-1"></i> List View
+                </a>
             </div>
 
-            <!-- Status Legend -->
             <div class="status-legend">
                 <div class="legend-item">
-                    <div class="legend-color" style="background-color: var(--success);"></div>
+                    <div class="legend-color" style="background-color: var(--cal-available);"></div>
                     <span>Available</span>
                 </div>
                 <div class="legend-item">
-                    <div class="legend-color" style="background-color: var(--danger);"></div>
+                    <div class="legend-color" style="background-color: var(--cal-booked);"></div>
                     <span>Booked</span>
                 </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: var(--cal-event);"></div>
+                    <span>Event</span>
+                </div>
             </div>
 
-            <!-- Bulk Actions -->
             <div class="bulk-actions">
                 <div class="d-flex align-items-center gap-2">
-                    <button id="applyBulk" class="btn btn-primary">
+                    <button id="applyBulk" class="btn btn-primary shadow-sm">
                         <i class="fas fa-check-circle me-1"></i> Apply to Selected
                     </button>
-                    <button id="clearSelection" class="btn btn-outline-secondary">
-                        <i class="fas fa-times me-1"></i> Clear
+                    <button id="clearSelection" class="btn btn-outline-secondary shadow-sm" style="display:none;">
+                        <i class="fas fa-times me-1"></i> Clear Selection
                     </button>
                 </div>
-                <div class="text-muted">
-                    <i class="fas fa-info-circle me-1"></i> Select dates by clicking and dragging
+                <div class="text-muted small fst-italic font-marcellus">
+                    <i class="fas fa-info-circle me-1"></i> Click and drag to select multiple dates
                 </div>
             </div>
 
-            <!-- Selected Dates Display -->
             <div id="selectedDatesDisplay" class="mb-3" style="display: none;">
-                <div class="alert alert-info">
+                <div class="alert shadow-sm border-0 border-start border-4"
+                    style="background-color: #e0f2f1; border-color: var(--takato-brown) !important; color: var(--takato-brown);">
                     <strong>Selected Dates:</strong> <span id="selectedDatesList"></span>
                 </div>
             </div>
 
-            <!-- Calendar Card -->
-            <div class="card shadow">
-                <div class="card-body">
+            <div class="card shadow mb-4">
+                <div class="card-body p-4">
                     <div id="calendar"></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Event Details Modal -->
-    <div class="modal fade" id="eventModal" tabindex="-1" aria-labelledby="eventModalLabel" aria-hidden="true">
+    <div class="modal fade" id="eventModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="eventModalLabel">
+                    <h5 class="modal-title fw-bold">
                         <i class="fas fa-calendar-day me-1"></i> Schedule Details
                     </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
                 </div>
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label class="form-label">Date:</label>
-                        <p class="form-control-static" id="modalDate"></p>
+                <div class="modal-body" style="background-color: var(--takato-beige);">
+                    <div class="row mb-2">
+                        <div class="col-4 fw-bold">Date:</div>
+                        <div class="col-8" id="modalDate"></div>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label">Day Type:</label>
-                        <p class="form-control-static" id="modalDayType"></p>
+                    <div class="row mb-2">
+                        <div class="col-4 fw-bold">Day Type:</div>
+                        <div class="col-8" id="modalDayType"></div>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label">Price:</label>
-                        <p class="form-control-static" id="modalPrice"></p>
+                    <div class="row mb-2">
+                        <div class="col-4 fw-bold">Price:</div>
+                        <div class="col-8" id="modalPrice"></div>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label">Status:</label>
-                        <p class="form-control-static" id="modalStatus"></p>
+                    <div class="row mb-2">
+                        <div class="col-4 fw-bold">Status:</div>
+                        <div class="col-8" id="modalStatus"></div>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label">Notes:</label>
-                        <p class="form-control-static" id="modalNotes"></p>
+                    <div class="row">
+                        <div class="col-4 fw-bold">Notes:</div>
+                        <div class="col-8" id="modalNotes"></div>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <div class="modal-footer" style="background-color: var(--takato-light);">
+                    <button type="button" class="btn btn-outline-secondary btn-sm"
+                        data-bs-dismiss="modal">Close</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Bulk Edit Modal -->
-    <div class="modal fade" id="bulkEditModal" tabindex="-1" aria-labelledby="bulkEditModalLabel"
-        aria-hidden="true">
+    <div class="modal fade" id="bulkEditModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="bulkEditModalLabel">
-                        <i class="fas fa-edit me-1"></i> Add New Schedule
+                    <h5 class="modal-title fw-bold">
+                        <i class="fas fa-edit me-1"></i> Bulk Edit Schedules
                     </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
                 </div>
                 <form id="bulkEditForm">
-                    <div class="modal-body">
+                    <div class="modal-body" style="background-color: var(--takato-beige);">
                         <div class="mb-3">
-                            <label for="bulkDayType" class="form-label">Day Type</label>
+                            <label for="bulkDayType" class="form-label fw-bold"
+                                style="color: var(--takato-gold-dark);">Day Type</label>
+
+                            {{-- PERBAIKAN: Hanya 2 opsi sesuai Model --}}
                             <select class="form-select" id="bulkDayType" required>
                                 <option value="weekday_weekend">Weekday & Weekend</option>
                                 <option value="special_event">Special Event</option>
                             </select>
                         </div>
                         <div class="mb-3">
-                            <label for="bulkPrice" class="form-label">Price</label>
+                            <label for="bulkPrice" class="form-label fw-bold"
+                                style="color: var(--takato-gold-dark);">Price</label>
                             <div class="input-group">
                                 <span class="input-group-text">Rp</span>
                                 <input type="number" class="form-control" id="bulkPrice" required>
                             </div>
                         </div>
                         <div class="mb-3">
-                            <label for="bulkStatusModal" class="form-label">Status</label>
+                            <label for="bulkStatusModal" class="form-label fw-bold"
+                                style="color: var(--takato-gold-dark);">Status</label>
+
+                            {{-- Tambahkan Opsi Event / Blocked --}}
                             <select class="form-select" id="bulkStatusModal" required>
                                 <option value="available">Available</option>
                                 <option value="booked">Booked</option>
+                                <option value="event">Event / Blocked</option>
                             </select>
                         </div>
 
-                        <!-- Booked Information Fields (Hidden by Default) -->
-                        <div id="bookedInfoFields" style="display: none;">
-                            <div class="mb-3">
-                                <label for="bulkBookedEmail" class="form-label">Booked Email</label>
-                                <input type="email" class="form-control" id="bulkBookedEmail">
+                        <div id="bookedInfoFields" class="p-3 mb-3 border"
+                            style="display: none; background-color: var(--takato-light); border-color: var(--takato-gold) !important;">
+                            <h6 class="fw-bold mb-2 font-cinzel" style="color: var(--takato-brown);">Booking
+                                Information</h6>
+                            <div class="mb-2">
+                                <label for="bulkBookedEmail" class="form-label small">Email</label>
+                                <input type="email" class="form-control form-control-sm" id="bulkBookedEmail">
                             </div>
-                            <div class="mb-3">
-                                <label for="bulkBookedPhone" class="form-label">Booked Phone</label>
-                                <input type="text" class="form-control" id="bulkBookedPhone">
+                            <div class="mb-0">
+                                <label for="bulkBookedPhone" class="form-label small">Phone</label>
+                                <input type="text" class="form-control form-control-sm" id="bulkBookedPhone">
                             </div>
                         </div>
 
                         <div class="mb-3">
-                            <label for="bulkNotes" class="form-label">Notes</label>
-                            <textarea class="form-control" id="bulkNotes" rows="3"></textarea>
+                            <label for="bulkNotes" class="form-label fw-bold"
+                                style="color: var(--takato-gold-dark);">Notes</label>
+                            <textarea class="form-control" id="bulkNotes" rows="2"></textarea>
                         </div>
-                        <div class="alert alert-info">
-                            <i class="fas fa-info-circle me-2"></i> This will create schedules for <span
-                                id="selectedDatesCount">0</span> selected dates.
+                        <div class="alert d-flex align-items-center" role="alert"
+                            style="background-color: var(--takato-light); color: var(--takato-brown); border: 1px solid var(--takato-brown);">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <div>
+                                Updating <strong id="selectedDatesCount">0</strong> selected dates.
+                            </div>
                         </div>
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <div class="modal-footer" style="background-color: var(--takato-light);">
+                        <button type="button" class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">Cancel</button>
                         <button type="submit" class="btn btn-primary">Save Changes</button>
                     </div>
                 </form>
@@ -510,21 +630,16 @@
         </div>
     </div>
 
-    <!-- Bootstrap Bundle with Popper -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <!-- FullCalendar -->
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             var calendarEl = document.getElementById('calendar');
             var selectedDates = [];
-            var currentEvents = [];
             var isDragging = false;
 
-            // Function to format date consistently
             function formatDate(date) {
                 const year = date.getFullYear();
                 const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -532,17 +647,10 @@
                 return `${year}-${month}-${day}`;
             }
 
-            // Function to parse date string and create local date
-            function parseDate(dateStr) {
-                const parts = dateStr.split('-');
-                return new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
-            }
-
             var calendar = new FullCalendar.Calendar(calendarEl, {
                 initialView: 'dayGridMonth',
                 selectable: true,
                 selectMirror: true,
-                // Fix timezone issues
                 timeZone: 'local',
                 headerToolbar: {
                     left: 'prev,next today',
@@ -553,38 +661,23 @@
                     url: "{{ route('admin.grand-schedules.calendar-data') }}",
                     method: 'GET',
                     failure: function() {
-                        alert('Error loading calendar data');
-                    },
-                    success: function(response) {
-                        currentEvents = response;
+                        console.error('Error loading calendar data');
                     }
                 },
                 select: function(info) {
-                    console.log('Selection info:', info);
-
-                    // Clear previous selection
                     selectedDates = [];
-
-                    // Get start and end dates
                     const startDate = new Date(info.start);
                     const endDate = new Date(info.end);
-
-                    // For all-day events, FullCalendar's end date is exclusive
-                    // We need to include all days from start to end-1
                     const currentDate = new Date(startDate);
 
                     while (currentDate < endDate) {
                         const dateStr = formatDate(currentDate);
                         selectedDates.push(dateStr);
-                        console.log('Added date:', dateStr);
                         currentDate.setDate(currentDate.getDate() + 1);
                     }
-
-                    console.log('Selected dates:', selectedDates);
                     updateSelectedDates();
                 },
                 unselect: function(info) {
-                    // Only clear if clicking outside selected dates
                     if (!isDragging) {
                         selectedDates = [];
                         updateSelectedDates();
@@ -595,9 +688,19 @@
                     $('#modalDate').text(formatDate(event.start));
                     $('#modalDayType').text(event.extendedProps.day_type === 'weekday_weekend' ?
                         'Weekday & Weekend' : 'Special Event');
-                    $('#modalPrice').text('Rp ' + event.title);
-                    $('#modalStatus').text(event.extendedProps.status === 'available' ? 'Available' :
-                        'Booked');
+                    $('#modalPrice').text('Rp ' + parseInt(event.title)
+                        .toLocaleString());
+
+                    var statusBadge = '';
+                    if (event.extendedProps.status === 'available') {
+                        statusBadge = '<span class="badge bg-success">Available</span>';
+                    } else if (event.extendedProps.status === 'booked') {
+                        statusBadge = '<span class="badge bg-danger">Booked</span>';
+                    } else {
+                        statusBadge = '<span class="badge badge-event">Event</span>';
+                    }
+
+                    $('#modalStatus').html(statusBadge);
                     $('#modalNotes').text(event.extendedProps.notes || '-');
 
                     var modal = new bootstrap.Modal(document.getElementById('eventModal'));
@@ -606,19 +709,14 @@
                 eventClassNames: function(arg) {
                     return ['fc-event-' + arg.event.extendedProps.status];
                 },
-                // Add date click handler for single date selection
                 dateClick: function(info) {
-                    // Only handle single clicks that aren't part of a drag
                     if (!info.jsEvent.detail || info.jsEvent.detail === 1) {
                         setTimeout(() => {
-                            // Check if this was actually a single click (not part of drag)
-                            if (selectedDates.length === 0 || selectedDates.length === 1) {
+                            if (selectedDates.length <= 1) {
                                 const dateStr = info.dateStr;
                                 if (selectedDates.includes(dateStr)) {
-                                    // Remove from selection
                                     selectedDates = selectedDates.filter(d => d !== dateStr);
                                 } else {
-                                    // Add to selection
                                     selectedDates = [dateStr];
                                 }
                                 updateSelectedDates();
@@ -630,159 +728,121 @@
 
             calendar.render();
 
-            // Improved drag detection
             let mouseDownTime;
             calendarEl.addEventListener('mousedown', function() {
                 mouseDownTime = Date.now();
                 isDragging = false;
             });
-
             calendarEl.addEventListener('mousemove', function() {
-                if (Date.now() - mouseDownTime > 100) { // Only consider it dragging after 100ms
-                    isDragging = true;
-                }
+                if (Date.now() - mouseDownTime > 100) isDragging = true;
             });
-
             calendarEl.addEventListener('mouseup', function() {
                 isDragging = false;
             });
 
-            // Bulk actions
             $('#applyBulk').click(function() {
                 if (selectedDates.length === 0) {
-                    alert('Please select at least one date by clicking or dragging on the calendar.');
+                    alert('Please select at least one date.');
                     return;
                 }
-
-                // Initialize modal fields
+                // Default value setup
                 $('#bulkDayType').val('weekday_weekend');
                 $('#bulkPrice').val('');
                 $('#bulkStatusModal').val('available').trigger('change');
                 $('#bulkNotes').val('');
 
-                // Status change handler
-                $('#bulkStatusModal').off('change').on('change', function() {
-                    if ($(this).val() === 'booked') {
-                        $('#bookedInfoFields').show();
-                        $('#bulkBookedEmail').prop('required', true);
-                        $('#bulkBookedPhone').prop('required', true);
-                    } else {
-                        $('#bookedInfoFields').hide();
-                        $('#bulkBookedEmail').prop('required', false);
-                        $('#bulkBookedPhone').prop('required', false);
-                    }
-                });
-
-                // Update the count of selected dates
                 $('#selectedDatesCount').text(selectedDates.length);
-
-                // Show the bulk edit modal
                 var bulkEditModal = new bootstrap.Modal(document.getElementById('bulkEditModal'));
                 bulkEditModal.show();
             });
 
-            // Handle form submission for bulk edit
+            $('#bulkStatusModal').change(function() {
+                if ($(this).val() === 'booked') {
+                    $('#bookedInfoFields').slideDown();
+                    $('#bulkBookedEmail, #bulkBookedPhone').prop('required', true);
+                } else {
+                    $('#bookedInfoFields').slideUp();
+                    $('#bulkBookedEmail, #bulkBookedPhone').prop('required', false);
+                }
+            });
+
+            // --- PERBAIKAN AJAX STORE DATA ---
             $('#bulkEditForm').submit(function(e) {
-                e.preventDefault();
+                e.preventDefault(); // Mencegah reload halaman
 
-                var dayType = $('#bulkDayType').val();
-                var price = $('#bulkPrice').val();
-                var status = $('#bulkStatusModal').val();
-                var notes = $('#bulkNotes').val();
-                var bookedEmail = $('#bulkBookedEmail').val();
-                var bookedPhone = $('#bulkBookedPhone').val();
+                var submitBtn = $(this).find('button[type="submit"]');
+                var originalText = submitBtn.text();
+                submitBtn.prop('disabled', true).text('Saving...');
 
-                // Validate required fields
-                if (!dayType || !price || !status) {
-                    alert('Please fill in all required fields.');
-                    return;
-                }
-
-                if (status === 'booked' && (!bookedEmail || !bookedPhone)) {
-                    alert('Please provide both email and phone for booked status.');
-                    return;
-                }
-
-                // Prepare the data to send
-                var data = {
-                    _token: "{{ csrf_token() }}",
-                    dates: selectedDates,
-                    day_type: dayType,
-                    price: price,
-                    status: status,
-                    notes: notes
-                };
-
-                // Add booked info if status is booked
-                if (status === 'booked') {
-                    data.booked_email = bookedEmail;
-                    data.booked_phone = bookedPhone;
-                }
-
-                // Send the AJAX request
                 $.ajax({
                     url: "{{ route('admin.grand-schedules.bulk-store') }}",
                     method: 'POST',
-                    data: data,
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    data: {
+                        dates: selectedDates,
+                        day_type: $('#bulkDayType').val(),
+                        price: $('#bulkPrice').val(),
+                        status: $('#bulkStatusModal').val(),
+                        notes: $('#bulkNotes').val(),
+                        booked_email: $('#bulkBookedEmail').val(),
+                        booked_phone: $('#bulkBookedPhone').val()
+                    },
                     success: function(response) {
                         if (response.success) {
-                            alert('Successfully updated ' + selectedDates.length + ' dates!');
-                            calendar.refetchEvents();
+                            var modal = bootstrap.Modal.getInstance(document.getElementById(
+                                'bulkEditModal'));
+                            modal.hide();
 
-                            // Reset selection and UI
+                            // Reset selection
                             selectedDates = [];
                             updateSelectedDates();
+                            calendar.unselect();
 
-                            // Hide the modal
-                            var bulkEditModal = bootstrap.Modal.getInstance(document
-                                .getElementById('bulkEditModal'));
-                            bulkEditModal.hide();
+                            // Reload Calendar
+                            calendar.refetchEvents();
 
-                            // Reset form
-                            $('#bulkEditForm')[0].reset();
-                            $('#bookedInfoFields').hide();
+                            alert('Schedules updated successfully!');
                         } else {
-                            alert('Error: ' + (response.message || 'Operation failed'));
+                            alert('Error: ' + (response.message || 'Unknown error'));
                         }
                     },
                     error: function(xhr) {
-                        alert('Error: ' + (xhr.responseJSON.message || 'Server error'));
+                        var msg = 'An error occurred.';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            msg += '\n' + xhr.responseJSON.message;
+                        }
+                        alert(msg);
+                    },
+                    complete: function() {
+                        submitBtn.prop('disabled', false).text(originalText);
                     }
                 });
             });
 
-            // Clear selection
             $('#clearSelection').click(function() {
                 selectedDates = [];
                 updateSelectedDates();
                 calendar.unselect();
             });
 
-            // Update selected dates display
             function updateSelectedDates() {
-                // Remove all highlights first
                 $('.fc-day').removeClass('selected-date');
-
-                // Add highlights to selected dates
                 selectedDates.forEach(function(dateStr) {
                     $('.fc-day[data-date="' + dateStr + '"]').addClass('selected-date');
                 });
 
-                // Update UI feedback
-                $('#clearSelection').toggle(selectedDates.length > 0);
-
-                // Show/hide selected dates display
                 if (selectedDates.length > 0) {
-                    $('#selectedDatesDisplay').show();
+                    $('#clearSelection').show();
+                    $('#selectedDatesDisplay').slideDown();
                     $('#selectedDatesList').text(selectedDates.join(', '));
                 } else {
-                    $('#selectedDatesDisplay').hide();
+                    $('#clearSelection').hide();
+                    $('#selectedDatesDisplay').slideUp();
                 }
-
-                console.log('Updated selected dates:', selectedDates);
             }
 
-            // Sidebar toggle functionality
             $('#sidebarToggle').click(function() {
                 $('#sidebar').toggleClass('sidebar-collapsed');
                 $('#mainContent').toggleClass('content-expanded');
@@ -790,23 +850,28 @@
                     '<i class="fas fa-bars"></i>' : '<i class="fas fa-times"></i>');
             });
 
-            // Close sidebar when clicking outside on mobile
-            $(document).on('click', function(e) {
-                if ($(window).width() <= 992 &&
-                    !$(e.target).closest('#sidebar, #sidebarToggle').length &&
-                    !$('#sidebar').hasClass('sidebar-collapsed')) {
-                    $('#sidebar').addClass('sidebar-collapsed');
-                    $('#mainContent').addClass('content-expanded');
-                    $('#sidebarToggle').html('<i class="fas fa-bars"></i>');
+            $(document).click(function(e) {
+                if ($(window).width() <= 992) {
+                    if (!$(e.target).closest('#sidebar, #sidebarToggle').length &&
+                        !$('#sidebar').hasClass('sidebar-collapsed')) {
+                        $('#sidebar').addClass('sidebar-collapsed');
+                        $('#mainContent').addClass('content-expanded');
+                        $('#sidebarToggle').html('<i class="fas fa-bars"></i>');
+                    }
                 }
             });
         });
 
-        // Dummy logout function
         function logout() {
-            alert('Logout functionality would be implemented here');
+            // Implement logout logic or form submission here
+            document.getElementById('logout-form').submit();
         }
     </script>
+
+    {{-- Form Logout Hidden --}}
+    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+        @csrf
+    </form>
 </body>
 
 </html>
