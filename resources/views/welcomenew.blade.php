@@ -309,9 +309,6 @@
         x-transition:enter="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="opacity-100"
         x-transition:leave-end="opacity-0" style="display: none;">
 
-        <img src="loading-asset.png" class="scattered-leaf top-[-10%] left-[-10%] w-[900px] opacity-10">
-        <img src="loading-asset.png" class="scattered-leaf bottom-[-10%] right-[-10%] w-[900px] rotate-180 opacity-10">
-
         <button @click="mobileMenuOpen = false"
             class="absolute top-8 left-8 text-[#f5f5dc] text-3xl md:text-4xl hover:rotate-90 transition-transform z-50">
             <i class="fas fa-times"></i>

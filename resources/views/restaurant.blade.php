@@ -339,9 +339,9 @@
 
         <nav
             class="flex flex-col gap-6 md:gap-8 relative z-10 items-start text-left font-poppins font-bold text-white text-3xl md:text-5xl tracking-wider">
-            <a href="/house" class="hover:text-[#cb6843] transition-colors">House</a>
-            <a href="#" class="hover:text-[#cb6843] transition-colors">Coffee & Kitchen</a>
-            <a href="/partnership" class="hover:text-[#cb6843] transition-colors">Partnership</a>
+            <a href="/#home" class="hover:text-[#cb6843] transition-colors">House</a>
+            <a href="/#house-resto" class="hover:text-[#cb6843] transition-colors">Coffee & Kitchen</a>
+            <a href="/#partnership" class="hover:text-[#cb6843] transition-colors">Partnership</a>
             <a href="/login" class="hover:text-[#cb6843] transition-colors">Login</a>
         </nav>
     </div>
@@ -632,6 +632,16 @@
                             </a>
                         </li>
                     </ul>
+
+                    <div class="w-full h-[1px] bg-[#f5f5dc]/20 my-6"></div>
+
+                    <div class="flex justify-center md:justify-start font-marcellus">
+                        <a href="https://www.instagram.com/takato.coffeenkitchen/" target="_blank"
+                            class="hover:text-[#cb6843] transition-colors flex items-center gap-2">
+                            <i class="fab fa-instagram text-xl"></i>
+                            <span>@takato.coffeenkitchen</span>
+                        </a>
+                    </div>
                 </div>
 
             </div>
