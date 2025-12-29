@@ -504,6 +504,7 @@
         
                 fetch('https://script.google.com/macros/s/AKfycbxLybHLFH1aNtVkd4IILuxGyid-UlziMNTg99FZjy5L56isjeOFrULL6rScIlZklxKK/exec', { // TEMPEL URL DI SINI
                         method: 'POST',
+                        mode: 'no-cors',
                         body: formData
                     })
                     .then(() => {
