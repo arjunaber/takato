@@ -44,21 +44,19 @@ Route::get('/restaurant', function () {
     return view('restaurant');
 });
 
-Route::get('/events/wedding', function () {
-    return view('wedding');
+Route::get('/terms-and-conditions', function () {
+    return view('tac');
 });
 
-Route::get('/events/retreat', function () {
-    return view('retreat');
-});
-
-Route::get('/events/gathering', function () {
-    return view('gathering');
+Route::get('/privacy-and-policy', function () {
+    return view('privacypolicy');
 });
 
 Route::get('/booking', [GrandScheduleController::class, 'userView'])->name('booking');
 Route::get('/api/grand-schedules/calendar-data', [GrandScheduleController::class, 'getCalendarData'])->name('grand-schedules.calendar-data');
 Route::post('/api/grand-schedules/calculate-price', [GrandScheduleController::class, 'calculatePrice'])->name('grand-schedules.calculate-price');
+Route::get('grand-schedules/{id}/invoice', [GrandScheduleController::class, 'printInvoice'])
+    ->name('admin.grand-schedules.invoice');
 
 // Authentication Routes
 Route::controller(LoginController::class)->group(function () {
@@ -199,6 +197,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'owner'])->group(fun
 
     // 5. Bulk Action
     Route::post('/grand-schedules/bulk-store', [GrandScheduleController::class, 'bulkStore'])->name('grand-schedules.bulk-store');
+    Route::get('/grand-schedules/{id}/invoice', [GrandScheduleController::class, 'printInvoice'])
+        ->name('grand-schedules.invoice');
 });
 
 Route::prefix('online/order')->name('online.order.')->group(function () {

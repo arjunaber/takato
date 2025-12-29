@@ -309,6 +309,18 @@
                         </p>
                     </div>
 
+                    <div class="mb-5">
+                        <label class="block text-xs font-bold uppercase text-[#7a6200] mb-2 tracking-widest">
+                            Email Address
+                        </label>
+                        <input type="email" x-model="guestEmail" placeholder="guest@example.com"
+                            class="w-full p-3 takato-input font-marcellus text-lg transition"
+                            :class="{ 'border-red-500': totalPrice > 0 && !isGuestEmailValid }">
+                        <p x-show="totalPrice > 0 && !isGuestEmailValid" class="text-xs text-red-600 mt-1 italic">
+                            * Valid email required
+                        </p>
+                    </div>
+
                     <div class="mb-6">
                         <label class="block text-xs font-bold uppercase text-[#7a6200] mb-2 tracking-widest">Number of
                             Guests</label>
@@ -394,10 +406,6 @@
                             class="btn-takato w-full py-4 flex items-center justify-center gap-2 shadow-lg">
                             <i class="fab fa-whatsapp text-xl"></i> Book via WhatsApp
                         </a>
-                        <a href="https://www.airbnb.co.id/rooms/31336206" target="_blank"
-                            class="btn-outline-takato block w-full py-4 text-center font-bold">
-                            <i class="fab fa-airbnb text-xl mr-2"></i> Book via Airbnb
-                        </a>
                     </div>
 
                 </div>
@@ -433,6 +441,7 @@
                 selectedDates: [],
                 priceDetails: [],
                 guestName: '',
+                guestEmail: '',
                 guestCount: 1,
                 statusMessage: '',
                 statusType: 'info',
@@ -445,8 +454,11 @@
                 get isGuestNameValid() {
                     return this.guestName.trim().length >= 3;
                 },
+                get isGuestEmailValid() {
+                    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.guestEmail);
+                },
                 get isReservationValid() {
-                    return this.isGuestNameValid && this.totalPrice > 0;
+                    return this.isGuestNameValid && this.isGuestEmailValid && this.totalPrice > 0;
                 },
 
                 formatDateLocal(date) {
@@ -457,12 +469,19 @@
                 },
 
                 get whatsappLink() {
-                    if (!this.startDate) return 'https://wa.me/628113771988';
+                    if (!this.startDate) return 'https://wa.me/628131214035';
+
                     const nameText = this.guestName.trim() ? `\nName: ${this.guestName.trim()}` :
-                    '';
+                        '';
+
+                    // Tambahkan Email ke pesan WA
+                    const emailText = this.guestEmail.trim() ?
+                        `\nEmail: ${this.guestEmail.trim()}` : '';
+
                     const text =
-                        `Hello Admin Takato, I would like to reserve the House:\n${nameText}\nCheck-in: ${this.startDate}\nCheck-out: ${this.endDate}\nDuration: ${this.dayCount} Nights\nGuests: ${this.guestCount} People\n\nEstimated Total: Rp ${this.totalPriceFormatted}\n\nPlease confirm availability.`;
-                    return `https://wa.me/628113771988?text=${encodeURIComponent(text)}`;
+                        `Hello Admin Takato, I would like to reserve the House:${nameText}${emailText}\nCheck-in: ${this.startDate}\nCheck-out: ${this.endDate}\nDuration: ${this.dayCount} Nights\nGuests: ${this.guestCount} People\n\nEstimated Total: Rp ${this.totalPriceFormatted}\n\nPlease confirm availability.`;
+
+                    return `https://wa.me/628131214035?text=${encodeURIComponent(text)}`;
                 },
 
                 updateDayClasses() {

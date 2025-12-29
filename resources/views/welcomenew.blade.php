@@ -250,9 +250,9 @@
                         group_subtitle: "ekosistem perhotelan dan gaya hidup yang berkomitmen menyediakan ruang dan pengalaman yang akan membekas di hati Anda.",
                         group_desc: "Di Takato Group, setiap ruang diciptakan dengan niat di mana kenyamanan berkelas, keramahan yang hangat, dan pengalaman penuh makna bersatu untuk mengubah momen menjadi kenangan indah.",
                         house_card_title: "House",
-                        house_card_sub: "Tempat Perlindungan Pribadi",
+                        house_card_sub: "Sebuah vila pribadi eksklusif yang dikelilingi oleh alam, tempat kehangatan, privasi, dan kedamaian berpadu dalam harmoni yang sempurna.",
                         resto_card_title: "Coffee & Kitchen",
-                        resto_card_sub: "Cita Rasa Otentik",
+                        resto_card_sub: "Menyajikan berbagai hidangan Indonesia, camilan, dan kopi khas dalam tempat yang Instagramable, dengan harga terjangkau dan suasana nyaman untuk keluarga dan teman.",
                         footer_service: "LAYANAN",
                         footer_policy: "Kebijakan Privasi",
                         footer_terms: "Syarat & Ketentuan",
@@ -278,9 +278,9 @@
                         group_subtitle: "an ecosystem of hospitality and lifestyle that is committed to providing spaces and experiences that will remain in your heart.",
                         group_desc: "At Takato Group, every space is created with intention where refined comfort, warm hospitality, and thoughtful experiences unite to turn meaningful moments into cherished memories.",
                         house_card_title: "House",
-                        house_card_sub: "Private Sanctuary",
+                        house_card_sub: "An exclusive. private villa. embraced by nature where warmth, privacy and peaceful blend in perfect harmony. ",
                         resto_card_title: "Coffee & Kitchen",
-                        resto_card_sub: "Authentic Flavors",
+                        resto_card_sub: "Serving various Indonesian dishes, snacks and signature coffee in an Instagram-ready space, with affordable prices and cozy atmosphere for family and friends.",
                         footer_service: "SERVICES",
                         footer_policy: "Privacy Policy",
                         footer_terms: "Terms and Condition",
@@ -315,10 +315,10 @@
         </button>
 
         <nav class="flex flex-col gap-8 md:gap-10 relative z-10 items-start text-left">
-            <a href="#home" @click="mobileMenuOpen = false" x-text="resources[lang].menu_house"
+            <a href="/house" @click="mobileMenuOpen = false" x-text="resources[lang].menu_house"
                 class="font-cinzel-dec font-bold text-xl md:text-3xl text-white hover:text-[#dbc06e] transition-colors tracking-wider">
             </a>
-            <a href="#house-resto" @click="mobileMenuOpen = false" x-text="resources[lang].menu_resto"
+            <a href="/restaurant" @click="mobileMenuOpen = false" x-text="resources[lang].menu_resto"
                 class="font-cinzel-dec font-bold text-xl md:text-3xl text-white hover:text-[#dbc06e] transition-colors tracking-wider">
             </a>
             <a href="#partnership" @click="mobileMenuOpen = false" x-text="resources[lang].menu_partner"
@@ -439,7 +439,7 @@
                             </div>
                             <div
                                 class="absolute inset-0 flex items-center justify-center z-20 opacity-0 group-hover:opacity-100 transition-all duration-500 transform scale-75 group-hover:scale-100">
-                                <img src="biko.png"
+                                <img src="house-logo.png"
                                     onerror="this.src='https://placehold.co/150x150/000000/ffffff/png?text=VIEW'"
                                     alt="View"
                                     class="w-32 md:w-48 h-auto object-contain invert brightness-0 filter">
@@ -450,10 +450,10 @@
                     <div class="text-left pl-1">
                         <h3 class="mb-1">
                             <a href="/house" x-text="resources[lang].house_card_title"
-                                class="font-cinzel-dec font-bold text-xl md:text-2xl text-[#4e3726] hover-underline hover-underline-dark">
+                                class="font-hatton font-normal text-xl md:text-2xl text-black hover-underline hover-underline-dark">
                             </a>
                         </h3>
-                        <p class="font-marcellus text-[#7a6200] text-[9px] md:text-xs tracking-[0.2em] uppercase"
+                        <p class="font-marcellus font-normal text-black text-[9px] md:text-xs tracking-[0.2em] uppercase"
                             x-text="resources[lang].house_card_sub">
                         </p>
                     </div>
@@ -484,10 +484,10 @@
                     <div class="text-left pl-1">
                         <h3 class="mb-1">
                             <a href="/restaurant" x-text="resources[lang].resto_card_title"
-                                class="font-cinzel-dec font-bold text-xl md:text-2xl text-[#4e3726] hover-underline hover-underline-dark">
+                                class="font-hatton font-normal text-xl md:text-2xl text-black hover-underline hover-underline-dark">
                             </a>
                         </h3>
-                        <p class="font-marcellus text-[#7a6200] text-[9px] md:text-xs tracking-[0.2em] uppercase"
+                        <p class="font-marcellus font-normal text-black text-[9px] md:text-xs tracking-[0.2em] uppercase"
                             x-text="resources[lang].resto_card_sub">
                         </p>
                     </div>
@@ -496,63 +496,77 @@
             </div>
         </section>
 
-        <section id="partnership" class="snap-section bg-[#f8f9f0] relative overflow-hidden">
-            <img src="group-asset.png"
-                class="hidden lg:block absolute right-0 bottom-0 h-[90%] w-auto max-w-none object-contain z-0 pointer-events-none opacity-30 rotate-180 scale-x-[-1] grayscale">
+        <section id="partnership" class="snap-section bg-[#f8f9f0] relative overflow-hidden" x-data="{
+            status: 'idle', // idle, loading, success, error
+            sendEmail(e) {
+                this.status = 'loading';
+                const formData = new FormData(e.target);
+        
+                fetch('https://script.google.com/macros/s/AKfycbxLybHLFH1aNtVkd4IILuxGyid-UlziMNTg99FZjy5L56isjeOFrULL6rScIlZklxKK/exec', { // TEMPEL URL DI SINI
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(() => {
+                        this.status = 'success';
+                        e.target.reset();
+                    })
+                    .catch(() => {
+                        this.status = 'error';
+                    });
+            }
+        }">
 
             <div
                 class="w-full max-w-7xl mx-auto px-4 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 items-center relative z-10 h-full py-10 md:py-0">
 
-                <div class="animate-on-scroll" x-intersect:enter="$el.classList.add('is-visible')"
-                    x-intersect:leave="$el.classList.remove('is-visible')">
+                <div class="animate-on-scroll" x-intersect:enter="$el.classList.add('is-visible')">
+                    <h2 class="font-cinzel-dec font-bold text-2xl md:text-5xl text-[#4e3726] mb-6 md:mb-10 uppercase">
+                        Partnership</h2>
 
-                    <h2 class="font-cinzel-dec font-bold text-2xl md:text-5xl text-[#4e3726] mb-6 md:mb-10 leading-tight whitespace-pre-line"
-                        x-text="resources[lang].partner_title">
-                    </h2>
+                    <template x-if="status === 'success'">
+                        <div class="bg-[#4e3726] text-[#f5f5dc] p-6 w-full lg:w-5/6 mb-6">
+                            <p class="font-marcellus text-lg">MESSAGE SENT SUCCESSFULLY!</p>
+                            <button @click="status = 'idle'"
+                                class="text-xs underline mt-2 uppercase tracking-widest">Send Another</button>
+                        </div>
+                    </template>
 
-                    <form action="mailto:info.takato@gmail.com" method="post" enctype="text/plain"
-                        class="space-y-4 md:space-y-6 w-full lg:w-5/6 relative z-20">
+                    <form x-show="status !== 'success'" @submit.prevent="sendEmail"
+                        class="space-y-4 md:space-y-6 w-full lg:w-5/6">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
                             <div class="border-b border-[#4e3726] pb-2">
-                                <label
-                                    class="block font-marcellus text-[10px] md:text-xs text-[#4e3726] uppercase mb-1 tracking-wider"
-                                    x-text="resources[lang].form_name"></label>
-                                <input type="text" name="name"
-                                    class="w-full bg-transparent outline-none text-[#4e3726] font-marcellus text-base md:text-lg">
+                                <input name="name" placeholder="NAME" required
+                                    class="w-full bg-transparent outline-none text-[#4e3726] font-marcellus text-base placeholder:text-[#4e3726]/50">
                             </div>
                             <div class="border-b border-[#4e3726] pb-2">
-                                <label
-                                    class="block font-marcellus text-[10px] md:text-xs text-[#4e3726] uppercase mb-1 tracking-wider"
-                                    x-text="resources[lang].form_email"></label>
-                                <input type="email" name="email"
-                                    class="w-full bg-transparent outline-none text-[#4e3726] font-marcellus text-base md:text-lg">
+                                <input name="email" type="email" placeholder="E-MAIL" required
+                                    class="w-full bg-transparent outline-none text-[#4e3726] font-marcellus text-base placeholder:text-[#4e3726]/50">
                             </div>
                         </div>
                         <div class="border-b border-[#4e3726] pb-2">
-                            <label
-                                class="block font-marcellus text-[10px] md:text-xs text-[#4e3726] uppercase mb-1 tracking-wider"
-                                x-text="resources[lang].form_subject"></label>
-                            <input type="text" name="subject"
-                                class="w-full bg-transparent outline-none text-[#4e3726] font-marcellus text-base md:text-lg">
+                            <input name="subject" placeholder="SUBJECT" required
+                                class="w-full bg-transparent outline-none text-[#4e3726] font-marcellus text-base placeholder:text-[#4e3726]/50">
                         </div>
-                        <button type="submit" x-text="resources[lang].form_submit"
-                            class="bg-[#4e3726] text-[#f5f5dc] px-6 md:px-10 py-2 md:py-3 font-cinzel text-xs md:text-sm uppercase tracking-[0.2em] hover:bg-[#dbc06e] hover:text-[#4e3726] transition-all duration-300 mt-4">
+                        <div class="border-b border-[#4e3726] pb-2">
+                            <textarea name="message" placeholder="MESSAGE" required rows="3"
+                                class="w-full bg-transparent outline-none text-[#4e3726] font-marcellus text-base placeholder:text-[#4e3726]/50 resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" :disabled="status === 'loading'"
+                            class="bg-[#4e3726] text-[#f5f5dc] px-10 py-3 font-cinzel text-sm uppercase tracking-[0.2em] hover:bg-black transition-all">
+                            <span x-text="status === 'loading' ? 'SENDING...' : 'SEND'"></span>
                         </button>
+
+                        <p x-show="status === 'error'" class="text-red-600 text-xs mt-2">Something went wrong. Please
+                            try again.</p>
                     </form>
                 </div>
 
-                <div class="flex flex-col justify-center items-start text-left h-full animate-on-scroll delay-300 mt-8 md:mt-0"
-                    x-intersect:enter="$el.classList.add('is-visible')"
-                    x-intersect:leave="$el.classList.remove('is-visible')">
-
-                    <h3 class="font-marcellus text-2xl md:text-4xl text-[#4e3726] mb-4 md:mb-8"
-                        x-text="resources[lang].takato_hideout">
-                    </h3>
-                    <div class="font-marcellus text-base md:text-xl text-[#4e3726] leading-relaxed space-y-2">
-                        <p>Jalan Babakan Palasari, No. 1,</p>
-                        <p>Cijeruk, Kab. Bogor.</p>
-                        <p class="mt-4 md:mt-6 font-bold tracking-wider">(+62) 811 377 1988</p>
-                    </div>
+                <div class="font-marcellus text-[#4e3726]">
+                    <h3 class="text-2xl md:text-4xl mb-4">TAKATO'S HIDEOUT</h3>
+                    <p>Jalan Babakan Palasari, No. 1,</p>
+                    <p>Cijeruk, Kab. Bogor.</p>
+                    <p class="mt-6 font-bold">(+62) 813 1214 035</p>
                 </div>
             </div>
         </section>
@@ -570,18 +584,13 @@
                         <ul
                             class="flex flex-col md:flex-row items-center md:items-start justify-center md:justify-start gap-4 md:gap-8 font-marcellus text-[#f5f5dc]/80">
                             <li>
-                                <a href="#" x-text="resources[lang].footer_policy"
+                                <a href="/privacy-and-policy" x-text="resources[lang].footer_policy"
                                     class="font-bold text-white hover:text-[#dbc06e] transition-colors whitespace-nowrap">
                                 </a>
                             </li>
                             <li>
-                                <a href="#" x-text="resources[lang].footer_terms"
+                                <a href="/terms-and-conditions" x-text="resources[lang].footer_terms"
                                     class="font-bold text-white hover:text-[#dbc06e] transition-colors whitespace-nowrap">
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#" class="font-bold text-white hover:text-[#dbc06e] transition-colors">
-                                    FAQ
                                 </a>
                             </li>
                         </ul>
@@ -596,9 +605,9 @@
                         class="flex flex-col md:flex-row items-center md:items-start justify-center md:justify-start gap-4 md:gap-8 font-marcellus">
 
                         <li>
-                            <a href="https://wa.me/628113771988"
+                            <a href="https://wa.me/628131214035" target="_blank"
                                 class="font-bold text-white hover:text-[#dbc06e] transition-colors flex items-center justify-center md:justify-start gap-2 whitespace-nowrap">
-                                <i class="fab fa-whatsapp"></i> +62 811 377 1988
+                                <i class="fab fa-whatsapp"></i> +62 813-1214-035
                             </a>
                         </li>
 

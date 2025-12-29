@@ -160,11 +160,11 @@
 
                 resources: {
                     en: {
-                        menu_house: "House",
+                        menu_house: "Facilities",
                         menu_resto: "Catering",
                         menu_exp: "Experiences",
                         menu_partner: "Partnership",
-                        menu_book: "Book Now",
+                        menu_book: "Check Availability",
                         menu_login: "Login",
                         menu_kitchen: "Coffee & Kitchen",
                         intro_subtitle: "Bogor Private Villa & Resto",
@@ -175,21 +175,15 @@
                         fac_floor2: "Second Floor",
                         fac_caption: "“Detailed 3D design visualizations are available to provide an immersive preview of the full potential and luxury of Takato House.”",
                         fac_item1_t: "All-Villa",
-                        fac_item1_d: "Luxurious private pool villas with private pathways and tranquil gardens.",
+                        fac_item1_d: "A villa, private swimming pool, big garden and badminton hall with. all facilities",
                         fac_item2_t: "Exclusive",
-                        fac_item2_d: "The Lounge, an exclusive lifestyle sanctuary for dining and relaxation.",
-                        fac_item3_t: "Butler Service",
-                        fac_item3_d: "Oasis, iconic infinity pool adorned with modern interpretation of Balinese way of life.",
-                        fac_item4_t: "Private Dining",
-                        fac_item4_d: "Private butler, gourmet breakfast, and exquisite afternoon tea service.",
-                        fac_item5_t: "Destination",
-                        fac_item5_d: "Secluded 1 km beach with calm waters and stunning sunrise views.",
-                        fac_item6_t: "Dining",
-                        fac_item6_d: "Renowned dining with nine restaurants and bars offering world-class culinary artistry.",
-                        fac_item7_t: "Wellness",
-                        fac_item7_d: "Cutting-edge fitness, recreational sports, and Asia Pacific’s first Ice Room.",
-                        fac_item8_t: "Experience",
-                        fac_item8_d: "Integrated resort with dedicated kids’ facilities and stunning wedding venues.",
+                        fac_item2_d: "Enjoy a truly exclusive stay. just for. you and your beloved family and friends with homey  feelings.",
+                        fac_item3_t: "Peaceful",
+                        fac_item3_d: "Located. in Cijeruk, Bogor serving you. peaceful surrounding great for a break.  after a hustle day",
+                        fac_item4_t: "Big Space",
+                        fac_item4_d: "From. a spacious villa with. many. rooms available, to a huge outdoor space included parkir area",
+                        fac_item5_t: "Nature",
+                        fac_item5_d: "Sounds. of birds chirping, leaves rustling. and gentle gentle breeze. with green scenery for. your relaxing stay",
 
                         // --- UPDATED TEXT START ---
                         exp_title: "Curated Experiences",
@@ -208,14 +202,13 @@
                         footer_policy: 'Privacy Policy',
                         footer_terms: 'Terms and Conditions',
                         footer_contact: 'Contact Us',
-                        footer_faq: 'FAQ'
                     },
                     id: {
-                        menu_house: "House",
+                        menu_house: "Facilities",
                         menu_resto: "Catering",
                         menu_exp: "Pengalaman",
                         menu_partner: "Kemitraan",
-                        menu_book: "Pesan Sekarang",
+                        menu_book: "Cek Ketersediaan",
                         menu_login: "Login",
                         menu_kitchen: "Coffee & Kitchen",
                         intro_subtitle: "Bogor Private Villa & Resto",
@@ -225,22 +218,16 @@
                         fac_floor1: "Lantai Satu",
                         fac_floor2: "Lantai Dua",
                         fac_caption: "“Visualisasi desain 3D mendetail tersedia untuk memberikan gambaran mendalam tentang potensi penuh dan kemewahan Takato House.”",
-                        fac_item1_t: "All-Villa",
-                        fac_item1_d: "Villa kolam renang pribadi mewah dengan jalan setapak pribadi dan taman yang tenang.",
+                        fac_item1_t: "Seluruh Area Villa",
+                        fac_item1_d: "Villa pribadi dengan kolam renang, taman yang luas, serta lapangan bulu tangkis dengan fasilitas lengkap.",
                         fac_item2_t: "Eksklusif",
-                        fac_item2_d: "The Lounge, tempat perlindungan gaya hidup eksklusif untuk bersantap dan bersantai.",
-                        fac_item3_t: "Layanan Butler",
-                        fac_item3_d: "Oasis, kolam renang tanpa batas ikonik dengan interpretasi modern gaya hidup Bali.",
-                        fac_item4_t: "Private Dining",
-                        fac_item4_d: "Butler pribadi, sarapan gourmet, dan layanan teh sore yang sangat indah.",
-                        fac_item5_t: "Destinasi",
-                        fac_item5_d: "Pantai tersembunyi sepanjang 1 km dengan air tenang dan pemandangan matahari terbit yang menakjubkan.",
-                        fac_item6_t: "Dining",
-                        fac_item6_d: "Tempat bersantap terkenal dengan sembilan restoran dan bar yang menawarkan seni kuliner kelas dunia.",
-                        fac_item7_t: "Wellness",
-                        fac_item7_d: "Kebugaran mutakhir, olahraga rekreasi, dan Ice Room pertama di Asia Pasifik.",
-                        fac_item8_t: "Pengalaman",
-                        fac_item8_d: "Resor terintegrasi dengan fasilitas anak-anak khusus dan tempat pernikahan yang menakjubkan.",
+                        fac_item2_d: "Nikmati masa inap yang benar-benar eksklusif hanya untuk Anda, keluarga, dan teman tercinta dengan suasana senyaman rumah sendiri.",
+                        fac_item3_t: "Ketenangan",
+                        fac_item3_d: "Terletak di Cijeruk, Bogor, menyuguhkan lingkungan yang tenang, sangat cocok untuk beristirahat sejenak dari hiruk-pikuk keseharian.",
+                        fac_item4_t: "Ruang yang Luas",
+                        fac_item4_d: "Mulai dari bangunan villa yang lapang dengan banyak pilihan kamar, hingga area luar ruangan yang sangat luas termasuk area parkir.",
+                        fac_item5_t: "Alam",
+                        fac_item5_d: "Suara kicauan burung, gemerisik dedaunan, dan hembusan angin sepoi-sepoi dengan pemandangan hijau untuk pengalaman menginap yang santai.",
 
                         // --- UPDATED TEXT START ---
                         exp_title: "Pengalaman Terkurasi",
@@ -259,7 +246,6 @@
                         footer_policy: 'Kebijakan Privasi',
                         footer_terms: 'Syarat dan Ketentuan',
                         footer_contact: 'Hubungi Kami',
-                        footer_faq: 'FAQ'
                     }
                 },
 
@@ -357,10 +343,10 @@
         </button>
 
         <nav class="flex flex-col gap-8 md:gap-10 relative z-10 items-start text-left">
-            <a href="/#home" @click="mobileMenuOpen = false" x-text="resources[lang].menu_house"
+            <a href="/house" @click="mobileMenuOpen = false" x-text="resources[lang].menu_house"
                 class="font-cinzel-dec font-bold text-xl md:text-3xl text-white hover:text-[#dbc06e] transition-colors tracking-wider">
             </a>
-            <a href="/#house-resto" @click="mobileMenuOpen = false" x-text="resources[lang].menu_kitchen"
+            <a href="/restaurant" @click="mobileMenuOpen = false" x-text="resources[lang].menu_kitchen"
                 class="font-cinzel-dec font-bold text-xl md:text-3xl text-white hover:text-[#dbc06e] transition-colors tracking-wider">
             </a>
             <a href="/#partnership" @click="mobileMenuOpen = false" x-text="resources[lang].menu_partner"
@@ -377,62 +363,57 @@
 
         <div
             class="max-w-[1920px] w-full mx-auto px-5 md:px-12 py-3 md:py-4 flex justify-between items-center relative z-20">
-            <button @click="mobileMenuOpen = true"
-                class="text-white text-xl md:text-3xl focus:outline-none z-20 hover:text-[#C5A059] transition-colors">
-                <i class="fas fa-bars"></i>
-            </button>
 
-            <div
-                class="absolute left-0 right-0 top-1/2 -translate-y-1/2 flex justify-center items-center pointer-events-none md:pointer-events-auto">
-                <h1 x-show="!isScrolled" x-transition.opacity.duration.300ms
-                    class="font-libre font-bold text-2xl md:text-4xl text-white tracking-widest whitespace-nowrap">
-                    <a href="/" class="hover:text-[#C5A059] transition-colors">TAKATO</a>
+            <div class="w-1/3 flex justify-start">
+                <button @click="mobileMenuOpen = true"
+                    class="text-white text-xl md:text-3xl focus:outline-none hover:text-[#C5A059] transition-colors">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <div class="w-1/3 flex justify-center items-center relative h-10">
+                <h1 x-show="!isScrolled"
+                    class="font-libre font-bold text-2xl md:text-4xl text-white tracking-widest whitespace-nowrap absolute">
+                    <a href="/" class="hover:text-[#C5A059]">TAKATO</a>
                 </h1>
-                <nav x-show="isScrolled" x-transition.opacity.duration.300ms style="display: none;"
-                    class="hidden md:flex gap-8 font-hatton font-normal text-white text-lg tracking-wide uppercase">
-                    <a href="#facilities" class="hover:text-[#C5A059] transition-colors"
-                        x-text="resources[lang].menu_house"></a>
-                    <a href="#experiences" class="hover:text-[#C5A059] transition-colors"
-                        x-text="resources[lang].menu_exp"></a>
-                    <a href="#catering" class="hover:text-[#C5A059] transition-colors"
-                        x-text="resources[lang].menu_resto"></a>
+
+                <nav x-show="isScrolled" x-cloak
+                    class="hidden md:flex items-center justify-center gap-8 font-hatton font-normal text-white text-lg tracking-wide uppercase absolute">
+                    <a href="#facilities" class="hover:text-[#C5A059]" x-text="resources[lang].menu_house"></a>
+                    <a href="#experiences" class="hover:text-[#C5A059]" x-text="resources[lang].menu_exp"></a>
+                    <a href="#catering" class="hover:text-[#C5A059]" x-text="resources[lang].menu_resto"></a>
                 </nav>
             </div>
 
-            <div class="flex items-center gap-4 md:gap-6 z-20">
-                <a href="/booking" x-show="isScrolled" x-transition.opacity.duration.300ms
-                    x-text="resources[lang].menu_book"
-                    class="hidden md:block font-cinzel-dec font-bold text-white text-base md:text-xl border-b border-white pb-1 hover:text-[#C5A059] hover:border-[#C5A059] transition-colors"
-                    style="display: none;">
+            <div class="w-1/3 flex justify-end items-center gap-4 md:gap-6">
+                <a href="/booking" x-show="isScrolled" x-transition x-text="resources[lang].menu_book"
+                    class="hidden md:block bg-[#f5f5dc] text-[#4e3726] px-5 py-2 text-xs font-bold font-cinzel tracking-widest hover:bg-[#dbc06e] hover:text-[#4e3726] transition-all uppercase rounded-sm shadow-md">
                 </a>
                 <div class="font-libre font-bold text-white text-xs md:text-sm tracking-widest flex items-center">
-                    <span class="cursor-pointer hover:text-[#C5A059] transition-colors"
-                        :class="lang === 'en' ? 'font-bold border-b border-[#C5A059]' : 'opacity-70'"
+                    <span class="cursor-pointer hover:text-[#C5A059]"
+                        :class="lang === 'en' ? 'border-b border-[#C5A059]' : 'opacity-70'"
                         @click="lang='en'">EN</span>
                     <span class="mx-2">|</span>
-                    <span class="cursor-pointer hover:text-[#C5A059] transition-colors"
-                        :class="lang === 'id' ? 'font-bold border-b border-[#C5A059]' : 'opacity-70'"
+                    <span class="cursor-pointer hover:text-[#C5A059]"
+                        :class="lang === 'id' ? 'border-b border-[#C5A059]' : 'opacity-70'"
                         @click="lang='id'">IN</span>
                 </div>
             </div>
         </div>
 
-        <div class="w-full h-1 md:h-1.5 bg-white transition-all duration-500 origin-center"
-            :class="!isScrolled ? 'opacity-90 scale-x-100' : 'opacity-0 scale-x-0 h-0'"></div>
-
-        <div class="w-full transition-all duration-500 overflow-hidden bg-transparent hidden md:block"
-            :class="!isScrolled ? 'max-h-20 py-2 md:py-4 opacity-100' : 'max-h-0 py-0 opacity-0'">
-            <div class="max-w-[1920px] mx-auto w-full px-12 flex justify-center text-center">
-                <div class="flex justify-center gap-16 font-hatton text-white text-sm md:text-lg tracking-wider">
-                    <a href="#facilities" class="hover:text-[#C5A059] transition-colors">FACILITIES</a>
-                    <a href="#experiences" class="hover:text-[#C5A059] transition-colors">EXPERIENCES</a>
-                    <a href="#catering" class="hover:text-[#C5A059] transition-colors">CATERINGS</a>
+        <div x-show="!isScrolled" class="w-full flex flex-col">
+            <div class="w-full h-1 md:h-1.5 bg-white opacity-90"></div>
+            <div class="w-full bg-transparent hidden md:block py-4">
+                <div class="max-w-[1920px] mx-auto w-full px-12 flex justify-center text-center">
+                    <div class="flex justify-center gap-16 font-hatton text-white text-sm md:text-lg tracking-wider">
+                        <a href="#facilities" class="hover:text-[#C5A059]">FACILITIES</a>
+                        <a href="#experiences" class="hover:text-[#C5A059]">EXPERIENCES</a>
+                        <a href="#catering" class="hover:text-[#C5A059]">CATERINGS</a>
+                    </div>
                 </div>
             </div>
+            <div class="w-full h-1 md:h-1.5 bg-white opacity-90 hidden md:block"></div>
         </div>
-
-        <div class="w-full h-1 md:h-1.5 bg-white transition-all duration-500 origin-center hidden md:block"
-            :class="!isScrolled ? 'opacity-90 scale-x-100' : 'opacity-0 scale-x-0 h-0'"></div>
     </header>
 
     <main>
@@ -469,36 +450,40 @@
                 x-text="resources[lang].intro_desc"></p>
             <div class="w-full max-w-2xl h-[2px] bg-[#dcdcdc] mb-8 md:mb-12 mx-auto"></div>
 
-            <div
-                class="grid grid-cols-1 md:grid-cols-[898fr_437fr] gap-4 md:gap-6 w-full max-w-[1335px] items-start mx-auto">
-                <div class="relative w-full aspect-[4/3] md:aspect-[898/520] overflow-hidden group rounded-sm">
-                    <div class="swiper swiperLeft">
-                        <div class="swiper-wrapper">
-                            <div class="swiper-slide"><img src="img4.jpg"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                            </div>
-                            <div class="swiper-slide"><img src="img5.jpg"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                            </div>
-                            <div class="swiper-slide"><img src="img0.jpg"
-                                    class="w-full h-full object-cover object-bottom group-hover:scale-105 transition-transform duration-700">
-                            </div>
+            <div class="w-full max-w-[1335px] mx-auto relative group">
+                <div class="swiper swiperGallery w-full overflow-hidden rounded-sm">
+                    <div class="swiper-wrapper">
+
+                        <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
+                            <img src="img4.jpg"
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
-                    </div>
-                </div>
-                <div class="relative w-full aspect-[4/3] md:aspect-[437/520] overflow-hidden group rounded-sm">
-                    <div class="swiper swiperRight">
-                        <div class="swiper-wrapper">
-                            <div class="swiper-slide"><img src="img1.jpg"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                            </div>
-                            <div class="swiper-slide"><img src="img2.jpg"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                            </div>
-                            <div class="swiper-slide"><img src="img3.jpg"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                            </div>
+
+                        <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
+                            <img src="img5.jpg"
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
+
+                        <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
+                            <img src="img0.jpg"
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+
+                        <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
+                            <img src="img1.jpg"
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+
+                        <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
+                            <img src="img2.jpg"
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+
+                        <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
+                            <img src="img3.jpg"
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+
                     </div>
                 </div>
             </div>
@@ -508,92 +493,73 @@
             <div class="max-w-[1920px] mx-auto grid grid-cols-1 md:grid-cols-4">
 
                 <div
-                    class="col-span-1 md:col-span-2 p-6 md:p-16 md:border-r border-black/15 flex flex-col justify-between">
+                    class="col-span-1 md:col-span-2 p-6 md:p-24 md:border-r border-black/15 flex flex-col justify-between">
                     <div>
                         <h2 class="font-cinzel-dec text-3xl md:text-6xl text-black leading-tight mb-4"
                             x-html="resources[lang].fac_title"></h2>
                     </div>
-                    <figure class="mt-4 md:mt-2">
-                        <div class="swiper swiperFloor w-full overflow-hidden mb-4 relative group rounded-sm">
+                    <figure class="mt-0">
+                        <div
+                            class="swiper swiperFloor w-full overflow-hidden mb-1 relative group rounded-sm bg-white/10">
                             <div class="swiper-wrapper">
                                 <div class="swiper-slide flex-col items-start justify-start">
-                                    <h3 class="font-hatton text-xl md:text-2xl text-black italic w-full text-left mb-2"
+                                    <h3 class="font-hatton text-xl md:text-2xl text-black italic w-full text-left -mb-1"
                                         x-text="resources[lang].fac_floor1"></h3>
                                     <img src="floor1.png"
-                                        class="w-full h-[250px] md:h-[500px] object-cover mix-blend-multiply opacity-80 transition-transform duration-700">
+                                        class="w-full h-[50px] md:h-[300px] object-contain mix-blend-multiply opacity-90 transition-transform duration-700">
                                 </div>
                                 <div class="swiper-slide flex-col items-start justify-start">
-                                    <h3 class="font-hatton text-xl md:text-2xl text-black italic w-full text-left mb-2"
+                                    <h3 class="font-hatton text-xl md:text-2xl text-black italic w-full text-left -mb-1"
                                         x-text="resources[lang].fac_floor2"></h3>
                                     <img src="floor2.png"
-                                        class="w-full h-[250px] md:h-[500px] object-cover mix-blend-multiply opacity-80 transition-transform duration-700">
+                                        class="w-full h-[50px] md:h-[300px] object-contain mix-blend-multiply opacity-90 transition-transform duration-700">
                                 </div>
                             </div>
                         </div>
-                        <figcaption class="font-marcellus text-xs md:text-sm text-[#737373] italic"
+                        <figcaption class="font-marcellus text-[10px] md:text-xs text-[#737373] italic"
                             x-text="resources[lang].fac_caption"></figcaption>
                     </figure>
                 </div>
 
                 <div
-                    class="col-span-1 md:col-span-1 p-6 md:p-16 border-t md:border-t-0 md:border-r border-black/15 flex flex-col gap-8">
+                    class="col-span-1 md:col-span-1 p-6 md:p-16 border-t md:border-t-0 md:border-r border-black/15 flex flex-col justify-center gap-10">
                     <article>
-                        <h4 class="font-cinzel-dec font-bold text-sm text-[#737373] mb-2"
+                        <h4 class="font-hatton font-normal text-xl md:text-2xl text-[#3d3100] mb-2"
                             x-text="resources[lang].fac_item1_t"></h4>
-                        <p class="font-marcellus text-sm text-[#737373] mb-4" x-text="resources[lang].fac_item1_d">
-                        </p>
+                        <p class="font-marcellus text-sm text-[#737373] mb-4 leading-relaxed"
+                            x-text="resources[lang].fac_item1_d"></p>
                         <div class="divider-thin w-full"></div>
                     </article>
                     <article>
-                        <h4 class="font-cinzel-dec font-bold text-sm text-[#737373] mb-2"
+                        <h4 class="font-hatton font-normal text-xl md:text-2xl text-[#3d3100] mb-2"
                             x-text="resources[lang].fac_item2_t"></h4>
-                        <p class="font-marcellus text-sm text-[#737373] mb-4" x-text="resources[lang].fac_item2_d">
-                        </p>
-                        <div class="divider-thin w-full"></div>
-                    </article>
-                    <article>
-                        <h4 class="font-cinzel-dec font-bold text-sm text-[#737373] mb-2"
-                            x-text="resources[lang].fac_item3_t"></h4>
-                        <p class="font-marcellus text-sm text-[#737373] mb-4" x-text="resources[lang].fac_item3_d">
-                        </p>
-                        <div class="divider-thin w-full"></div>
-                    </article>
-                    <article>
-                        <h4 class="font-cinzel-dec font-bold text-sm text-[#737373] mb-2"
-                            x-text="resources[lang].fac_item4_t"></h4>
-                        <p class="font-marcellus text-sm text-[#737373] mb-4" x-text="resources[lang].fac_item4_d">
-                        </p>
+                        <p class="font-marcellus text-sm text-[#737373] mb-4 leading-relaxed"
+                            x-text="resources[lang].fac_item2_d"></p>
                         <div class="divider-thin w-full"></div>
                     </article>
                 </div>
 
-                <div class="col-span-1 md:col-span-1 p-6 md:p-16 border-t md:border-t-0 flex flex-col gap-8">
+                <div
+                    class="col-span-1 md:col-span-1 p-6 md:p-16 border-t md:border-t-0 flex flex-col justify-center gap-10">
                     <article>
-                        <h4 class="font-cinzel-dec font-bold text-sm text-[#737373] mb-2"
+                        <h4 class="font-hatton font-normal text-xl md:text-2xl text-[#3d3100] mb-2"
                             x-text="resources[lang].fac_item5_t"></h4>
-                        <p class="font-marcellus text-sm text-[#737373] mb-4" x-text="resources[lang].fac_item5_d">
-                        </p>
+                        <p class="font-marcellus text-sm text-[#737373] mb-4 leading-relaxed"
+                            x-text="resources[lang].fac_item5_d"></p>
                         <div class="divider-thin w-full"></div>
                     </article>
                     <article>
-                        <h4 class="font-cinzel-dec font-bold text-sm text-[#737373] mb-2"
-                            x-text="resources[lang].fac_item6_t"></h4>
-                        <p class="font-marcellus text-sm text-[#737373] mb-4" x-text="resources[lang].fac_item6_d">
-                        </p>
+                        <h4 class="font-hatton font-normal text-xl md:text-2xl text-[#3d3100] mb-2"
+                            x-text="resources[lang].fac_item3_t"></h4>
+                        <p class="font-marcellus text-sm text-[#737373] mb-4 leading-relaxed"
+                            x-text="resources[lang].fac_item3_d"></p>
                         <div class="divider-thin w-full"></div>
                     </article>
                     <article>
-                        <h4 class="font-cinzel-dec font-bold text-sm text-[#737373] mb-2"
-                            x-text="resources[lang].fac_item7_t"></h4>
-                        <p class="font-marcellus text-sm text-[#737373] mb-4" x-text="resources[lang].fac_item7_d">
-                        </p>
-                        <div class="divider-thin w-full"></div>
-                    </article>
-                    <article>
-                        <h4 class="font-cinzel-dec font-bold text-sm text-[#737373] mb-2"
-                            x-text="resources[lang].fac_item8_t"></h4>
-                        <p class="font-marcellus text-sm text-[#737373] mb-4" x-text="resources[lang].fac_item8_d">
-                        </p>
+                        <h4 class="font-hatton font-normal text-xl md:text-2xl text-[#3d3100] mb-2"
+                            x-text="resources[lang].fac_item4_t"></h4>
+                        <p class="font-marcellus text-sm text-[#737373] mb-4 leading-relaxed"
+                            x-text="resources[lang].fac_item4_d"></p>
                         <div class="divider-thin w-full"></div>
                     </article>
                 </div>
@@ -612,7 +578,8 @@
                             <img src="wedding5.jpg"
                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                         </div>
-                        <a href="/events/wedding"
+                        <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Wedding."
+                            target="_blank"
                             class="font-cinzel-dec font-bold text-xl md:text-2xl text-black border-b-2 border-black pb-1 mb-2 hover:text-[#C5A059] hover:border-[#C5A059] transition-colors"
                             x-text="resources[lang].exp_wed"></a>
                         <p class="font-marcellus text-sm text-[#737373] w-full pr-0 md:pr-4 leading-relaxed mt-6"
@@ -625,7 +592,8 @@
                             <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=600&auto=format&fit=crop"
                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                         </div>
-                        <a href="/events/gathering"
+                        <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Gathering."
+                            target="_blank"
                             class="font-cinzel-dec font-bold text-xl md:text-2xl text-black border-b-2 border-black pb-1 mb-2 hover:text-[#C5A059] hover:border-[#C5A059] transition-colors"
                             x-text="resources[lang].exp_gath"></a>
                         <p class="font-marcellus text-sm text-[#737373] w-full pr-0 md:pr-4 leading-relaxed mt-6"
@@ -638,7 +606,8 @@
                             <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?q=80&w=600&auto=format&fit=crop"
                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                         </div>
-                        <a href="/events/retreat"
+                        <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Company%20Retreat."
+                            target="_blank"
                             class="font-cinzel-dec font-bold text-xl md:text-2xl text-black border-b-2 border-black pb-1 mb-2 hover:text-[#C5A059] hover:border-[#C5A059] transition-colors"
                             x-text="resources[lang].exp_retreat"></a>
                         <p class="font-marcellus text-sm text-[#737373] w-full pr-0 md:pr-4 leading-relaxed mt-6"
@@ -670,7 +639,8 @@
                     <p class="font-marcellus text-black text-sm md:text-xl leading-relaxed max-w-xl mx-auto md:mx-0"
                         x-text="resources[lang].cat_desc"></p>
                     <div class="mt-8">
-                        <a href="https://wa.me/628113771988"
+                        <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20menanyakan%20informasi%20lebih%20lanjut%20mengenai%20layanan%20Takato%20Catering%20Services.%20Apakah%20saya%20bisa%20mendapatkan%20detail%20menu%20dan%20penawaran%20harga%20untuk%20acara%20saya?%20Terima%20kasih."
+                            target="_blank"
                             class="inline-block border border-black px-10 py-3 font-cinzel-dec font-bold text-black tracking-widest hover:bg-black hover:text-[#C5A059] transition-colors text-sm md:text-base"
                             x-text="resources[lang].cat_btn"></a>
                     </div>
@@ -682,11 +652,13 @@
         <footer class="footer-section bg-house-nav text-white py-12 md:py-16 border-t-8 border-house-bg">
             <div
                 class="max-w-[1920px] w-full mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-5 gap-10 md:gap-12 text-sm text-center md:text-left">
+
                 <div class="col-span-1 flex flex-col items-center md:items-start">
-                    <img src="house-logo.png" class="w-16 md:w-24 mb-3 opacity-90 block invert brightness-0"
+                    <img src="house-logo.png" class="w-20 md:w-36 mb-4 opacity-90 block invert brightness-0"
                         onerror="this.style.display='none'">
                     <p class="font-marcellus text-[#f5f5dc]/80 text-xs">© 2025 Takato House</p>
                 </div>
+
                 <div class="col-span-1 md:col-span-2 flex flex-col text-center md:text-left">
                     <div>
                         <h4 class="font-cinzel font-bold text-[#f5f5dc] mb-4 md:mb-6 tracking-widest uppercase"
@@ -695,21 +667,21 @@
                         <ul
                             class="flex flex-col md:flex-row items-center md:items-start justify-center md:justify-start gap-4 md:gap-8 font-marcellus text-[#f5f5dc]/80">
                             <li>
-                                <a href="#" class="hover:text-[#C5A059] transition-colors whitespace-nowrap"
+                                <a href="/privacy-and-policy"
+                                    class="hover:text-[#C5A059] transition-colors whitespace-nowrap"
                                     x-text="resources[lang].footer_policy">
                                 </a>
                             </li>
                             <li>
-                                <a href="#" class="hover:text-[#C5A059] transition-colors whitespace-nowrap"
+                                <a href="/terms-and-conditions"
+                                    class="hover:text-[#C5A059] transition-colors whitespace-nowrap"
                                     x-text="resources[lang].footer_terms">
                                 </a>
-                            </li>
-                            <li>
-                                <a href="#" class="hover:text-[#C5A059] transition-colors">FAQ</a>
                             </li>
                         </ul>
                     </div>
                 </div>
+
                 <div class="col-span-1 md:col-span-2 text-center md:text-left">
                     <h4 class="font-cinzel font-bold text-[#f5f5dc] mb-4 md:mb-6 tracking-widest uppercase"
                         x-text="resources[lang].footer_contact">
@@ -717,9 +689,9 @@
                     <ul
                         class="flex flex-col md:flex-row items-center md:items-start justify-center md:justify-start gap-4 md:gap-8 font-marcellus">
                         <li>
-                            <a href="https://wa.me/628113771988"
+                            <a href="https://wa.me/628131214035" target="_blank"
                                 class="hover:text-[#C5A059] transition-colors flex items-center justify-center md:justify-start gap-2 whitespace-nowrap">
-                                <i class="fab fa-whatsapp"></i> +62 811 377 1988
+                                <i class="fab fa-whatsapp"></i> +62 813 1214 035
                             </a>
                         </li>
                         <li>
@@ -756,18 +728,20 @@
                 disableOnInteraction: false
             }
         };
-        var swiperLeft = new Swiper(".swiperLeft", {
+        var swiperGallery = new Swiper(".swiperGallery", {
             ...commonConfig,
+            slidesPerView: 1, // Mobile: 1 gambar full
+            spaceBetween: 16,
             autoplay: {
-                delay: 3500,
+                delay: 3000,
                 disableOnInteraction: false
-            }
-        });
-        var swiperRight = new Swiper(".swiperRight", {
-            ...commonConfig,
-            autoplay: {
-                delay: 4500,
-                disableOnInteraction: false
+            },
+            breakpoints: {
+                768: {
+                    // PENTING: Ganti ke 'auto' agar mengikuti lebar CSS (883px)
+                    slidesPerView: 'auto',
+                    spaceBetween: 24,
+                }
             }
         });
         var swiperFloor = new Swiper(".swiperFloor", {

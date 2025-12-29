@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy & Terms - TAKATO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cinzel+Decorative:wght@400;700&family=Marcellus&family=Poppins:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+    <style>
+        :root {
+            --takato-light: #f8f9f0;
+            --takato-green-dark: #4e3726;
+        }
+
+        .font-hatton {
+            font-family: 'Hatton', 'Cinzel', serif;
+        }
+
+        .font-marcellus {
+            font-family: 'Marcellus', serif;
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        .font-cinzel-dec {
+            font-family: 'Cinzel Decorative', cursive;
+        }
+
+        body {
+            background-color: var(--takato-light);
+            color: black;
+        }
+    </style>
+</head>
+
+<body class="antialiased" x-data="{
+    mobileMenuOpen: false,
+    lang: 'en',
+    resources: {
+        en: {
+            menu_house: 'HOUSE',
+            menu_resto: 'COFFEE & KITCHEN',
+            menu_partner: 'PARTNERSHIP',
+            menu_login: 'LOGIN'
+        }
+    }
+}">
+
+    <div x-show="mobileMenuOpen"
+        class="fixed inset-0 z-[100] bg-[#4e3726] flex flex-col justify-center items-start pl-8 md:pl-32 transition-opacity duration-500 overflow-hidden"
+        x-transition:enter="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="opacity-100"
+        x-transition:leave-end="opacity-0" style="display: none;">
+
+        <button @click="mobileMenuOpen = false"
+            class="absolute top-8 left-8 text-[#f5f5dc] text-3xl md:text-4xl hover:rotate-90 transition-transform z-50">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <nav class="flex flex-col gap-8 md:gap-10 relative z-10 items-start text-left">
+            <a href="/house"
+                class="font-cinzel-dec font-bold text-xl md:text-3xl text-white hover:text-[#dbc06e] transition-colors tracking-wider"
+                x-text="resources[lang].menu_house"></a>
+            <a href="/restaurant"
+                class="font-cinzel-dec font-bold text-xl md:text-3xl text-white hover:text-[#dbc06e] transition-colors tracking-wider"
+                x-text="resources[lang].menu_resto"></a>
+            <a href="/#partnership"
+                class="font-cinzel-dec font-bold text-xl md:text-3xl text-white hover:text-[#dbc06e] transition-colors tracking-wider"
+                x-text="resources[lang].menu_partner"></a>
+            <a href="/login"
+                class="font-cinzel-dec font-bold text-lg md:text-2xl text-white mt-8 md:mt-12 hover:text-[#dbc06e] transition-colors tracking-wider"
+                x-text="resources[lang].menu_login"></a>
+        </nav>
+    </div>
+
+    <header class="w-full bg-[#f8f9f0] text-black">
+        <div class="max-w-[1920px] mx-auto px-6 md:px-12 py-4 flex justify-between items-center relative">
+            <button @click="mobileMenuOpen = true" class="text-xl md:text-3xl focus:outline-none z-10">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="absolute left-1/2 transform -translate-x-1/2">
+                <a href="/"
+                    class="font-hatton font-bold text-xl md:text-3xl tracking-[0.3em] text-black">TAKATO</a>
+            </div>
+
+            <div class="z-10">
+                <h2 class="font-hatton font-extrabold text-[10px] md:text-xs tracking-[0.2em] uppercase text-black">
+                    Privacy Policy
+                </h2>
+            </div>
+        </div>
+
+        <div class="w-full h-1 bg-black"></div>
+
+        <div class="w-full bg-[#f8f9f0] py-3 text-black text-center">
+            <h1 class="font-hatton font-extrabold text-xs md:text-sm tracking-[0.4em] uppercase">
+                Privacy Policy
+            </h1>
+        </div>
+
+        <div class="w-full h-1 bg-black"></div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 py-12 md:py-24">
+        <section class="mb-20">
+            <h2 class="font-hatton font-bold text-3xl md:text-5xl mb-12 border-b-2 border-black pb-4">
+                Privacy Policy — Takato House
+            </h2>
+
+            <div class="mb-12">
+                <h3 class="font-hatton font-bold text-lg mb-4 flex items-center gap-2 italic">🇮🇩 Bahasa Indonesia</h3>
+                <div class="font-marcellus text-base md:text-lg leading-relaxed space-y-4 text-justify">
+                    <p>Takato House berkomitmen menjaga kerahasiaan dan keamanan data pribadi setiap tamu. Informasi
+                        yang kami kumpulkan, seperti nama, kontak, dan detail reservasi, digunakan semata-mata untuk
+                        keperluan pemesanan, pelayanan, komunikasi, serta peningkatan kualitas layanan.</p>
+                    <p>Kami tidak menjual atau menyebarluaskan data pribadi kepada pihak mana pun, kecuali kepada mitra
+                        resmi atau apabila diwajibkan oleh hukum.</p>
+                    <p>Website Takato House dapat menggunakan cookies untuk meningkatkan pengalaman pengguna. Tamu
+                        berhak mengakses, memperbarui, atau meminta penghapusan data pribadi kapan saja.</p>
+                    <p class="font-bold pt-2">info.takato@gmail.com</p>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-black/5">
+                <h3 class="font-hatton font-bold text-lg mb-4 flex items-center gap-2 italic">🇬🇧 English Version</h3>
+                <div class="font-marcellus text-base md:text-lg leading-relaxed space-y-4 text-justify">
+                    <p>Takato House is committed to protecting the privacy and security of our guests’ personal
+                        information. Any data collected is used solely for booking purposes, service delivery, and
+                        improvement.</p>
+                    <p>We do not sell or share personal data with third parties, except with trusted partners or when
+                        required by law.</p>
+                    <p>Our website may use cookies to enhance user experience. Guests have the right to access, update,
+                        or request deletion of their data at any time.</p>
+                    <p class="font-bold pt-2">info.takato@gmail.com</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <h2 class="font-hatton font-bold text-3xl md:text-5xl mb-12 border-b-2 border-black pb-4 uppercase">Terms &
+                Condition</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="font-marcellus">
+                    <h3 class="font-hatton font-bold mb-4">🇮🇩 Bahasa Indonesia</h3>
+                    <p class="text-justify leading-relaxed">Reservasi dinyatakan sah setelah pembayaran diterima. Tamu
+                        wajib menjaga fasilitas, mematuhi aturan kapasitas, serta menghormati kenyamanan lingkungan.
+                        Segala kerusakan atau pembatalan mengikuti kebijakan yang ditetapkan.</p>
+                </div>
+                <div class="font-marcellus">
+                    <h3 class="font-hatton font-bold mb-4">🇬🇧 English Version</h3>
+                    <p class="text-justify leading-relaxed">Reservations are confirmed upon payment. Guests are
+                        responsible for property maintenance and respecting the environment. Damages or cancellations
+                        are subject to applicable policies.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="text-center pt-12">
+            <a href="/"
+                class="font-hatton font-bold uppercase tracking-widest text-sm hover:text-[--takato-green-dark] transition-colors border-b border-black">
+                Back to Home
+            </a>
+        </div>
+    </main>
+
+    <footer class="bg-[#1a120b] text-white py-12 md:py-20 border-t-4 border-black">
+        <div
+            class="max-w-[1920px] w-full mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-12 text-sm text-center md:text-left">
+            <div>
+                <h4 class="font-cinzel font-bold text-[#f5f5dc] mb-6 tracking-widest uppercase">SERVICES</h4>
+                <ul class="flex flex-col md:flex-row gap-4 md:gap-8 font-marcellus text-[#f5f5dc]/80">
+                    <li><a href="/privacy-and-policy" class="hover:text-[#cb6843]">Privacy Policy</a></li>
+                    <li><a href="/terms-and-conditions" class="hover:text-[#cb6843]">Terms and Conditions</a></li>
+                </ul>
+                <p class="font-marcellus text-[#f5f5dc]/40 text-xs mt-8">© 2025 Takato House. All Rights Reserved.</p>
+            </div>
+            <div>
+                <h4 class="font-cinzel font-bold text-[#f5f5dc] mb-6 tracking-widest uppercase">CONTACT US</h4>
+                <ul class="flex flex-col md:flex-row gap-4 md:gap-10 font-marcellus">
+                    <li><a href="https://wa.me/628131214035" target="_blank"
+                            class="font-bold flex items-center gap-2 justify-center md:justify-start hover:text-[#dbc06e]"><i
+                                class="fab fa-whatsapp"></i> +62 813-1214-035</a></li>
+                    <li><a href="mailto:info.takato@gmail.com"
+                            class="font-bold flex items-center gap-2 justify-center md:justify-start hover:text-[#dbc06e]"><i
+                                class="fas fa-envelope"></i> info.takato@gmail.com</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

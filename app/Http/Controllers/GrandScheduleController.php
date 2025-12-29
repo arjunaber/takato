@@ -147,10 +147,6 @@ class GrandScheduleController extends Controller
                 $className = 'bg-event';
 
                 // 3. Sisanya (Available) -> Hijau
-            } else {
-                $color = '#28a745';
-                $title = 'Available';
-                $className = 'bg-available';
             }
 
             // Logic privasi admin
@@ -352,5 +348,29 @@ class GrandScheduleController extends Controller
         $pdf = Pdf::loadView('admin.reports.pdf', compact('bookings', 'totalRevenue', 'title', 'year', 'month'));
 
         return $pdf->download('report_' . time() . '.pdf');
+    }
+
+    public function printInvoice($id)
+    {
+        // 1. Ambil data jadwal berdasarkan ID
+        $schedule = GrandSchedule::findOrFail($id);
+
+        // 2. Validasi Keamanan:
+        // Invoice hanya boleh dicetak jika statusnya 'booked' atau 'event'.
+        // Jika user mencoba akses URL manual untuk status 'available', tolak akses.
+        if (!in_array($schedule->status, ['booked', 'event'])) {
+            return redirect()->back()->with('error', 'Invoice tidak tersedia untuk jadwal yang belum dibooking.');
+        }
+
+        // 3. Generate Nomor Invoice (Opsional / Custom Format)
+        // Contoh format: INV-TAHUNBULANTANGGAL-ID (misal: INV-20231025-0045)
+        $invoiceNumber = 'INV-' . $schedule->date->format('Ymd') . '-' . str_pad($schedule->id, 4, '0', STR_PAD_LEFT);
+
+        // 4. Return ke View Invoice
+        return view('admin.grand-schedules.invoice', [
+            'schedule' => $schedule,
+            'invoiceNumber' => $invoiceNumber,
+            'generatedDate' => now() // Tanggal cetak
+        ]);
     }
 }

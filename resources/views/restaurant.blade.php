@@ -339,8 +339,8 @@
 
         <nav
             class="flex flex-col gap-6 md:gap-8 relative z-10 items-start text-left font-poppins font-bold text-white text-3xl md:text-5xl tracking-wider">
-            <a href="/#home" class="hover:text-[#cb6843] transition-colors">House</a>
-            <a href="/#house-resto" class="hover:text-[#cb6843] transition-colors">Coffee & Kitchen</a>
+            <a href="/house" class="hover:text-[#cb6843] transition-colors">House</a>
+            <a href="/restaurant" class="hover:text-[#cb6843] transition-colors">Coffee & Kitchen</a>
             <a href="/#partnership" class="hover:text-[#cb6843] transition-colors">Partnership</a>
             <a href="/login" class="hover:text-[#cb6843] transition-colors">Login</a>
         </nav>
@@ -391,14 +391,14 @@
 
         <section id="home" class="flexible-section bg-black group relative cursor-grab active:cursor-grabbing">
             <div class="h-full w-full flex overflow-hidden">
-                <div class="flex h-full w-full"
-                    :style="`transform: translateX(calc(-${activeIndex * 100}% + ${dragOffset}px)); transition-duration: ${transitionDuration}; transition-property: transform; transition-timing-function: ease-out;`"
+                <div class="flex h-full transition-transform ease-out"
+                    :style="`transform: translateX(calc(-${activeIndex * 100}% + ${dragOffset}px)); transition-duration: ${transitionDuration};`"
                     @touchstart="touchStart($event)" @touchmove="touchMove($event)" @touchend="touchEnd()"
                     @mousedown="touchStart($event)" @mousemove="touchMove($event)" @mouseup="touchEnd()"
                     @mouseleave="touchEnd()">
 
                     <template x-for="(slide, index) in virtualSlides" :key="index">
-                        <div class="min-w-full h-full relative select-none shrink-0">
+                        <div class="w-full h-full relative select-none flex-shrink-0" style="flex: 0 0 100%;">
                             <img :src="slide" class="w-full h-full object-cover block pointer-events-none"
                                 draggable="false">
                             <div class="absolute inset-0 bg-black/20"></div>
@@ -555,12 +555,13 @@
                                 <p>Jalan Babakan Palasari, No. 1</p>
                                 <p>Kab. Bogor</p>
                                 <p>16740</p>
-                                <p class="mt-1 md:mt-4 font-bold">(+62) 811 3771 988</p>
+                                <p class="mt-1 md:mt-4 font-bold">(+62) 813-1214-065</p>
                             </div>
                         </div>
 
                         <div class="w-1/4 py-6 md:py-16 flex items-center justify-center">
-                            <a href="https://wa.me/628113771988" target="_blank"
+                            <a href="https://wa.me/628131214065?text=Halo%20Takato%20Kitchen%2C%20saya%20ingin%20melakukan%20reservasi.%0A%0ATanggal%20%3A%20%0AWaktu%20%3A%20%0AAtas%20Nama%20%3A%20"
+                                target="_blank"
                                 class="text-black font-bold text-sm md:text-2xl hover:text-black/70 transition-colors uppercase tracking-widest">
                                 RSVP
                             </a>
@@ -591,20 +592,17 @@
                         <ul
                             class="flex flex-col md:flex-row items-center md:items-start justify-center md:justify-start gap-4 md:gap-8 font-marcellus text-[#f5f5dc]/80">
                             <li>
-                                <a href="#" class="hover:text-[#cb6843] transition-colors whitespace-nowrap"
+                                <a href="/privacy-and-policy"
+                                    class="hover:text-[#cb6843] transition-colors whitespace-nowrap"
                                     x-text="resources[lang].footer_policy">
                                     Privacy Policy
                                 </a>
                             </li>
                             <li>
-                                <a href="#" class="hover:text-[#cb6843] transition-colors whitespace-nowrap"
+                                <a href="/terms-and-conditions"
+                                    class="hover:text-[#cb6843] transition-colors whitespace-nowrap"
                                     x-text="resources[lang].footer_terms">
                                     Terms and Conditions
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#" class="hover:text-[#cb6843] transition-colors">
-                                    FAQ
                                 </a>
                             </li>
                         </ul>
@@ -620,9 +618,9 @@
                     <ul
                         class="flex flex-col md:flex-row items-center md:items-start justify-center md:justify-start gap-4 md:gap-8 font-marcellus">
                         <li>
-                            <a href="https://wa.me/628113771988"
+                            <a href="https://wa.me/628131214065" target="_blank"
                                 class="hover:text-[#cb6843] transition-colors flex items-center justify-center md:justify-start gap-2 whitespace-nowrap">
-                                <i class="fab fa-whatsapp"></i> +62 811 377 1988
+                                <i class="fab fa-whatsapp"></i> +62 813-1214-065
                             </a>
                         </li>
                         <li>

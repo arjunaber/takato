@@ -457,204 +457,109 @@
             <div class="d-sm-flex align-items-center justify-content-between mb-4">
                 <h1 class="h3 mb-0 fw-bold" style="color: var(--takato-brown);">Grand Schedule Management</h1>
             </div>
+        </div>
 
-            <div class="card shadow mb-4">
-                <div class="card-header py-3">
-                    <h6 class="m-0">
-                        <i class="fas fa-plus-circle me-1"></i> Add New Schedule
-                    </h6>
-                    <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" id="bulkAddToggle" style="cursor: pointer;">
-                        <label class="form-check-label small fw-bold font-cinzel text-uppercase" for="bulkAddToggle"
-                            style="margin-top: 2px;">Bulk Add Mode</label>
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0">
+                    <i class="fas fa-list me-1"></i> Schedules List
+                </h6>
+                <div class="d-flex align-items-center">
+                    <div class="input-group input-group-sm me-2" style="width: 200px;">
+                        <span class="input-group-text border-end-0"><i class="fas fa-search"></i></span>
+                        <input type="text" id="searchInput" class="form-control border-start-0"
+                            placeholder="Search...">
                     </div>
-                </div>
-                <div class="card-body">
-                    <form id="addScheduleForm" action="{{ route('admin.grand-schedules.store') }}" method="POST">
-                        @csrf
-                        <div class="row g-3">
-                            <div class="col-md-3">
-                                <label for="date" class="form-label">Date</label>
-                                <input type="date" class="form-control" id="date" name="date" required>
-                            </div>
-                            <div class="col-md-2">
-                                <label for="day_type" class="form-label">Day Type</label>
-                                <select class="form-select" id="day_type" name="day_type" required>
-                                    @foreach ($dayTypes as $key => $value)
-                                        <option value="{{ $key }}">{{ $value }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="col-md-2">
-                                <label for="price" class="form-label">Price</label>
-                                <div class="input-group">
-                                    <span class="input-group-text">Rp</span>
-                                    <input type="number" class="form-control" id="price" name="price"
-                                        min="0" required>
-                                </div>
-                            </div>
-                            <div class="col-md-2">
-                                <label for="status" class="form-label">Status</label>
-                                <select class="form-select status-select" id="status" name="status" required>
-                                    @foreach ($statuses as $key => $value)
-                                        <option value="{{ $key }}">{{ $value }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="col-md-2">
-                                <label for="notes" class="form-label">Notes</label>
-                                <input type="text" class="form-control" id="notes" name="notes"
-                                    placeholder="Optional">
-                            </div>
-                            <div class="col-md-1 d-flex align-items-end">
-                                <button type="submit" class="btn btn-primary w-100 shadow-sm">
-                                    <i class="fas fa-plus"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="booking-details-fields row g-3 mt-1"
-                            style="display: none; background-color: #f8f9f0; padding: 15px; border: 1px solid #dbc06e;">
-                            <div class="col-md-6">
-                                <label class="form-label" style="color: #7a6200;">Booked Email</label>
-                                <input type="email" class="form-control" name="booked_email"
-                                    placeholder="Email Pemesan">
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label" style="color: #7a6200;">Booked Phone</label>
-                                <input type="text" class="form-control" name="booked_phone"
-                                    placeholder="No. Telepon / WA">
-                            </div>
-                        </div>
-
-                        <div id="bulkAddFields" class="row g-3 mt-3 p-3 rounded border"
-                            style="display: none; background-color: var(--takato-light);">
-                            <div class="col-md-3">
-                                <label for="end_date" class="form-label">End Date</label>
-                                <input type="date" class="form-control" id="end_date" name="end_date">
-                            </div>
-                            <div class="col-md-9">
-                                <label class="form-label">Days of Week</label>
-                                <div class="d-flex flex-wrap gap-2">
-                                    @foreach (['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] as $day)
-                                        <div class="form-check form-check-inline bg-white px-3 py-2 border">
-                                            <input class="form-check-input" type="checkbox"
-                                                id="day_{{ strtolower($day) }}" name="days[]"
-                                                value="{{ strtolower($day) }}"
-                                                @if (in_array(strtolower($day), ['saturday', 'sunday'])) checked @endif>
-                                            <label class="form-check-label small fw-bold font-cinzel"
-                                                for="day_{{ strtolower($day) }}">{{ substr($day, 0, 3) }}</label>
-                                        </div>
-                                    @endforeach
-                                </div>
-                            </div>
-                        </div>
-                    </form>
+                    <select id="statusFilter" class="form-select form-select-sm" style="width: 140px;">
+                        <option value="">All Status</option>
+                        @foreach ($statuses as $key => $value)
+                            <option value="{{ $key }}">{{ $value }}</option>
+                        @endforeach
+                    </select>
                 </div>
             </div>
-
-            <div class="card shadow mb-4">
-                <div class="card-header py-3">
-                    <h6 class="m-0">
-                        <i class="fas fa-list me-1"></i> Schedules List
-                    </h6>
-                    <div class="d-flex align-items-center">
-                        <div class="input-group input-group-sm me-2" style="width: 200px;">
-                            <span class="input-group-text border-end-0"><i class="fas fa-search"></i></span>
-                            <input type="text" id="searchInput" class="form-control border-start-0"
-                                placeholder="Search...">
-                        </div>
-                        <select id="statusFilter" class="form-select form-select-sm" style="width: 140px;">
-                            <option value="">All Status</option>
-                            @foreach ($statuses as $key => $value)
-                                <option value="{{ $key }}">{{ $value }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-                <div class="card-body">
-                    <div class="table-responsive">
-                        <table class="table table-hover align-middle" id="schedulesTable" width="100%"
-                            cellspacing="0">
-                            <thead>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle" id="schedulesTable" width="100%"
+                        cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Day</th>
+                                <th>Type</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Notes / Booked By</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($schedules as $schedule)
                                 <tr>
-                                    <th>Date</th>
-                                    <th>Day</th>
-                                    <th>Type</th>
-                                    <th>Price</th>
-                                    <th>Status</th>
-                                    <th>Notes / Booked By</th>
-                                    <th>Actions</th>
+                                    <td class="fw-bold">{{ $schedule->date->format('Y-m-d') }}</td>
+                                    <td>{{ $schedule->date->format('D') }}</td>
+                                    <td><span
+                                            class="small">{{ $dayTypes[$schedule->day_type] ?? $schedule->day_type }}</span>
+                                    </td>
+                                    <td class="fw-bold" style="color: var(--takato-brown);">Rp
+                                        {{ number_format($schedule->price) }}</td>
+                                    <td>
+                                        @if ($schedule->status == 'available')
+                                            <span class="badge bg-success shadow-sm">Available</span>
+                                        @elseif($schedule->status == 'booked')
+                                            <span class="badge bg-danger shadow-sm">Booked</span>
+                                        @elseif($schedule->status == 'event')
+                                            <span class="badge badge-event shadow-sm">Event</span>
+                                        @else
+                                            <span class="badge bg-secondary shadow-sm">{{ $schedule->status }}</span>
+                                        @endif
+                                    </td>
+                                    <td>
+                                        {{-- Perubahan Tampilan Tabel --}}
+                                        @if ($schedule->status == 'booked')
+                                            <div class="d-flex flex-column">
+                                                @if ($schedule->booked_email)
+                                                    <span class="fw-bold">{{ $schedule->booked_email }}</span>
+                                                @endif
+                                                @if ($schedule->booked_phone)
+                                                    <small class="text-muted"><i
+                                                            class="fas fa-phone me-1"></i>{{ $schedule->booked_phone }}</small>
+                                                @endif
+                                            </div>
+                                        @else
+                                            <span
+                                                class="text-muted fst-italic small">{{ $schedule->notes ?? '-' }}</span>
+                                        @endif
+                                    </td>
+                                    <td>
+                                        {{-- Perubahan Data Attributes pada Tombol Edit --}}
+                                        <button class="btn btn-sm btn-outline-primary edit-btn"
+                                            style="border-radius: 50%; width: 32px; height: 32px; padding: 0;"
+                                            data-bs-toggle="modal" data-bs-target="#editModal"
+                                            data-id="{{ $schedule->id }}"
+                                            data-date="{{ $schedule->date->format('Y-m-d') }}"
+                                            data-day_type="{{ $schedule->day_type }}"
+                                            data-price="{{ $schedule->price }}"
+                                            data-status="{{ $schedule->status }}"
+                                            data-notes="{{ $schedule->notes }}"
+                                            data-booked_email="{{ $schedule->booked_email ?? '' }}"
+                                            data-booked_phone="{{ $schedule->booked_phone ?? '' }}"
+                                            title="Edit Schedule">
+                                            <i class="fas fa-pen" style="font-size: 0.8rem;"></i>
+                                        </button>
+                                    </td>
                                 </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($schedules as $schedule)
-                                    <tr>
-                                        <td class="fw-bold">{{ $schedule->date->format('Y-m-d') }}</td>
-                                        <td>{{ $schedule->date->format('D') }}</td>
-                                        <td><span
-                                                class="small">{{ $dayTypes[$schedule->day_type] ?? $schedule->day_type }}</span>
-                                        </td>
-                                        <td class="fw-bold" style="color: var(--takato-brown);">Rp
-                                            {{ number_format($schedule->price) }}</td>
-                                        <td>
-                                            @if ($schedule->status == 'available')
-                                                <span class="badge bg-success shadow-sm">Available</span>
-                                            @elseif($schedule->status == 'booked')
-                                                <span class="badge bg-danger shadow-sm">Booked</span>
-                                            @elseif($schedule->status == 'event')
-                                                <span class="badge badge-event shadow-sm">Event</span>
-                                            @else
-                                                <span
-                                                    class="badge bg-secondary shadow-sm">{{ $schedule->status }}</span>
-                                            @endif
-                                        </td>
-                                        <td>
-                                            {{-- Perubahan Tampilan Tabel --}}
-                                            @if ($schedule->status == 'booked')
-                                                <div class="d-flex flex-column">
-                                                    @if ($schedule->booked_email)
-                                                        <span class="fw-bold">{{ $schedule->booked_email }}</span>
-                                                    @endif
-                                                    @if ($schedule->booked_phone)
-                                                        <small class="text-muted"><i
-                                                                class="fas fa-phone me-1"></i>{{ $schedule->booked_phone }}</small>
-                                                    @endif
-                                                </div>
-                                            @else
-                                                <span
-                                                    class="text-muted fst-italic small">{{ $schedule->notes ?? '-' }}</span>
-                                            @endif
-                                        </td>
-                                        <td>
-                                            {{-- Perubahan Data Attributes pada Tombol Edit --}}
-                                            <button class="btn btn-sm btn-outline-primary edit-btn"
-                                                style="border-radius: 50%; width: 32px; height: 32px; padding: 0;"
-                                                data-bs-toggle="modal" data-bs-target="#editModal"
-                                                data-id="{{ $schedule->id }}"
-                                                data-date="{{ $schedule->date->format('Y-m-d') }}"
-                                                data-day_type="{{ $schedule->day_type }}"
-                                                data-price="{{ $schedule->price }}"
-                                                data-status="{{ $schedule->status }}"
-                                                data-notes="{{ $schedule->notes }}"
-                                                data-booked_email="{{ $schedule->booked_email ?? '' }}"
-                                                data-booked_phone="{{ $schedule->booked_phone ?? '' }}"
-                                                title="Edit Schedule">
-                                                <i class="fas fa-pen" style="font-size: 0.8rem;"></i>
-                                            </button>
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
+                            @endforeach
+                        </tbody>
+                    </table>
 
-                        <div class="mt-3 d-flex justify-content-end">
-                            {{ $schedules->links() }}
-                        </div>
+                    <div class="mt-3 d-flex justify-content-end">
+                        {{ $schedules->links() }}
                     </div>
                 </div>
             </div>
         </div>
+    </div>
     </div>
 
     <div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
@@ -720,10 +625,17 @@
                             <input type="text" class="form-control" id="edit_notes" name="notes">
                         </div>
                     </div>
-                    <div class="modal-footer" style="background-color: var(--takato-light);">
-                        <button type="button" class="btn btn-outline-primary"
-                            data-bs-dismiss="modal">Cancel</button>
-                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <div class="modal-footer justify-content-between" style="background-color: var(--takato-light);">
+                        <a href="#" id="btn-print-invoice" target="_blank" class="btn btn-outline-dark"
+                            style="border-radius: 0; display: none;">
+                            <i class="fas fa-file-invoice me-1"></i> Cetak Invoice
+                        </a>
+
+                        <div>
+                            <button type="button" class="btn btn-outline-primary"
+                                data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </div>
                     </div>
                 </form>
             </div>
@@ -737,6 +649,7 @@
 
     <script>
         $(document).ready(function() {
+            // 1. Inisialisasi DataTable
             var table = $('#schedulesTable').DataTable({
                 responsive: true,
                 dom: '<"top">rt<"bottom"lip><"clear">',
@@ -747,17 +660,17 @@
                 }
             });
 
-            // Status filter
+            // 2. Filter Status (Dropdown di atas tabel)
             $('#statusFilter').change(function() {
                 table.column(4).search(this.value).draw();
             });
 
-            // Search input
+            // 3. Search Input (Pencarian global)
             $('#searchInput').keyup(function() {
                 table.search($(this).val()).draw();
             });
 
-            // Bulk add toggle
+            // 4. Bulk Add Toggle (Jika ada fitur bulk add)
             $('#bulkAddToggle').change(function() {
                 if (this.checked) {
                     $('#bulkAddFields').slideDown();
@@ -768,31 +681,54 @@
                 }
             });
 
-            function toggleBookingFields(selectElement) {
-                var form = $(selectElement).closest('form');
-                if ($(selectElement).val() === 'booked') {
-                    form.find('.booking-details-fields').slideDown();
+            // ==========================================
+            // LOGIKA BARU UNTUK MODAL EDIT & INVOICE
+            // ==========================================
+
+            /**
+             * Fungsi sentral untuk mengatur tampilan elemen modal
+             * berdasarkan status yang dipilih.
+             */
+            function toggleModalElements(status) {
+                // A. Logika Field Booking (Email/HP)
+                // Hanya muncul jika status 'booked'
+                if (status === 'booked') {
+                    $('#editForm').find('.booking-details-fields').slideDown();
                 } else {
-                    form.find('.booking-details-fields').slideUp();
+                    $('#editForm').find('.booking-details-fields').slideUp();
+                }
+
+                // B. Logika Tombol Invoice
+                // Muncul jika status 'booked' atau 'event'
+                // Pastikan Anda sudah menambahkan id="btn-print-invoice" di HTML Modal Footer
+                if (status === 'booked' || status === 'event') {
+                    $('#btn-print-invoice').fadeIn();
+                } else {
+                    $('#btn-print-invoice').hide();
                 }
             }
 
-            // Gunakan event delegation agar fungsi ini tetap jalan di dalam Modal
-            $(document).on('change', '.status-select', function() {
-                toggleBookingFields(this);
+            // Event listener saat status diubah di dalam Modal
+            $(document).on('change', '#edit_status', function() {
+                toggleModalElements($(this).val());
             });
 
-            // --- PERBAIKAN UTAMA DI SINI ---
-            // Menggunakan $(document).on agar tombol di halaman 2, 3 dst tetap bisa diklik
+            // Event listener saat tombol Edit (pensil) diklik
             $(document).on('click', '.edit-btn', function() {
 
-                // 1. Setup URL Update
-                var id = $(this).data('id'); // ID aman pakai .data()
-                var route = "{{ route('admin.grand-schedules.update', ':id') }}";
-                route = route.replace(':id', id);
-                $('#editForm').attr('action', route);
+                // 1. Setup URL untuk Form Update (PUT)
+                var id = $(this).data('id');
+                var routeUpdate = "{{ route('admin.grand-schedules.update', ':id') }}";
+                routeUpdate = routeUpdate.replace(':id', id);
+                $('#editForm').attr('action', routeUpdate);
 
-                // 2. Ambil Data (Gunakan .attr() untuk string persis dari HTML)
+                // 2. Setup URL untuk Tombol Invoice
+                // Pastikan route 'admin.grand-schedules.invoice' sudah ada di web.php
+                var routeInvoice = "{{ route('admin.grand-schedules.invoice', ':id') }}";
+                routeInvoice = routeInvoice.replace(':id', id);
+                $('#btn-print-invoice').attr('href', routeInvoice);
+
+                // 3. Ambil Data dari atribut HTML
                 var date = $(this).attr('data-date');
                 var dayType = $(this).data('day_type');
                 var price = $(this).attr('data-price');
@@ -801,24 +737,25 @@
                 var email = $(this).attr('data-booked_email');
                 var phone = $(this).attr('data-booked_phone');
 
-                // 3. Isi ke Form Modal
+                // 4. Isi data ke dalam Form Modal
                 $('#edit_date').val(date);
                 $('#edit_day_type').val(dayType).change();
                 $('#edit_price').val(price);
-                $('#edit_status').val(status).change(); // Trigger change agar logika booked field jalan
+                $('#edit_status').val(status); // Set value status
                 $('#edit_notes').val(notes);
 
-                // 4. Isi Data Booking
+                // 5. Isi Data Kontak Booking
                 $('#edit_booked_email').val(email);
                 $('#edit_booked_phone').val(phone);
 
-                // 5. Logika Tampilkan/Sembunyikan Form Booking
-                if (status === 'booked') {
-                    $('#editForm').find('.booking-details-fields').show();
-                } else {
-                    $('#editForm').find('.booking-details-fields').hide();
-                }
+                // 6. Jalankan logika tampilan (Show/Hide tombol invoice & field booking)
+                // Ini agar tampilan benar saat modal pertama kali terbuka
+                toggleModalElements(status);
             });
+
+            // ==========================================
+            // LOGIKA UI LAINNYA (SIDEBAR)
+            // ==========================================
 
             // Mobile sidebar toggle logic
             $('#sidebarToggle').click(function() {
@@ -828,6 +765,7 @@
                     '<i class="fas fa-bars"></i>' : '<i class="fas fa-times"></i>');
             });
 
+            // Close sidebar ketika klik di luar area (untuk mobile)
             $(document).click(function(e) {
                 if ($(window).width() <= 992) {
                     if (!$(e.target).closest('#sidebar, #sidebarToggle').length &&
