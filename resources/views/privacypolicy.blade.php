@@ -119,7 +119,6 @@
             </h2>
 
             <div class="mb-12">
-                <h3 class="font-hatton font-bold text-lg mb-4 flex items-center gap-2 italic">🇮🇩 Bahasa Indonesia</h3>
                 <div class="font-marcellus text-base md:text-lg leading-relaxed space-y-4 text-justify">
                     <p>Takato House berkomitmen menjaga kerahasiaan dan keamanan data pribadi setiap tamu. Informasi
                         yang kami kumpulkan, seperti nama, kontak, dan detail reservasi, digunakan semata-mata untuk
@@ -133,7 +132,6 @@
             </div>
 
             <div class="pt-8 border-t border-black/5">
-                <h3 class="font-hatton font-bold text-lg mb-4 flex items-center gap-2 italic">🇬🇧 English Version</h3>
                 <div class="font-marcellus text-base md:text-lg leading-relaxed space-y-4 text-justify">
                     <p>Takato House is committed to protecting the privacy and security of our guests’ personal
                         information. Any data collected is used solely for booking purposes, service delivery, and
@@ -146,26 +144,6 @@
                 </div>
             </div>
         </section>
-
-        <section class="mb-20">
-            <h2 class="font-hatton font-bold text-3xl md:text-5xl mb-12 border-b-2 border-black pb-4 uppercase">Terms &
-                Condition</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-                <div class="font-marcellus">
-                    <h3 class="font-hatton font-bold mb-4">🇮🇩 Bahasa Indonesia</h3>
-                    <p class="text-justify leading-relaxed">Reservasi dinyatakan sah setelah pembayaran diterima. Tamu
-                        wajib menjaga fasilitas, mematuhi aturan kapasitas, serta menghormati kenyamanan lingkungan.
-                        Segala kerusakan atau pembatalan mengikuti kebijakan yang ditetapkan.</p>
-                </div>
-                <div class="font-marcellus">
-                    <h3 class="font-hatton font-bold mb-4">🇬🇧 English Version</h3>
-                    <p class="text-justify leading-relaxed">Reservations are confirmed upon payment. Guests are
-                        responsible for property maintenance and respecting the environment. Damages or cancellations
-                        are subject to applicable policies.</p>
-                </div>
-            </div>
-        </section>
-
         <div class="text-center pt-12">
             <a href="/"
                 class="font-hatton font-bold uppercase tracking-widest text-sm hover:text-[--takato-green-dark] transition-colors border-b border-black">

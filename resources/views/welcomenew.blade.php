@@ -453,7 +453,7 @@
                                 class="font-hatton font-normal text-xl md:text-2xl text-black hover-underline hover-underline-dark">
                             </a>
                         </h3>
-                        <p class="font-marcellus font-normal text-black text-[9px] md:text-xs tracking-[0.2em] uppercase"
+                        <p class="font-marcellus font-normal text-black text-[9px] md:text-xs tracking-[0.2em]"
                             x-text="resources[lang].house_card_sub">
                         </p>
                     </div>
@@ -487,7 +487,7 @@
                                 class="font-hatton font-normal text-xl md:text-2xl text-black hover-underline hover-underline-dark">
                             </a>
                         </h3>
-                        <p class="font-marcellus font-normal text-black text-[9px] md:text-xs tracking-[0.2em] uppercase"
+                        <p class="font-marcellus font-normal text-black text-[9px] md:text-xs tracking-[0.2em]"
                             x-text="resources[lang].resto_card_sub">
                         </p>
                     </div>
@@ -521,12 +521,13 @@
                 class="w-full max-w-7xl mx-auto px-4 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 items-center relative z-10 h-full py-10 md:py-0">
 
                 <div class="animate-on-scroll" x-intersect:enter="$el.classList.add('is-visible')">
-                    <h2 class="font-cinzel-dec font-bold text-2xl md:text-5xl text-[#4e3726] mb-6 md:mb-10 uppercase">
+                    <h2 class="font-cinzel-dec font-bold text-2xl md:text-5xl text-[#4e3726] mb-6 md:mb-10">
                         Partnership</h2>
 
                     <template x-if="status === 'success'">
                         <div class="bg-[#4e3726] text-[#f5f5dc] p-6 w-full lg:w-5/6 mb-6">
-                            <p class="font-marcellus text-lg">MESSAGE SENT SUCCESSFULLY!</p>
+                            <p class="font-marcellus text-lg">Thank you for entrusting us with your draft.
+                                Our team will carefully review it and be in touch shortly</p>
                             <button @click="status = 'idle'"
                                 class="text-xs underline mt-2 uppercase tracking-widest">Send Another</button>
                         </div>

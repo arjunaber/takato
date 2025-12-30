@@ -430,7 +430,7 @@
 
             <div
                 class="bg-[#f5f5dc] py-2 md:py-4 text-center shrink-0 border-t-2 md:border-t-4 border-b-2 md:border-b-4 border-black">
-                <h2 class="font-poppins font-bold text-lg md:text-2xl text-[#387a62] tracking-widest uppercase">
+                <h2 class="font-poppins font-bold text-lg md:text-1xl text-[#387a62] tracking-widest uppercase">
                     HAPPENING
                 </h2>
             </div>
@@ -460,7 +460,7 @@
         <section id="gallery" class="flexible-section flex flex-col pt-16 md:pt-28 bg-[#f5f5dc]">
             <div
                 class="py-2 md:py-6 text-center shrink-0 bg-[#f5f5dc] border-t-2 md:border-t-4 border-b-2 md:border-b-4 border-black">
-                <h2 class="font-poppins font-bold text-lg md:text-2xl text-[#387a62] tracking-widest uppercase">
+                <h2 class="font-poppins font-bold text-lg md:text-1xl text-[#387a62] tracking-widest uppercase">
                     GALLERY
                 </h2>
             </div>
@@ -491,7 +491,7 @@
             <div class="flex flex-col w-full">
                 <div
                     class="bg-[#f5f5dc] py-2 md:py-3 text-center shrink-0 border-t-2 md:border-t-4 border-b-2 md:border-b-4 border-black">
-                    <h2 class="font-poppins font-bold text-lg md:text-2xl text-[#387a62] tracking-widest uppercase">
+                    <h2 class="font-poppins font-bold text-lg md:text-1xl text-[#387a62] tracking-widest uppercase">
                         MENU
                     </h2>
                 </div>
@@ -505,7 +505,7 @@
                         <a href="menu.pdf" target="_blank"
                             class="text-center group cursor-pointer flex-1 pr-2 md:pr-12 block mt-2">
                             <h3
-                                class="font-poppins font-bold text-xl md:text-4xl underline decoration-2 decoration-white underline-offset-4 md:underline-offset-8 group-hover:text-[#f5f5dc] group-hover:decoration-[#f5f5dc] transition-all">
+                                class="font-poppins font-bold text-xl md:text-2xl underline decoration-2 decoration-white underline-offset-4 md:underline-offset-8 group-hover:text-[#f5f5dc] group-hover:decoration-[#f5f5dc] transition-all">
                                 FOOD
                             </h3>
                         </a>
@@ -515,7 +515,7 @@
                         <a href="menu.pdf" target="_blank"
                             class="text-center group cursor-pointer flex-1 pl-2 md:pl-12 block mt-2">
                             <h3
-                                class="font-poppins font-bold text-xl md:text-4xl underline decoration-2 decoration-white underline-offset-4 md:underline-offset-8 group-hover:text-[#f5f5dc] group-hover:decoration-[#f5f5dc] transition-all">
+                                class="font-poppins font-bold text-xl md:text-2xl underline decoration-2 decoration-white underline-offset-4 md:underline-offset-8 group-hover:text-[#f5f5dc] group-hover:decoration-[#f5f5dc] transition-all">
                                 DRINKS
                             </h3>
                         </a>
@@ -534,7 +534,7 @@
             <div class="flex flex-col w-full">
                 <div
                     class="bg-[#f5f5dc] py-2 md:py-3 text-center shrink-0 border-t-2 md:border-t-4 border-b-2 md:border-b-4 border-black">
-                    <h2 class="font-poppins font-bold text-lg md:text-2xl text-[#387a62] tracking-widest uppercase">
+                    <h2 class="font-poppins font-bold text-lg md:text-1xl text-[#387a62] tracking-widest uppercase">
                         CONTACT
                     </h2>
                 </div>
@@ -560,7 +560,7 @@
                         </div>
 
                         <div class="w-1/4 py-6 md:py-16 flex items-center justify-center">
-                            <a href="https://wa.me/628131214065?text=Halo%20Takato%20Kitchen%2C%20saya%20ingin%20melakukan%20reservasi.%0A%0ATanggal%20%3A%20%0AWaktu%20%3A%20%0AAtas%20Nama%20%3A%20"
+                            <a href="https://wa.me/628131214065?text=Halo%20Takato%20Coffee%20%26%20Kitchen%2C%20saya%20ingin%20melakukan%20reservasi.%0A%0ANama%20%3A%20%0ATanggal%20%3A%20%0AWaktu%20%3A%20%0APax%20%3A%20"
                                 target="_blank"
                                 class="text-black font-bold text-sm md:text-2xl hover:text-black/70 transition-colors uppercase tracking-widest">
                                 RSVP
