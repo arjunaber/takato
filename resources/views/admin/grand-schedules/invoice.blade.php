@@ -1,96 +1,125 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invoice #{{ $invoiceNumber }} | TAKATO</title>
+    <title>Invoice #{{ $invoiceNumber ?? '2025/TKT/038' }} | TAKATO</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Marcellus&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cinzel+Decorative:wght@400;700&family=Marcellus&display=swap"
         rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
+
     <style>
         :root {
-            --takato-brown: #4e3726;
+            --takato-light: #f8f9f0;
+            --takato-green-dark: #4e3726;
             --takato-gold: #dbc06e;
-            --takato-beige: #f5f5dc;
+        }
+
+        .font-marcellus {
+            font-family: 'Marcellus', serif;
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        .font-cinzel-dec {
+            font-family: 'Cinzel Decorative', cursive;
         }
 
         body {
+            background-color: var(--takato-light);
+            color: var(--takato-green-dark);
             font-family: 'Marcellus', serif;
-            color: var(--takato-brown);
-            background-color: #fff;
             font-size: 14px;
+            -webkit-print-color-adjust: exact;
         }
 
-        h1,
-        h2,
-        h3,
-        h4,
-        h5,
-        .font-cinzel {
-            font-family: 'Cinzel', serif;
-            text-transform: uppercase;
+        /* --- HEADER & LOGO --- */
+        .invoice-logo {
+            max-height: 80px;
+            margin-bottom: 10px;
         }
 
-        .invoice-header {
-            border-bottom: 2px solid var(--takato-brown);
-            padding-bottom: 20px;
-            margin-bottom: 30px;
+        .company-address {
+            font-size: 0.9rem;
+            line-height: 1.4;
         }
 
-        .invoice-title {
-            color: var(--takato-brown);
-            font-weight: 700;
-            font-size: 2.5rem;
-        }
-
-        .company-name {
-            font-size: 1.5rem;
-            font-weight: bold;
-            letter-spacing: 2px;
+        /* --- TABLE STYLING --- */
+        .table {
+            border-color: var(--takato-green-dark) !important;
         }
 
         .table thead th {
-            background-color: var(--takato-brown) !important;
-            color: #fff !important;
+            background-color: var(--takato-green-dark) !important;
+            color: var(--takato-light) !important;
             font-family: 'Cinzel', serif;
-            border: none;
-            -webkit-print-color-adjust: exact;
+            text-transform: uppercase;
+            border-bottom: none;
+            padding: 12px;
         }
 
-        .total-box {
-            background-color: var(--takato-beige);
-            border: 1px solid var(--takato-gold);
-            padding: 15px;
-            -webkit-print-color-adjust: exact;
+        .table tbody td {
+            background-color: transparent;
+            color: var(--takato-green-dark);
+            vertical-align: middle;
+            border-bottom: 1px solid rgba(78, 55, 38, 0.2);
+            padding: 12px;
         }
 
-        /* --- STYLING UNTUK MODE EDIT --- */
+        /* --- TOTALS BOX --- */
+        .totals-table td {
+            padding: 5px 0;
+            border: none !important;
+        }
+
+        .totals-table .total-row {
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-top: 2px solid var(--takato-green-dark) !important;
+            padding-top: 10px;
+        }
+
+        /* --- EDITING MODE STYLES --- */
         .editable {
-            transition: all 0.3s;
-            padding: 2px 5px;
-            border-radius: 4px;
+            padding: 2px 4px;
+            border-radius: 3px;
+            transition: all 0.2s;
         }
 
-        /* Saat mode edit aktif, beri highlight */
         .editing-mode .editable {
             background-color: #fff3cd;
-            /* Warna kuning muda */
-            border: 1px dashed var(--takato-gold);
+            border: 1px dashed var(--takato-green-dark);
             cursor: text;
             outline: none;
         }
 
-        .editing-mode .editable:focus {
-            background-color: #fff;
-            border-color: var(--takato-brown);
-            box-shadow: 0 0 5px rgba(78, 55, 38, 0.2);
+        /* Drag Handle */
+        .drag-handle {
+            cursor: move;
+            color: #ccc;
+            display: none;
         }
 
-        /* --- STYLING SAAT PRINT --- */
+        .editing-mode .drag-handle {
+            display: inline-block;
+            color: var(--takato-green-dark);
+        }
+
+        .sortable-ghost {
+            opacity: 0.4;
+            background-color: #e0e0e0;
+        }
+
+        /* --- PRINT SETTINGS --- */
         @media print {
             @page {
                 margin: 0;
@@ -98,18 +127,26 @@
             }
 
             body {
-                margin: 1.6cm;
+                margin: 1cm;
+                background-color: #fff;
             }
 
-            /* Sembunyikan tombol saat print */
             .no-print {
                 display: none !important;
             }
 
-            /* Hilangkan style editing saat print agar bersih */
             .editable {
-                background-color: transparent !important;
                 border: none !important;
+                background: transparent !important;
+            }
+
+            .drag-handle {
+                display: none !important;
+            }
+
+            .table thead th {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
             }
         }
     </style>
@@ -117,198 +154,245 @@
 
 <body>
 
-    <div class="container mt-4 mb-4 no-print d-flex justify-content-between align-items-center p-3 bg-light border">
-        <div>
-            <span class="text-muted small"><i class="fas fa-info-circle me-1"></i> Mode: <span id="modeStatus"
-                    class="fw-bold">View Only</span></span>
-        </div>
-        <div class="d-flex gap-2">
-            <button onclick="toggleEditMode()" id="btnEdit" class="btn btn-outline-warning text-dark">
-                <i class="fas fa-pen me-2"></i> Enable Editing
-            </button>
-
-            <button onclick="window.print()" class="btn btn-primary"
-                style="background-color: var(--takato-brown); border: none;">
-                <i class="fas fa-print me-2"></i> Print Invoice
-            </button>
-
-            <button onclick="window.close()" class="btn btn-secondary">
-                Close
-            </button>
+    <div class="container mt-3 mb-4 no-print p-3 border rounded shadow-sm bg-white">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <span class="badge bg-secondary" id="modeStatus">View Mode</span>
+                <small class="text-muted ms-2">Klik tombol edit untuk mengubah teks.</small>
+            </div>
+            <div class="d-flex gap-2">
+                <button onclick="toggleEditMode()" id="btnEdit" class="btn btn-outline-dark btn-sm">
+                    <i class="fas fa-pen me-2"></i> Edit Invoice
+                </button>
+                <button onclick="window.print()" class="btn btn-dark btn-sm"
+                    style="background-color: var(--takato-green-dark);">
+                    <i class="fas fa-print me-2"></i> Print / PDF
+                </button>
+            </div>
         </div>
     </div>
 
-    <div class="container" id="invoiceArea">
-        <div class="invoice-header d-flex justify-content-between align-items-end">
-            <div>
-                <div class="company-name font-cinzel mb-2">TAKATO House</div>
-                <div class="small">
-                    Jalan Babakan Palasari, No. 1<br>
-                    Cijeruk, Kab. Bogor<br>
-                    info.takato@gmail.com | +62 813 1214 035
+    <div class="container p-4" id="invoiceArea"
+        style="max-width: 850px; background-color: var(--takato-light); min-height: 1100px;">
+
+        <div class="row mb-5">
+            <div class="col-7">
+                <img src="{{ asset('hitam-logo-takato.png') }}" alt="Takato Logo" class="invoice-logo"
+                    style="max-height: 150px;">
+                <div class="company-address ps-1 mt-2">
+                    <strong class="font-cinzel fs-5">TAKATO House</strong><br>
+                    Jl. Babakan Palasari No.1 Cijeruk,<br>
+                    Kab. Bogor, Jawa Barat<br>
+                    08111198803
                 </div>
             </div>
-            <div class="text-end">
-                <div class="invoice-title font-cinzel">INVOICE</div>
-                <div class="fs-5 fw-bold text-muted">#<span class="editable">{{ $invoiceNumber }}</span></div>
+            <div class="col-5 text-end">
+                <h1 class="font-cinzel fw-bold display-6" style="color: var(--takato-green-dark);">INVOICE</h1>
+                <p class="fs-5 text-muted mb-4">#<span class="editable">{{ $invoiceNumber ?? '2025/TKT/038' }}</span>
+                </p>
+
+                <table class="table table-bordered table-sm text-center mb-0"
+                    style="border-color: var(--takato-green-dark);">
+                    <thead>
+                        <tr>
+                            <th class="small">Invoice Date</th>
+                            <th class="small">Due Date</th>
+                            <th class="small">Balance Due</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="fw-bold bg-white">
+                            <td class="editable">{{ now()->format('d M, Y') }}</td>
+                            <td class="editable">
+                                {{ isset($schedule) ? \Carbon\Carbon::parse($schedule->date)->subDay()->format('d M, Y') : 'Feb 7, 2026' }}
+                            </td>
+                            <td class="editable">Rp {{ number_format($balanceDue ?? 3250000, 0, ',', '.') }}</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
 
-        <div class="row mb-5">
-            <div class="col-6">
-                <h6 class="font-cinzel fw-bold border-bottom d-inline-block pb-1 mb-3">Bill To:</h6>
-                <div>
-                    <div>
-                        <strong>Email:</strong>
-                        <span class="editable">
-                            {{ $schedule->booked_email ?? 'Guest (No Email)' }}
-                        </span>
-                    </div>
+        <div class="row mb-4">
+            <div class="col-12">
+                <h6 class="font-cinzel fw-bold text-uppercase border-bottom border-dark pb-1 d-inline-block mb-2">Bill
+                    To:</h6>
 
-                    <div>
-                        <strong>Phone:</strong>
-                        <span class="editable">
-                            {{ $schedule->booked_phone ?? '-' }}
-                        </span>
-                    </div>
+                <div class="fs-5 fw-bold editable">{{ $schedule->guest_name ?? 'Guest Name' }}</div>
 
-                    <div class="mt-2 text-muted fst-italic editable" data-placeholder="Add notes here...">
-                        @if ($schedule->notes)
-                            "{{ $schedule->notes }}"
-                        @endif
-                    </div>
+                <div class="editable">
+                    <i class="fas fa-phone fa-xs me-1"></i> {{ $schedule->booked_phone ?? '08xxxxxxxxxx' }}
+                </div>
 
-                    <div class="mt-2 editable text-muted" style="min-height: 20px;">
-                        Name :
-                    </div>
+                <div class="editable">
+                    <i class="fas fa-envelope fa-xs me-1"></i> {{ $schedule->booked_email ?? 'guest@example.com' }}
                 </div>
             </div>
-            <div class="col-6 text-end">
-                <table class="table table-borderless table-sm w-auto ms-auto">
+        </div>
+
+        <div class="mb-4">
+            <table class="table">
+                <thead>
                     <tr>
-                        <td class="text-end fw-bold">Invoice Date:</td>
-                        <td class="text-end editable">{{ $generatedDate->format('d M Y') }}</td>
+                        <th style="width: 5%;" class="no-print"></th>
+                        <th style="width: 50%;">Item Description</th>
+                        <th style="width: 15%;" class="text-center">Qty</th>
+                        <th style="width: 20%;" class="text-end">Rate</th>
+                        <th style="width: 20%;" class="text-end">Amount</th>
+                    </tr>
+                </thead>
+                <tbody id="sortableItems">
+                    @php
+                        // Contoh Data Dummy jika variabel tidak tersedia dari controller
+                        $checkIn = isset($schedule)
+                            ? \Carbon\Carbon::parse($schedule->date)
+                            : \Carbon\Carbon::parse('2026-02-07');
+                        $duration = $duration ?? 1; // Default 1 malam
+                        $checkOut = $checkIn->copy()->addDays($duration);
+                        $totalPrice = $totalPrice ?? ($schedule->price ?? 5500000);
+                        $pax = $pax ?? 1; // Default Pax
+                    @endphp
+
+                    <tr>
+                        <td class="text-center no-print"><i class="fas fa-grip-vertical drag-handle"></i></td>
+                        <td>
+                            <div class="fw-bold editable">Villa Accommodation ({{ $duration }}
+                                Night{{ $duration > 1 ? 's' : '' }})</div>
+
+                            <div class="small text-muted editable fst-italic mt-1">
+                                Check-in: {{ $checkIn->format('d F Y') }}<br>
+                                Check-out: {{ $checkOut->format('d F Y') }}
+                            </div>
+
+                            <div class="small text-muted editable fst-italic mt-1">
+                                Guests: {{ $pax }} Pax
+                            </div>
+                        </td>
+
+                        <td class="text-center editable">1</td>
+
+                        <td class="text-end editable">Rp {{ number_format($totalPrice, 0, ',', '.') }}</td>
+                        <td class="text-end fw-bold editable">Rp {{ number_format($totalPrice, 0, ',', '.') }}</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <button class="btn btn-sm btn-outline-secondary no-print d-none" id="btnAddRow" onclick="addRow()">
+                <i class="fas fa-plus"></i> Add Item
+            </button>
+        </div>
+
+        <div class="row">
+            <div class="col-7 pe-5">
+                <div class="mb-3">
+                    <h6 class="font-cinzel fw-bold mb-2">Notes:</h6>
+                    <p class="small fst-italic editable mb-3">
+                        {{ $schedule->notes ?? 'DP Sudah dibayarkan' }}
+                    </p>
+                </div>
+
+                <div>
+                    <h6 class="font-cinzel fw-bold mb-2">Terms & Conditions:</h6>
+                    <ul class="small ps-3 text-muted editable-area" style="line-height: 1.5;">
+                        <li class="editable">Untuk book tanggal, DP dikenakan 50% dari total. DP tidak dapat direfund.
+                        </li>
+                        <li class="editable">Reschedule dapat dilakukan jika tanggal masih tersedia (Wajib H-2).</li>
+                        <li class="editable">Pelunasan dilakukan H-1 dari tanggal kedatangan.</li>
+                        <li class="editable">Check-in time: 14:00 | Check-out time: 12:00</li>
+                    </ul>
+                </div>
+
+                <div class="mt-4 p-2 border border-dark bg-white">
+                    <p class="small mb-0 text-center fw-bold editable">
+                        Pembayaran Transfer:<br>
+                        BCA 0060180032 a/n Rizki Wahdini
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-5">
+                <table class="table table-borderless totals-table">
+                    <tr>
+                        <td class="text-end text-muted">Subtotal:</td>
+                        <td class="text-end fw-bold editable">Rp {{ number_format($totalPrice, 0, ',', '.') }}</td>
                     </tr>
                     <tr>
-                        <td class="text-end fw-bold">Booking Date:</td>
-                        <td class="text-end editable">{{ $schedule->date->format('d M Y') }}</td>
+                        <td class="text-end text-muted">Amount Paid (DP):</td>
+                        <td class="text-end text-danger editable">(Rp
+                            {{ number_format($amountPaid ?? 2250000, 0, ',', '.') }})</td>
                     </tr>
-                    <tr>
-                        <td class="text-end fw-bold">Status:</td>
-                        <td class="text-end">
-                            <span class="badge bg-secondary text-uppercase">{{ $schedule->status }}</span>
+                    <tr class="total-row">
+                        <td class="text-end font-cinzel">Balance Due:</td>
+                        <td class="text-end font-cinzel fw-bold fs-5 editable">
+                            Rp {{ number_format($totalPrice - ($amountPaid ?? 2250000), 0, ',', '.') }}
                         </td>
                     </tr>
                 </table>
             </div>
         </div>
 
-        <div class="table-responsive mb-4">
-            <table class="table table-bordered align-middle">
-                <thead>
-                    <tr>
-                        <th class="text-center" style="width: 50px;">No</th>
-                        <th>Description</th>
-                        <th class="text-center">Day Type</th>
-                        <th class="text-end">Amount</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="text-center">1</td>
-                        <td>
-                            <strong>Venue Rental Reservation</strong><br>
-                            <small class="text-muted">Date: <span
-                                    class="editable">{{ $schedule->date->format('l, d F Y') }}</span></small>
-                            <br><small class="editable text-muted fst-italic">[Add description details here]</small>
-                        </td>
-                        <td class="text-center">
-                            <span class="editable">
-                                {{ \App\Models\GrandSchedule::dayTypes()[$schedule->day_type] ?? $schedule->day_type }}
-                            </span>
-                        </td>
-                        <td class="text-end">
-                            Rp <span class="editable">{{ number_format($schedule->price, 0, ',', '.') }}</span>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+        <div class="text-center mt-5 pt-4 border-top border-dark">
+            <p class="font-cinzel-dec fs-4 mb-0">Thank You For Your Visit</p>
+            <p class="small text-muted">www.takato.id</p>
         </div>
 
-        <div class="row justify-content-end">
-            <div class="col-md-5">
-                <div class="total-box">
-                    <div class="d-flex justify-content-between mb-2">
-                        <span>Subtotal</span>
-                        <span>Rp <span
-                                class="editable">{{ number_format($schedule->price, 0, ',', '.') }}</span></span>
-                    </div>
-
-                    <div class="d-flex justify-content-between mb-2 text-muted fst-italic">
-                        <span class="editable">Tax / Fees</span>
-                        <span class="editable">Rp 0</span>
-                    </div>
-
-                    <hr style="border-color: var(--takato-brown);">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <span class="font-cinzel fw-bold fs-5">Total</span>
-                        <span class="fw-bold fs-4" style="color: var(--takato-brown);">
-                            Rp <span class="editable">{{ number_format($schedule->price, 0, ',', '.') }}</span>
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="mt-5 pt-4 text-center border-top">
-            <p class="font-cinzel fw-bold mb-1">Thank You For Your Business!</p>
-            <p class="small text-muted editable">
-                Payment is due prior to the event date. Please contact support for any inquiries.<br>
-                Term & Conditions Apply.
-            </p>
-        </div>
     </div>
 
     <script>
-        // Fungsi untuk mengaktifkan/menonaktifkan mode edit
-        function toggleEditMode() {
-            var invoiceArea = document.getElementById('invoiceArea');
-            var btn = document.getElementById('btnEdit');
-            var status = document.getElementById('modeStatus');
-            var editables = document.querySelectorAll('.editable');
+        // --- SCRIPT SAMA SEPERTI SEBELUMNYA ---
+        const tbody = document.getElementById('sortableItems');
+        let sortable = new Sortable(tbody, {
+            animation: 150,
+            handle: '.drag-handle',
+            disabled: true
+        });
 
-            // Cek apakah mode edit sedang aktif
-            var isEditing = invoiceArea.classList.contains('editing-mode');
+        function toggleEditMode() {
+            const invoiceArea = document.getElementById('invoiceArea');
+            const btn = document.getElementById('btnEdit');
+            const status = document.getElementById('modeStatus');
+            const btnAdd = document.getElementById('btnAddRow');
+            const editables = document.querySelectorAll('.editable');
+
+            const isEditing = invoiceArea.classList.contains('editing-mode');
 
             if (isEditing) {
-                // MATIKAN EDITING
                 invoiceArea.classList.remove('editing-mode');
-                btn.innerHTML = '<i class="fas fa-pen me-2"></i> Enable Editing';
+                btn.innerHTML = '<i class="fas fa-pen me-2"></i> Edit Invoice';
                 btn.classList.remove('btn-success');
-                btn.classList.add('btn-outline-warning');
-                status.innerText = 'View Only';
-
-                // Set contenteditable false
-                editables.forEach(function(el) {
-                    el.contentEditable = "false";
-                });
+                btn.classList.add('btn-outline-dark');
+                status.innerText = 'View Mode';
+                status.classList.remove('bg-warning', 'text-dark');
+                status.classList.add('bg-secondary');
+                btnAdd.classList.add('d-none');
+                sortable.option("disabled", true);
+                editables.forEach(el => el.contentEditable = "false");
             } else {
-                // NYALAKAN EDITING
                 invoiceArea.classList.add('editing-mode');
                 btn.innerHTML = '<i class="fas fa-check me-2"></i> Finish Editing';
-                btn.classList.remove('btn-outline-warning');
+                btn.classList.remove('btn-outline-dark');
                 btn.classList.add('btn-success');
                 status.innerText = 'Editing Mode';
-
-                // Set contenteditable true
-                editables.forEach(function(el) {
-                    el.contentEditable = "true";
-                });
+                status.classList.remove('bg-secondary');
+                status.classList.add('bg-warning', 'text-dark');
+                btnAdd.classList.remove('d-none');
+                sortable.option("disabled", false);
+                editables.forEach(el => el.contentEditable = "true");
             }
         }
 
-        // Saya hapus window.onload = print agar admin bisa edit dulu sebelum print.
-        // User harus klik tombol "Print Invoice" manual.
+        function addRow() {
+            const row = `
+                <tr>
+                    <td class="text-center no-print"><i class="fas fa-grip-vertical drag-handle"></i></td>
+                    <td><div class="fw-bold editable" contenteditable="true">Extra Item</div><div class="small text-muted editable fst-italic" contenteditable="true">Description</div></td>
+                    <td class="text-center editable" contenteditable="true">1</td>
+                    <td class="text-end editable" contenteditable="true">Rp 0</td>
+                    <td class="text-end fw-bold editable" contenteditable="true">Rp 0</td>
+                </tr>
+            `;
+            tbody.insertAdjacentHTML('beforeend', row);
+        }
     </script>
 </body>
 

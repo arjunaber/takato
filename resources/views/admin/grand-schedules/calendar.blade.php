@@ -4,14 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    {{-- PENTING: CSRF Token untuk keamanan AJAX --}}
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Grand Schedule Calendar | Admin</title>
+    <title>Admin Calendar | TAKATO</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cinzel+Decorative:wght@400;700;900&family=Libre+Baskerville:wght@400;700&family=Marcellus&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Marcellus&family=Libre+Baskerville:wght@700&display=swap"
         rel="stylesheet">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -20,28 +19,24 @@
 
     <style>
         :root {
-            /* --- BRAND COLORS (Takato) --- */
+            /* --- TAKATO COLOR PALETTE --- */
             --takato-brown: #4e3726;
-            --takato-brown-light: #cbbcb3;
             --takato-beige: #f5f5dc;
             --takato-light: #f8f9f0;
             --takato-gold: #dbc06e;
-            --takato-gold-dark: #7a6200;
 
+            /* Status Colors */
             --cal-available: #4e3726;
-            /* Available uses Brown */
+            /* Coklat Tua */
             --cal-booked: #9CA3AF;
-            /* Booked uses Grey */
+            /* Abu-abu */
             --cal-event: #EAB308;
-            /* Event uses Gold */
+            /* Emas/Kuning */
 
-            /* Styling overrides */
-            --bs-body-font-family: 'Marcellus', serif;
-            --primary: var(--takato-brown);
-            --primary-hover: var(--takato-gold);
-
-            --border-radius: 0px;
-            --box-shadow: 0 4px 20px rgba(78, 55, 38, 0.08);
+            /* Selection Colors */
+            --hover-bg: rgba(78, 55, 38, 0.2);
+            --selected-bg: #4e3726;
+            --selected-text: #fff;
         }
 
         body {
@@ -49,173 +44,22 @@
             background-color: var(--takato-beige);
             color: var(--takato-brown);
             overflow-x: hidden;
-            font-size: 0.95rem;
         }
 
-        h1,
-        h2,
-        h3,
-        h4,
-        h5,
-        h6,
-        .navbar-brand,
-        .btn,
-        .nav-link {
-            font-family: 'Cinzel', serif;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        /* --- Sidebar Styles --- */
-        .sidebar {
-            width: 250px;
-            min-height: 100vh;
-            background: #ffffff;
-            position: fixed;
-            top: 0;
-            left: 0;
-            box-shadow: var(--box-shadow);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            z-index: 1040;
-            padding-top: 80px;
-            border-right: 1px solid rgba(78, 55, 38, 0.1);
-        }
-
-        .sidebar-collapsed {
-            margin-left: -250px;
-        }
-
-        .sidebar-menu {
-            list-style: none;
-            padding: 0 1rem;
-            margin: 0;
-        }
-
-        .sidebar-item {
-            margin-bottom: 0.5rem;
-        }
-
-        .sidebar-link {
-            display: flex;
-            align-items: center;
-            padding: 14px 16px;
-            color: var(--takato-brown);
-            text-decoration: none;
-            transition: all 0.3s ease;
-            border-radius: var(--border-radius);
-            font-weight: 600;
-            font-family: 'Cinzel', serif;
-            font-size: 0.85rem;
-        }
-
-        .sidebar-link:hover {
-            color: var(--takato-brown);
-            background-color: var(--takato-beige);
-            padding-left: 20px;
-        }
-
-        .sidebar-link.active {
-            color: var(--takato-beige);
-            background-color: var(--takato-brown);
-            box-shadow: 0 4px 6px rgba(78, 55, 38, 0.25);
-        }
-
-        .sidebar-link.active .sidebar-icon {
-            color: var(--takato-beige);
-        }
-
-        .sidebar-icon {
-            margin-right: 12px;
-            font-size: 1.1rem;
-            width: 20px;
-            text-align: center;
-            transition: color 0.2s;
-        }
-
-        /* --- Main Content --- */
-        .main-content {
-            margin-left: 250px;
-            padding: 30px;
-            padding-top: 100px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            min-height: 100vh;
-        }
-
-        .content-expanded {
-            margin-left: 0;
-        }
-
-        /* --- Navbar --- */
-        .navbar {
-            height: 70px;
-            background: #ffffff;
-            box-shadow: var(--box-shadow);
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1050;
-            padding: 0 25px;
-            border-bottom: 1px solid rgba(78, 55, 38, 0.1);
-        }
-
-        .navbar-brand {
-            font-family: 'Libre Baskerville', serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--takato-brown);
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        /* --- Toggle Button --- */
-        .sidebar-toggle {
-            position: fixed;
-            top: 15px;
-            left: 20px;
-            z-index: 1100;
-            background: var(--takato-brown);
-            color: var(--takato-beige);
-            border: 1px solid var(--takato-brown);
-            border-radius: 0;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .sidebar-toggle:hover {
-            background-color: var(--takato-gold);
-            color: var(--takato-brown);
-            border-color: var(--takato-gold);
-        }
-
-        /* --- Card Styles --- */
-        .card {
-            background-color: #ffffff;
-            border: 1px solid rgba(78, 55, 38, 0.1);
-            border-radius: 2px;
-            box-shadow: var(--box-shadow);
-            margin-bottom: 2rem;
-        }
-
-        /* --- Buttons --- */
+        /* --- OVERRIDE BOOTSTRAP BLUE --- */
         .btn-primary {
             background-color: var(--takato-brown);
             border-color: var(--takato-brown);
             color: var(--takato-beige);
             border-radius: 0;
             font-family: 'Cinzel', serif;
-            font-weight: 600;
-            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         .btn-primary:hover,
-        .btn-primary:active {
+        .btn-primary:active,
+        .btn-primary:focus {
             background-color: var(--takato-gold) !important;
             border-color: var(--takato-gold) !important;
             color: var(--takato-brown) !important;
@@ -223,22 +67,40 @@
 
         .btn-outline-secondary {
             border-radius: 0;
-            border-color: #9CA3AF;
-            color: #4B5563;
+            color: var(--takato-brown);
+            border-color: var(--takato-brown);
         }
 
-        /* --- Calendar Custom Styles --- */
+        .btn-outline-secondary:hover {
+            background-color: var(--takato-brown);
+            color: var(--takato-beige);
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 0;
+            border: 1px solid rgba(78, 55, 38, 0.3);
+            background-color: #fff;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--takato-gold);
+            box-shadow: 0 0 0 0.2rem rgba(219, 192, 110, 0.25);
+        }
+
+        /* --- FULLCALENDAR CUSTOMIZATION --- */
         #calendar {
-            background-color: white;
-            padding: 10px;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(78, 55, 38, 0.05);
         }
 
         .fc-toolbar-title {
-            color: var(--takato-brown);
             font-family: 'Cinzel', serif !important;
             font-weight: 700;
+            color: var(--takato-brown);
             text-transform: uppercase;
-            letter-spacing: 0.1em;
         }
 
         .fc-button-primary {
@@ -247,8 +109,6 @@
             border-radius: 0 !important;
             text-transform: uppercase;
             font-family: 'Cinzel', serif;
-            letter-spacing: 0.1em;
-            font-size: 0.8rem !important;
         }
 
         .fc-button-primary:hover,
@@ -258,620 +118,479 @@
             color: var(--takato-brown) !important;
         }
 
+        /* Hari & Angka */
         .fc-col-header-cell-cushion {
             color: var(--takato-brown);
-            font-weight: 700;
             text-decoration: none;
             font-family: 'Cinzel', serif;
-            padding-top: 10px !important;
-            padding-bottom: 10px !important;
+            font-weight: bold;
+            padding: 10px 0 !important;
         }
 
         .fc-daygrid-day-number {
             color: var(--takato-brown);
             text-decoration: none;
             font-weight: 600;
-            font-family: 'Marcellus', serif;
+            padding: 8px;
         }
 
-        .fc-daygrid-day.fc-day-today {
+        /* HILANGKAN WARNA BIRU SAAT HARI INI */
+        .fc-day-today {
             background-color: rgba(219, 192, 110, 0.15) !important;
-            /* Gold Tint */
+            /* Gold tipis */
         }
 
+        /* Events Styling */
         .fc-event {
-            border-radius: 0;
-            font-size: 0.85em;
             border: none;
-            padding: 2px 4px;
-            font-family: 'Marcellus', serif;
+            border-radius: 0;
+            padding: 2px;
+            cursor: pointer;
         }
 
         .fc-event-available {
-            background-color: var(--cal-available);
-            color: white;
+            background-color: var(--cal-available) !important;
         }
 
         .fc-event-booked {
-            background-color: var(--cal-booked);
-            /* Grey */
-            color: white;
+            background-color: var(--cal-booked) !important;
             text-decoration: line-through;
         }
 
-        /* Status Legend */
-        .status-legend {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 20px;
-            gap: 20px;
+        .fc-event-event {
+            background-color: var(--cal-event) !important;
+            color: #4e3726 !important;
+            font-weight: bold;
+        }
+
+        /* --- INTERACTIVE SELECTION STYLES --- */
+        /* Efek saat tanggal diklik (Check-in/Checkout) */
+        .takato-selected-day {
+            background-color: var(--selected-bg) !important;
+        }
+
+        .takato-selected-day .fc-daygrid-day-number {
+            color: var(--selected-text) !important;
+        }
+
+        /* Efek Hover (Range) */
+        .takato-hover-range {
+            background-color: var(--hover-bg) !important;
+        }
+
+        /* Layout & Sidebar */
+        .navbar {
             background: white;
-            padding: 15px;
-            border-radius: 2px;
-            box-shadow: var(--box-shadow);
-            border: 1px solid rgba(78, 55, 38, 0.1);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            height: 70px;
+            z-index: 1000;
+            position: fixed;
+            top: 0;
+            width: 100%;
         }
 
-        .legend-item {
-            display: flex;
-            align-items: center;
-            font-weight: 600;
-            font-size: 0.9rem;
-            font-family: 'Cinzel', serif;
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding-top: 80px;
+            z-index: 900;
+            border-right: 1px solid rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            padding: 100px 30px 50px;
+            transition: 0.3s;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 15px 25px;
             color: var(--takato-brown);
-            text-transform: uppercase;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            transition: 0.2s;
         }
 
-        .legend-color {
-            width: 15px;
-            height: 15px;
-            margin-right: 8px;
-            border: 1px solid rgba(0, 0, 0, 0.1);
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: var(--takato-beige);
+            border-right: 4px solid var(--takato-brown);
         }
 
-        /* Bulk Actions */
-        .bulk-actions {
-            margin-bottom: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .sidebar-icon {
+            width: 25px;
+            text-align: center;
+            margin-right: 10px;
         }
 
-        /* Style for selected dates */
-        .fc-day.selected-date {
-            background-color: rgba(78, 55, 38, 0.15) !important;
+        /* Modal Custom */
+        .modal-header {
+            background: var(--takato-brown);
+            color: white;
         }
 
-        /* Modal */
         .modal-content {
             border-radius: 0;
-            font-family: 'Marcellus', serif;
+            border: none;
         }
 
-        .modal-header {
-            border-radius: 0;
-            font-family: 'Cinzel', serif;
-            background-color: var(--takato-brown);
-            color: var(--takato-beige);
-        }
-
-        .modal-title {
-            color: var(--takato-beige) !important;
-        }
-
-        .form-control,
-        .form-select {
-            border-radius: 0;
-            border: 1px solid #cbbcb3;
-        }
-
-        .form-control:focus {
-            border-color: var(--takato-gold);
-            box-shadow: 0 0 0 0.1rem rgba(219, 192, 110, 0.25);
-        }
-
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #f1f1f1;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--takato-brown);
-            border-radius: 0px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--takato-gold);
+        .btn-close-white {
+            filter: invert(1);
         }
     </style>
 </head>
 
 <body>
-    <button class="sidebar-toggle" id="sidebarToggle">
-        <i class="fas fa-bars"></i>
-    </button>
 
-    <nav class="navbar navbar-expand-lg">
-        <div class="container-fluid">
-            <div class="d-flex align-items-center" style="padding-left: 50px;">
-                <a class="navbar-brand" href="#">TAKATO</a>
-            </div>
-
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle text-gray-600" href="#" id="navbarDropdown"
-                            role="button" data-bs-toggle="dropdown">
-                            <span class="mr-2 d-none d-lg-inline small fw-bold"
-                                style="color: var(--takato-brown);">Administrator</span>
-                            <i class="fas fa-user-circle fa-lg" style="color: var(--takato-brown);"></i>
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 animated--grow-in"
-                            style="border-radius: 0;">
-                            <li><a class="dropdown-item font-marcellus" href="#"><i
-                                        class="fas fa-user fa-sm fa-fw mr-2 text-gray-400 me-2"></i> Profile</a>
-                            </li>
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-                            <li>
-                                <a class="dropdown-item font-marcellus" href="#" onclick="logout()">
-                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400 me-2"></i> Logout
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
+    <nav class="navbar px-4">
+        <div class="d-flex align-items-center">
+            <h4 class="m-0 fw-bold" style="font-family: 'Libre Baskerville'; letter-spacing: 2px;">TAKATO ADMIN</h4>
+        </div>
+        <div class="ms-auto">
+            <a href="#" onclick="document.getElementById('logout-form').submit()"
+                class="text-decoration-none fw-bold" style="color: var(--takato-brown);">LOGOUT</a>
         </div>
     </nav>
 
-    <div class="sidebar" id="sidebar">
-        <ul class="sidebar-menu">
-            <li class="sidebar-item">
-                <a href="{{ route('admin.grand-schedules.dashboard') }}" class="sidebar-link">
-                    <span class="sidebar-icon"><i class="fas fa-tachometer-alt"></i></span>
-                    <span class="sidebar-text">Dashboard</span>
-                </a>
-            </li>
-            <li class="sidebar-item">
-                <a href="{{ route('admin.grand-schedules.index') }}" class="sidebar-link">
-                    <span class="sidebar-icon"><i class="fas fa-calendar-alt"></i></span>
-                    <span class="sidebar-text">Schedule Management</span>
-                </a>
-            </li>
-            <li class="sidebar-item">
-                <a href="#" class="sidebar-link active">
-                    <span class="sidebar-icon"><i class="fas fa-calendar"></i></span>
-                    <span class="sidebar-text">Calendar View</span>
-                </a>
-            </li>
-        </ul>
+    <div class="sidebar">
+        <a href="{{ route('admin.grand-schedules.dashboard') }}" class="sidebar-link"><i
+                class="fas fa-chart-line sidebar-icon"></i> Dashboard</a>
+        <a href="{{ route('admin.grand-schedules.index') }}" class="sidebar-link"><i
+                class="fas fa-list sidebar-icon"></i> List View</a>
+        <a href="#" class="sidebar-link active"><i class="fas fa-calendar-alt sidebar-icon"></i> Calendar View</a>
     </div>
 
-    <div class="main-content" id="mainContent">
-        <div class="container-fluid">
-            <div class="d-sm-flex align-items-center justify-content-between mb-4">
-                <h1 class="h3 mb-0 fw-bold" style="color: var(--takato-brown);">Grand Schedule Calendar</h1>
-                <a href="{{ route('admin.grand-schedules.index') }}"
-                    class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
-                    <i class="fas fa-list fa-sm me-1"></i> List View
-                </a>
+    <div class="main-content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="font-cinzel fw-bold">Calendar Manager</h2>
+                <p class="text-muted small mb-0">Klik tanggal Check-in, lalu klik tanggal Check-out untuk update massal.
+                </p>
             </div>
 
-            <div class="status-legend">
-                <div class="legend-item">
-                    <div class="legend-color" style="background-color: var(--cal-available);"></div>
-                    <span>Available</span>
+            <div class="d-flex gap-3 bg-white p-2 border">
+                <div class="d-flex align-items-center gap-2 small">
+                    <div style="width:12px;height:12px;background:var(--cal-available)"></div> Available
                 </div>
-                <div class="legend-item">
-                    <div class="legend-color" style="background-color: var(--cal-booked);"></div>
-                    <span>Booked</span>
+                <div class="d-flex align-items-center gap-2 small">
+                    <div style="width:12px;height:12px;background:var(--cal-booked)"></div> Booked
                 </div>
-                <div class="legend-item">
-                    <div class="legend-color" style="background-color: var(--cal-event);"></div>
-                    <span>Event</span>
-                </div>
-            </div>
-
-            <div class="bulk-actions">
-                <div class="d-flex align-items-center gap-2">
-                    <button id="applyBulk" class="btn btn-primary shadow-sm">
-                        <i class="fas fa-check-circle me-1"></i> Apply to Selected
-                    </button>
-                    <button id="clearSelection" class="btn btn-outline-secondary shadow-sm" style="display:none;">
-                        <i class="fas fa-times me-1"></i> Clear Selection
-                    </button>
-                </div>
-                <div class="text-muted small fst-italic font-marcellus">
-                    <i class="fas fa-info-circle me-1"></i> Click and drag to select multiple dates
-                </div>
-            </div>
-
-            <div id="selectedDatesDisplay" class="mb-3" style="display: none;">
-                <div class="alert shadow-sm border-0 border-start border-4"
-                    style="background-color: #e0f2f1; border-color: var(--takato-brown) !important; color: var(--takato-brown);">
-                    <strong>Selected Dates:</strong> <span id="selectedDatesList"></span>
-                </div>
-            </div>
-
-            <div class="card shadow mb-4">
-                <div class="card-body p-4">
-                    <div id="calendar"></div>
+                <div class="d-flex align-items-center gap-2 small">
+                    <div style="width:12px;height:12px;background:var(--cal-event)"></div> Event
                 </div>
             </div>
         </div>
+
+        <div id="calendar"></div>
     </div>
 
-    <div class="modal fade" id="eventModal" tabindex="-1" aria-hidden="true">
+    <div class="modal fade" id="bulkEditModal" tabindex="-1" data-bs-backdrop="static">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title fw-bold">
-                        <i class="fas fa-calendar-day me-1"></i> Schedule Details
-                    </h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
-                </div>
-                <div class="modal-body" style="background-color: var(--takato-beige);">
-                    <div class="row mb-2">
-                        <div class="col-4 fw-bold">Date:</div>
-                        <div class="col-8" id="modalDate"></div>
-                    </div>
-                    <div class="row mb-2">
-                        <div class="col-4 fw-bold">Day Type:</div>
-                        <div class="col-8" id="modalDayType"></div>
-                    </div>
-                    <div class="row mb-2">
-                        <div class="col-4 fw-bold">Price:</div>
-                        <div class="col-8" id="modalPrice"></div>
-                    </div>
-                    <div class="row mb-2">
-                        <div class="col-4 fw-bold">Status:</div>
-                        <div class="col-8" id="modalStatus"></div>
-                    </div>
-                    <div class="row">
-                        <div class="col-4 fw-bold">Notes:</div>
-                        <div class="col-8" id="modalNotes"></div>
-                    </div>
-                </div>
-                <div class="modal-footer" style="background-color: var(--takato-light);">
-                    <button type="button" class="btn btn-outline-secondary btn-sm"
-                        data-bs-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" id="bulkEditModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title fw-bold">
-                        <i class="fas fa-edit me-1"></i> Bulk Edit Schedules
-                    </h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
+                    <h5 class="modal-title font-cinzel">Update Schedule</h5>
+                    <button type="button" class="btn-close btn-close-white" onclick="closeModal()"></button>
                 </div>
                 <form id="bulkEditForm">
-                    <div class="modal-body" style="background-color: var(--takato-beige);">
-                        <div class="mb-3">
-                            <label for="bulkDayType" class="form-label fw-bold"
-                                style="color: var(--takato-gold-dark);">Day Type</label>
-
-                            {{-- PERBAIKAN: Hanya 2 opsi sesuai Model --}}
-                            <select class="form-select" id="bulkDayType" required>
-                                <option value="weekday_weekend">Weekday & Weekend</option>
-                                <option value="special_event">Special Event</option>
-                            </select>
+                    <div class="modal-body bg-light">
+                        <div class="alert alert-warning border-0 rounded-0 d-flex align-items-center py-2 mb-3"
+                            style="background-color: var(--takato-beige); color: var(--takato-brown);">
+                            <i class="fas fa-moon me-2"></i>
+                            <div>Selected: <strong><span id="selectedNightsCount">0</span> Nights</strong></div>
                         </div>
-                        <div class="mb-3">
-                            <label for="bulkPrice" class="form-label fw-bold"
-                                style="color: var(--takato-gold-dark);">Price</label>
-                            <div class="input-group">
-                                <span class="input-group-text">Rp</span>
-                                <input type="number" class="form-control" id="bulkPrice" required>
-                            </div>
-                        </div>
-                        <div class="mb-3">
-                            <label for="bulkStatusModal" class="form-label fw-bold"
-                                style="color: var(--takato-gold-dark);">Status</label>
 
-                            {{-- Tambahkan Opsi Event / Blocked --}}
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small text-muted">SET STATUS</label>
                             <select class="form-select" id="bulkStatusModal" required>
-                                <option value="available">Available</option>
-                                <option value="booked">Booked</option>
+                                <option value="available">Available (Open)</option>
+                                <option value="booked">Booked (Closed)</option>
                                 <option value="event">Event / Blocked</option>
                             </select>
                         </div>
 
-                        <div id="bookedInfoFields" class="p-3 mb-3 border"
-                            style="display: none; background-color: var(--takato-light); border-color: var(--takato-gold) !important;">
-                            <h6 class="fw-bold mb-2 font-cinzel" style="color: var(--takato-brown);">Booking
-                                Information</h6>
-                            <div class="mb-2">
-                                <label for="bulkBookedEmail" class="form-label small">Email</label>
-                                <input type="email" class="form-control form-control-sm" id="bulkBookedEmail">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold small text-muted">DAY TYPE</label>
+                                <select class="form-select" id="bulkDayType">
+                                    <option value="weekday_weekend">Normal</option>
+                                    <option value="special_event">Special Event</option>
+                                </select>
                             </div>
-                            <div class="mb-0">
-                                <label for="bulkBookedPhone" class="form-label small">Phone</label>
-                                <input type="text" class="form-control form-control-sm" id="bulkBookedPhone">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold small text-muted">PRICE / NIGHT</label>
+                                <div class="input-group">
+                                    <span class="input-group-text border-end-0 bg-white">Rp</span>
+                                    <input type="number" class="form-control border-start-0 ps-0" id="bulkPrice"
+                                        placeholder="0">
+                                </div>
                             </div>
                         </div>
 
-                        <div class="mb-3">
-                            <label for="bulkNotes" class="form-label fw-bold"
-                                style="color: var(--takato-gold-dark);">Notes</label>
-                            <textarea class="form-control" id="bulkNotes" rows="2"></textarea>
-                        </div>
-                        <div class="alert d-flex align-items-center" role="alert"
-                            style="background-color: var(--takato-light); color: var(--takato-brown); border: 1px solid var(--takato-brown);">
-                            <i class="fas fa-info-circle me-2"></i>
-                            <div>
-                                Updating <strong id="selectedDatesCount">0</strong> selected dates.
+                        <div id="bookedInfoFields" style="display:none;" class="bg-white p-3 border mb-3">
+                            <h6 class="font-cinzel fw-bold mb-3 border-bottom pb-2" style="font-size: 0.8rem;">GUEST
+                                INFO</h6>
+                            <div class="mb-2">
+                                <input type="email" class="form-control form-control-sm" id="bulkBookedEmail"
+                                    placeholder="Email Address">
+                            </div>
+                            <div class="mb-0">
+                                <input type="text" class="form-control form-control-sm" id="bulkBookedPhone"
+                                    placeholder="Phone Number">
                             </div>
                         </div>
+
+                        <div class="mb-0">
+                            <label class="form-label fw-bold small text-muted">NOTES</label>
+                            <textarea class="form-control" id="bulkNotes" rows="2" placeholder="Optional notes..."></textarea>
+                        </div>
                     </div>
-                    <div class="modal-footer" style="background-color: var(--takato-light);">
+                    <div class="modal-footer">
                         <button type="button" class="btn btn-outline-secondary"
-                            data-bs-dismiss="modal">Cancel</button>
-                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                            onclick="closeModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary px-4">Save Changes</button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
 
+    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">@csrf</form>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
 
     <script>
+        // --- VARIABLES & CONFIG ---
+        let calendar;
+        let selectionStep = 0; // 0 = Belum pilih, 1 = Sudah pilih Check-in
+        let tempCheckInDate = null; // Object Date
+        let datesToSave = []; // Array tanggal string (YYYY-MM-DD)
+
         document.addEventListener('DOMContentLoaded', function() {
             var calendarEl = document.getElementById('calendar');
-            var selectedDates = [];
-            var isDragging = false;
 
-            function formatDate(date) {
-                const year = date.getFullYear();
-                const month = String(date.getMonth() + 1).padStart(2, '0');
-                const day = String(date.getDate()).padStart(2, '0');
-                return `${year}-${month}-${day}`;
-            }
-
-            var calendar = new FullCalendar.Calendar(calendarEl, {
+            calendar = new FullCalendar.Calendar(calendarEl, {
                 initialView: 'dayGridMonth',
-                selectable: true,
-                selectMirror: true,
+                selectable: false, // Kita pakai custom logic click, bukan drag bawaan
                 timeZone: 'local',
                 headerToolbar: {
                     left: 'prev,next today',
                     center: 'title',
-                    right: 'dayGridMonth,dayGridWeek,dayGridDay'
+                    right: 'dayGridMonth'
                 },
+
+                // Load Events dari Database
                 events: {
                     url: "{{ route('admin.grand-schedules.calendar-data') }}",
                     method: 'GET',
                     failure: function() {
-                        console.error('Error loading calendar data');
+                        alert('Gagal memuat data kalender.');
                     }
                 },
-                select: function(info) {
-                    selectedDates = [];
-                    const startDate = new Date(info.start);
-                    const endDate = new Date(info.end);
-                    const currentDate = new Date(startDate);
 
-                    while (currentDate < endDate) {
-                        const dateStr = formatDate(currentDate);
-                        selectedDates.push(dateStr);
-                        currentDate.setDate(currentDate.getDate() + 1);
-                    }
-                    updateSelectedDates();
-                },
-                unselect: function(info) {
-                    if (!isDragging) {
-                        selectedDates = [];
-                        updateSelectedDates();
-                    }
-                },
-                eventClick: function(info) {
-                    var event = info.event;
-                    $('#modalDate').text(formatDate(event.start));
-                    $('#modalDayType').text(event.extendedProps.day_type === 'weekday_weekend' ?
-                        'Weekday & Weekend' : 'Special Event');
-                    $('#modalPrice').text('Rp ' + parseInt(event.title)
-                        .toLocaleString());
-
-                    var statusBadge = '';
-                    if (event.extendedProps.status === 'available') {
-                        statusBadge = '<span class="badge bg-success">Available</span>';
-                    } else if (event.extendedProps.status === 'booked') {
-                        statusBadge = '<span class="badge bg-danger">Booked</span>';
-                    } else {
-                        statusBadge = '<span class="badge badge-event">Event</span>';
-                    }
-
-                    $('#modalStatus').html(statusBadge);
-                    $('#modalNotes').text(event.extendedProps.notes || '-');
-
-                    var modal = new bootstrap.Modal(document.getElementById('eventModal'));
-                    modal.show();
-                },
+                // Custom Class untuk pewarnaan event
                 eventClassNames: function(arg) {
                     return ['fc-event-' + arg.event.extendedProps.status];
                 },
+
+                // HANDLER: Saat tanggal diklik
                 dateClick: function(info) {
-                    if (!info.jsEvent.detail || info.jsEvent.detail === 1) {
-                        setTimeout(() => {
-                            if (selectedDates.length <= 1) {
-                                const dateStr = info.dateStr;
-                                if (selectedDates.includes(dateStr)) {
-                                    selectedDates = selectedDates.filter(d => d !== dateStr);
-                                } else {
-                                    selectedDates = [dateStr];
-                                }
-                                updateSelectedDates();
-                            }
-                        }, 10);
-                    }
+                    handleSelectionClick(info.date, info.dateStr);
+                },
+
+                // HANDLER: Saat element hari dirender (untuk pasang event hover)
+                dayCellDidMount: function(arg) {
+                    arg.el.addEventListener('mouseenter', () => {
+                        handleHoverEffect(arg.date);
+                    });
                 }
             });
 
             calendar.render();
+        });
 
-            let mouseDownTime;
-            calendarEl.addEventListener('mousedown', function() {
-                mouseDownTime = Date.now();
-                isDragging = false;
-            });
-            calendarEl.addEventListener('mousemove', function() {
-                if (Date.now() - mouseDownTime > 100) isDragging = true;
-            });
-            calendarEl.addEventListener('mouseup', function() {
-                isDragging = false;
-            });
+        // --- LOGIC UTAMA: CLICK -> HOVER -> CLICK ---
 
-            $('#applyBulk').click(function() {
-                if (selectedDates.length === 0) {
-                    alert('Please select at least one date.');
+        function handleSelectionClick(clickedDate, dateStr) {
+            // STEP 1: Pilih Check-in
+            if (selectionStep === 0) {
+                clearVisuals(); // Bersihkan seleksi sebelumnya
+                selectionStep = 1;
+                tempCheckInDate = clickedDate;
+
+                // Warnai tanggal Check-in
+                highlightDate(dateStr, 'takato-selected-day');
+            }
+            // STEP 2: Pilih Check-out
+            else if (selectionStep === 1) {
+                // Validasi: Check-out tidak boleh sebelum/sama dengan Check-in
+                if (clickedDate <= tempCheckInDate) {
+                    // Reset dan anggap ini Check-in baru
+                    clearVisuals();
+                    selectionStep = 1;
+                    tempCheckInDate = clickedDate;
+                    highlightDate(dateStr, 'takato-selected-day');
                     return;
                 }
-                // Default value setup
-                $('#bulkDayType').val('weekday_weekend');
-                $('#bulkPrice').val('');
-                $('#bulkStatusModal').val('available').trigger('change');
-                $('#bulkNotes').val('');
 
-                $('#selectedDatesCount').text(selectedDates.length);
-                var bulkEditModal = new bootstrap.Modal(document.getElementById('bulkEditModal'));
-                bulkEditModal.show();
-            });
+                // Warnai tanggal Check-out
+                highlightDate(dateStr, 'takato-selected-day');
 
-            $('#bulkStatusModal').change(function() {
-                if ($(this).val() === 'booked') {
-                    $('#bookedInfoFields').slideDown();
-                    $('#bulkBookedEmail, #bulkBookedPhone').prop('required', true);
-                } else {
-                    $('#bookedInfoFields').slideUp();
-                    $('#bulkBookedEmail, #bulkBookedPhone').prop('required', false);
-                }
-            });
+                // PROSES FINAL
+                finalizeSelection(tempCheckInDate, clickedDate);
+            }
+        }
 
-            // --- PERBAIKAN AJAX STORE DATA ---
-            $('#bulkEditForm').submit(function(e) {
-                e.preventDefault(); // Mencegah reload halaman
+        function handleHoverEffect(hoverDate) {
+            // Hanya jalan jika sedang dalam proses seleksi (Step 1)
+            if (selectionStep !== 1 || !tempCheckInDate) return;
 
-                var submitBtn = $(this).find('button[type="submit"]');
-                var originalText = submitBtn.text();
-                submitBtn.prop('disabled', true).text('Saving...');
+            // Bersihkan hover lama
+            document.querySelectorAll('.takato-hover-range').forEach(el => el.classList.remove('takato-hover-range'));
 
-                $.ajax({
-                    url: "{{ route('admin.grand-schedules.bulk-store') }}",
-                    method: 'POST',
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    data: {
-                        dates: selectedDates,
-                        day_type: $('#bulkDayType').val(),
-                        price: $('#bulkPrice').val(),
-                        status: $('#bulkStatusModal').val(),
-                        notes: $('#bulkNotes').val(),
-                        booked_email: $('#bulkBookedEmail').val(),
-                        booked_phone: $('#bulkBookedPhone').val()
-                    },
-                    success: function(response) {
-                        if (response.success) {
-                            var modal = bootstrap.Modal.getInstance(document.getElementById(
-                                'bulkEditModal'));
-                            modal.hide();
+            // Jangan hover jika tanggal di belakang Check-in
+            if (hoverDate <= tempCheckInDate) return;
 
-                            // Reset selection
-                            selectedDates = [];
-                            updateSelectedDates();
-                            calendar.unselect();
+            // Loop visual dari Check-in+1 sampai HoverDate-1
+            let current = new Date(tempCheckInDate);
+            current.setDate(current.getDate() + 1); // Mulai besoknya
 
-                            // Reload Calendar
-                            calendar.refetchEvents();
-
-                            alert('Schedules updated successfully!');
-                        } else {
-                            alert('Error: ' + (response.message || 'Unknown error'));
-                        }
-                    },
-                    error: function(xhr) {
-                        var msg = 'An error occurred.';
-                        if (xhr.responseJSON && xhr.responseJSON.message) {
-                            msg += '\n' + xhr.responseJSON.message;
-                        }
-                        alert(msg);
-                    },
-                    complete: function() {
-                        submitBtn.prop('disabled', false).text(originalText);
-                    }
-                });
-            });
-
-            $('#clearSelection').click(function() {
-                selectedDates = [];
-                updateSelectedDates();
-                calendar.unselect();
-            });
-
-            function updateSelectedDates() {
-                $('.fc-day').removeClass('selected-date');
-                selectedDates.forEach(function(dateStr) {
-                    $('.fc-day[data-date="' + dateStr + '"]').addClass('selected-date');
-                });
-
-                if (selectedDates.length > 0) {
-                    $('#clearSelection').show();
-                    $('#selectedDatesDisplay').slideDown();
-                    $('#selectedDatesList').text(selectedDates.join(', '));
-                } else {
-                    $('#clearSelection').hide();
-                    $('#selectedDatesDisplay').slideUp();
-                }
+            while (current < hoverDate) { // Eksklusif tanggal hover (hover date warnanya beda nanti pas diklik)
+                highlightDate(formatDateISO(current), 'takato-hover-range');
+                current.setDate(current.getDate() + 1);
             }
 
-            $('#sidebarToggle').click(function() {
-                $('#sidebar').toggleClass('sidebar-collapsed');
-                $('#mainContent').toggleClass('content-expanded');
-                $(this).html($('#sidebar').hasClass('sidebar-collapsed') ?
-                    '<i class="fas fa-bars"></i>' : '<i class="fas fa-times"></i>');
-            });
+            // Tambahkan visual ke tanggal yang sedang di-hover juga (biar user tau itu end date)
+            highlightDate(formatDateISO(hoverDate), 'takato-hover-range');
+        }
 
-            $(document).click(function(e) {
-                if ($(window).width() <= 992) {
-                    if (!$(e.target).closest('#sidebar, #sidebarToggle').length &&
-                        !$('#sidebar').hasClass('sidebar-collapsed')) {
-                        $('#sidebar').addClass('sidebar-collapsed');
-                        $('#mainContent').addClass('content-expanded');
-                        $('#sidebarToggle').html('<i class="fas fa-bars"></i>');
+        function finalizeSelection(start, end) {
+            datesToSave = [];
+            let current = new Date(start);
+
+            // LOGIC PENTING: Tanggal Checkout TIDAK masuk database booking (karena available siang harinya)
+            // Loop: Start <= Date < End
+            while (current < end) {
+                datesToSave.push(formatDateISO(current));
+                current.setDate(current.getDate() + 1);
+            }
+
+            // Validasi: Minimal 1 Malam
+            if (datesToSave.length === 0) {
+                alert("Durasi minimal 1 malam (Pilih tanggal check-in & check-out berbeda).");
+                resetSelection();
+                return;
+            }
+
+            // Tampilkan Modal
+            openModal();
+            selectionStep = 0; // Reset step agar siap seleksi baru setelah modal tutup
+        }
+
+        // --- HELPER FUNCTIONS ---
+
+        function formatDateISO(date) {
+            // YYYY-MM-DD format manually to avoid timezone issues
+            const offset = date.getTimezoneOffset();
+            const dateLocal = new Date(date.getTime() - (offset * 60 * 1000));
+            return dateLocal.toISOString().split('T')[0];
+        }
+
+        function highlightDate(dateStr, className) {
+            const cell = document.querySelector(`.fc-day[data-date="${dateStr}"]`);
+            if (cell) cell.classList.add(className);
+        }
+
+        function clearVisuals() {
+            document.querySelectorAll('.takato-selected-day, .takato-hover-range').forEach(el => {
+                el.classList.remove('takato-selected-day');
+                el.classList.remove('takato-hover-range');
+            });
+        }
+
+        function openModal() {
+            $('#selectedNightsCount').text(datesToSave.length);
+            // Default Values
+            $('#bulkStatusModal').val('booked').trigger('change');
+            $('#bulkPrice').val(''); // Kosongkan biar admin isi
+            $('#bulkNotes').val('');
+
+            var modal = new bootstrap.Modal(document.getElementById('bulkEditModal'));
+            modal.show();
+        }
+
+        function closeModal() {
+            var modalEl = document.getElementById('bulkEditModal');
+            var modal = bootstrap.Modal.getInstance(modalEl);
+            if (modal) modal.hide();
+
+            clearVisuals();
+            datesToSave = [];
+            selectionStep = 0;
+            tempCheckInDate = null;
+        }
+
+        // --- FORM HANDLING ---
+
+        // Toggle field email/phone jika status = Booked
+        $('#bulkStatusModal').change(function() {
+            if ($(this).val() === 'booked') {
+                $('#bookedInfoFields').slideDown();
+            } else {
+                $('#bookedInfoFields').slideUp();
+            }
+        });
+
+        // Submit AJAX
+        $('#bulkEditForm').submit(function(e) {
+            e.preventDefault();
+
+            const submitBtn = $(this).find('button[type="submit"]');
+            const originalText = submitBtn.text();
+            submitBtn.prop('disabled', true).text('Saving...');
+
+            $.ajax({
+                url: "{{ route('admin.grand-schedules.bulk-store') }}",
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: {
+                    dates: datesToSave, // Array tanggal malam saja
+                    price: $('#bulkPrice').val(),
+                    status: $('#bulkStatusModal').val(),
+                    day_type: $('#bulkDayType').val(),
+                    notes: $('#bulkNotes').val(),
+                    booked_email: $('#bulkBookedEmail').val(),
+                    booked_phone: $('#bulkBookedPhone').val()
+                },
+                success: function(response) {
+                    if (response.success) {
+                        closeModal();
+                        calendar.refetchEvents(); // Refresh data kalender
+                        // Optional: alert('Data saved!');
+                    } else {
+                        alert('Error: ' + response.message);
                     }
+                },
+                error: function(xhr) {
+                    alert('Terjadi kesalahan server.');
+                    console.error(xhr);
+                },
+                complete: function() {
+                    submitBtn.prop('disabled', false).text(originalText);
                 }
             });
         });
-
-        function logout() {
-            // Implement logout logic or form submission here
-            document.getElementById('logout-form').submit();
-        }
     </script>
-
-    {{-- Form Logout Hidden --}}
-    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
-        @csrf
-    </form>
 </body>
 
 </html>
