@@ -12,66 +12,91 @@ class GrandScheduleController extends Controller
 {
     // --- ADMIN SECTION ---
 
-    public function index()
+    public function index(Request $request)
     {
-        // 1. Ambil data mentah (urutkan Ascending agar grouping lebih mudah dibaca logika tanggalnya, 
-        // nanti kita balik saat display atau biarkan urut tanggal).
-        // Catatan: Pagination tetap diperlukan agar tidak berat.
-        $rawSchedules = GrandSchedule::orderBy('date', 'desc')->paginate(50); // Naikkan limit agar grouping terlihat
+        // 1. Ambil data mentah (tetap urut tanggal DESC untuk logika grouping)
+        $rawSchedules = GrandSchedule::orderBy('date', 'desc')->get(); // Ambil semua dulu untuk grouping yang akurat
 
-        // 2. Logika Pengelompokan (Grouping)
+        // 2. Logika Pengelompokan (Sama seperti sebelumnya)
         $groupedSchedules = collect([]);
         $currentGroup = null;
 
         foreach ($rawSchedules as $schedule) {
-            // Inisialisasi Group Pertama
             if (!$currentGroup) {
                 $currentGroup = $this->initGroup($schedule);
                 continue;
             }
 
-            // Cek Kontinuitas (Apakah data ini bagian dari grup sebelumnya?)
-            // Syarat: 
-            // 1. Status sama
-            // 2. Email/Phone sama (jika booked)
-            // 3. Tanggal BERURUTAN (Karena order DESC: prev_date - 1 hari = current_date)
-
             $isStatusSame = $currentGroup['status'] === $schedule->status;
             $isContactSame = ($schedule->booked_email === $currentGroup['booked_email']) &&
                 ($schedule->booked_phone === $currentGroup['booked_phone']);
 
-            // Cek selisih hari (Harus tepat 1 hari karena kita loop data harian)
             $lastDateInGroup = Carbon::parse($currentGroup['min_date']);
             $currentDate = Carbon::parse($schedule->date);
             $diffInDays = $currentDate->diffInDays($lastDateInGroup);
 
-            // LOGIKA UTAMA: Jika status sama, kontak sama, DAN selisih hari == 1 (berurutan)
             if ($isStatusSame && $isContactSame && $diffInDays == 1) {
-                // Update Group yang sedang berjalan
-                $currentGroup['min_date'] = $schedule->date->format('Y-m-d'); // Tanggal makin mundur (karena DESC)
+                $currentGroup['min_date'] = $schedule->date->format('Y-m-d');
                 $currentGroup['price_total'] += $schedule->price;
                 $currentGroup['day_count']++;
-                // Simpan ID terakhir untuk referensi edit (bisa diubah logicnya)
                 $currentGroup['ids'][] = $schedule->id;
             } else {
-                // Putus Group: Simpan grup lama, buat grup baru
                 $groupedSchedules->push($currentGroup);
                 $currentGroup = $this->initGroup($schedule);
             }
         }
 
-        // Push grup terakhir yang tersisa
         if ($currentGroup) {
             $groupedSchedules->push($currentGroup);
         }
 
-        // AMBIL DATA REFERENSI
+        // 3. SORTING LOGIC (BARU)
+        // Kita sort Collection hasil grouping
+        $sortBy = $request->input('sort_by', 'min_date'); // Default sort by date
+        $sortOrder = $request->input('sort_order', 'desc'); // Default desc
+
+        $groupedSchedules = $groupedSchedules->sort(function ($a, $b) use ($sortBy, $sortOrder) {
+            $valA = $a[$sortBy] ?? '';
+            $valB = $b[$sortBy] ?? '';
+
+            // Khusus status booked, gabungkan dengan email agar sorting nama jelas
+            if ($sortBy === 'notes_booked' && $a['status'] == 'booked') {
+                $valA = $a['booked_email'] ?? '';
+                $valB = $b['booked_email'] ?? '';
+            }
+
+            if ($valA == $valB) return 0;
+
+            if ($sortOrder == 'asc') {
+                return ($valA < $valB) ? -1 : 1;
+            } else {
+                return ($valA > $valB) ? -1 : 1;
+            }
+        });
+
+        // 4. PAGINATION MANUAL (Karena kita sort collection, bukan query)
+        // Kita perlu paginasi manual collection yang sudah disort
+        $currentPage = \Illuminate\Pagination\Paginator::resolveCurrentPage() ?: 1;
+        $perPage = 20;
+        $currentItems = $groupedSchedules->slice(($currentPage - 1) * $perPage, $perPage)->all();
+        $paginatedItems = new \Illuminate\Pagination\LengthAwarePaginator($currentItems, count($groupedSchedules), $perPage);
+        $paginatedItems->setPath($request->url());
+        $paginatedItems->appends($request->all());
+
+        // Data Referensi
         $dayTypes = GrandSchedule::dayTypes();
         $statuses = GrandSchedule::statuses();
 
-        // Kirim $groupedSchedules untuk tabel, $rawSchedules untuk pagination links
-        return view('admin.grand-schedules.index', compact('groupedSchedules', 'rawSchedules', 'dayTypes', 'statuses'));
+        return view('admin.grand-schedules.index', [
+            'groupedSchedules' => $paginatedItems, // Kirim hasil paginasi
+            'rawSchedules' => $paginatedItems, // Biar kompatibel sama view lama
+            'dayTypes' => $dayTypes,
+            'statuses' => $statuses,
+            'sortBy' => $sortBy,
+            'sortOrder' => $sortOrder
+        ]);
     }
+
     public function batchUpdate(Request $request)
     {
         // 1. Validasi

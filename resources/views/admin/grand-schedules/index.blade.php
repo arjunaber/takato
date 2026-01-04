@@ -500,11 +500,53 @@
                         cellspacing="0">
                         <thead>
                             <tr>
-                                <th style="width: 20%">Date Range</th>
-                                <th>Duration</th>
-                                <th>Total Price</th>
-                                <th>Status</th>
-                                <th>Notes / Booked By</th>
+                                {{-- Helper function untuk link sorting --}}
+                                @php
+                                    function sortLink($label, $column, $currentSortBy, $currentSortOrder)
+                                    {
+                                        $newOrder =
+                                            $currentSortBy == $column && $currentSortOrder == 'asc' ? 'desc' : 'asc';
+                                        $icon = '';
+                                        if ($currentSortBy == $column) {
+                                            $icon =
+                                                $currentSortOrder == 'asc'
+                                                    ? '<i class="fas fa-sort-up ms-1"></i>'
+                                                    : '<i class="fas fa-sort-down ms-1"></i>';
+                                        } else {
+                                            $icon =
+                                                '<i class="fas fa-sort ms-1 text-muted small" style="opacity: 0.3"></i>';
+                                        }
+
+                                        $url = request()->fullUrlWithQuery([
+                                            'sort_by' => $column,
+                                            'sort_order' => $newOrder,
+                                        ]);
+
+                                        return '<a href="' .
+                                            $url .
+                                            '" class="text-decoration-none text-dark fw-bold d-flex align-items-center">' .
+                                            $label .
+                                            ' ' .
+                                            $icon .
+                                            '</a>';
+                                    }
+                                @endphp
+
+                                <th style="width: 20%">
+                                    {!! sortLink('Date Range', 'min_date', $sortBy, $sortOrder) !!}
+                                </th>
+                                <th>
+                                    {!! sortLink('Duration', 'day_count', $sortBy, $sortOrder) !!}
+                                </th>
+                                <th>
+                                    {!! sortLink('Total Price', 'price_total', $sortBy, $sortOrder) !!}
+                                </th>
+                                <th>
+                                    {!! sortLink('Status', 'status', $sortBy, $sortOrder) !!}
+                                </th>
+                                <th>
+                                    {!! sortLink('Notes / Booked By', 'notes_booked', $sortBy, $sortOrder) !!}
+                                </th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
