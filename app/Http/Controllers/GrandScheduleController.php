@@ -14,15 +14,162 @@ class GrandScheduleController extends Controller
 
     public function index()
     {
-        // Ambil data jadwal
-        $schedules = GrandSchedule::orderBy('date', 'desc')->paginate(30);
+        // 1. Ambil data mentah (urutkan Ascending agar grouping lebih mudah dibaca logika tanggalnya, 
+        // nanti kita balik saat display atau biarkan urut tanggal).
+        // Catatan: Pagination tetap diperlukan agar tidak berat.
+        $rawSchedules = GrandSchedule::orderBy('date', 'desc')->paginate(50); // Naikkan limit agar grouping terlihat
 
-        // AMBIL DATA REFERENSI DARI MODEL
+        // 2. Logika Pengelompokan (Grouping)
+        $groupedSchedules = collect([]);
+        $currentGroup = null;
+
+        foreach ($rawSchedules as $schedule) {
+            // Inisialisasi Group Pertama
+            if (!$currentGroup) {
+                $currentGroup = $this->initGroup($schedule);
+                continue;
+            }
+
+            // Cek Kontinuitas (Apakah data ini bagian dari grup sebelumnya?)
+            // Syarat: 
+            // 1. Status sama
+            // 2. Email/Phone sama (jika booked)
+            // 3. Tanggal BERURUTAN (Karena order DESC: prev_date - 1 hari = current_date)
+
+            $isStatusSame = $currentGroup['status'] === $schedule->status;
+            $isContactSame = ($schedule->booked_email === $currentGroup['booked_email']) &&
+                ($schedule->booked_phone === $currentGroup['booked_phone']);
+
+            // Cek selisih hari (Harus tepat 1 hari karena kita loop data harian)
+            $lastDateInGroup = Carbon::parse($currentGroup['min_date']);
+            $currentDate = Carbon::parse($schedule->date);
+            $diffInDays = $currentDate->diffInDays($lastDateInGroup);
+
+            // LOGIKA UTAMA: Jika status sama, kontak sama, DAN selisih hari == 1 (berurutan)
+            if ($isStatusSame && $isContactSame && $diffInDays == 1) {
+                // Update Group yang sedang berjalan
+                $currentGroup['min_date'] = $schedule->date->format('Y-m-d'); // Tanggal makin mundur (karena DESC)
+                $currentGroup['price_total'] += $schedule->price;
+                $currentGroup['day_count']++;
+                // Simpan ID terakhir untuk referensi edit (bisa diubah logicnya)
+                $currentGroup['ids'][] = $schedule->id;
+            } else {
+                // Putus Group: Simpan grup lama, buat grup baru
+                $groupedSchedules->push($currentGroup);
+                $currentGroup = $this->initGroup($schedule);
+            }
+        }
+
+        // Push grup terakhir yang tersisa
+        if ($currentGroup) {
+            $groupedSchedules->push($currentGroup);
+        }
+
+        // AMBIL DATA REFERENSI
         $dayTypes = GrandSchedule::dayTypes();
         $statuses = GrandSchedule::statuses();
 
-        // Kirim ke view menggunakan compact
-        return view('admin.grand-schedules.index', compact('schedules', 'dayTypes', 'statuses'));
+        // Kirim $groupedSchedules untuk tabel, $rawSchedules untuk pagination links
+        return view('admin.grand-schedules.index', compact('groupedSchedules', 'rawSchedules', 'dayTypes', 'statuses'));
+    }
+    public function batchUpdate(Request $request)
+    {
+        // 1. Validasi
+        $request->validate([
+            'ids' => 'required|string', // JSON string ID lama
+            'start_date' => 'required|date',
+            'end_date' => 'required|date|after:start_date', // Checkout date
+            'day_type' => 'required',
+            'price' => 'required|numeric',
+            'status' => 'required',
+            'notes' => 'nullable|string',
+            'booked_email' => 'nullable|required_if:status,booked|email',
+            'booked_phone' => 'nullable|required_if:status,booked|string',
+        ]);
+
+        $oldIds = json_decode($request->ids, true);
+
+        if (empty($oldIds)) {
+            return redirect()->back()->with('error', 'No schedules selected.');
+        }
+
+        DB::beginTransaction();
+        try {
+            // 2. RESET ID LAMA (KOSONGKAN DULU)
+            // Kita ubah status jadwal lama menjadi 'available' dan hapus data pemesan.
+            // Ini penting agar jika tanggal digeser, tanggal lama jadi kosong.
+            GrandSchedule::whereIn('id', $oldIds)->update([
+                'status' => 'available',
+                'booked_email' => null,
+                'booked_phone' => null,
+                'notes' => null,
+                // Harga tidak direset (biarkan harga lama/default)
+            ]);
+
+            // 3. PROSES TANGGAL BARU (LOOPING PER HARI)
+            $startDate = Carbon::parse($request->start_date);
+            $endDate = Carbon::parse($request->end_date);
+
+            // Loop dari Start Date sampai H-1 End Date (Karena End Date adalah Checkout)
+            // Contoh: 14-16. Loop: 14, 15. (16 tidak diproses karena tamu pulang)
+            $period = \Carbon\CarbonPeriod::create($startDate, $endDate->subDay());
+
+            foreach ($period as $dt) {
+                $dateStr = $dt->format('Y-m-d');
+
+                // A. Cek Konflik
+                // Ambil data jika ada
+                $existing = GrandSchedule::where('date', $dateStr)->first();
+
+                // Jika tanggal sudah ada DAN statusnya 'booked'/'event', tolak.
+                // (Kecuali jika itu adalah bekas ID lama yg baru saja kita reset di langkah 2, 
+                // tapi karena langkah 2 sudah dijalankan, statusnya pasti available, jadi aman).
+                if ($existing && ($existing->status == 'booked' || $existing->status == 'event')) {
+                    throw new \Exception("Tanggal $dateStr sudah terbooking oleh orang lain.");
+                }
+
+                // B. Siapkan Data Update
+                $upsertData = [
+                    'day_type' => $request->day_type,
+                    'price' => $request->price,
+                    'status' => $request->status,
+                    'notes' => $request->notes,
+                    'booked_email' => $request->status === 'booked' ? $request->booked_email : null,
+                    'booked_phone' => $request->status === 'booked' ? $request->booked_phone : null,
+                ];
+
+                // C. UPDATE OR CREATE (KUNCI PERBAIKAN)
+                // Jika tanggal ada -> Update. Jika tidak ada -> Create Baru.
+                GrandSchedule::updateOrCreate(
+                    ['date' => $dateStr], // Kunci pencarian
+                    $upsertData           // Data yang disimpan
+                );
+            }
+
+            DB::commit();
+            return redirect()->route('admin.grand-schedules.index')
+                ->with('success', 'Schedule updated successfully.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->with('error', 'Update Failed: ' . $e->getMessage());
+        }
+    }
+    // Helper kecil untuk inisialisasi array group
+    private function initGroup($schedule)
+    {
+        return [
+            'main_id' => $schedule->id, // ID representatif
+            'ids' => [$schedule->id],
+            'max_date' => $schedule->date->format('Y-m-d'), // Tanggal paling besar (Start date visual jika DESC)
+            'min_date' => $schedule->date->format('Y-m-d'), // Tanggal paling kecil
+            'status' => $schedule->status,
+            'day_type' => $schedule->day_type,
+            'price_total' => $schedule->price,
+            'booked_email' => $schedule->booked_email,
+            'booked_phone' => $schedule->booked_phone,
+            'notes' => $schedule->notes,
+            'day_count' => 1
+        ];
     }
 
     public function calendar()
@@ -352,25 +499,98 @@ class GrandScheduleController extends Controller
 
     public function printInvoice($id)
     {
-        // 1. Ambil data jadwal berdasarkan ID
-        $schedule = GrandSchedule::findOrFail($id);
+        // 1. Ambil data jadwal yang diklik (misal ID 4 / Tgl 15)
+        $currentSchedule = GrandSchedule::findOrFail($id);
 
-        // 2. Validasi Keamanan:
-        // Invoice hanya boleh dicetak jika statusnya 'booked' atau 'event'.
-        // Jika user mencoba akses URL manual untuk status 'available', tolak akses.
-        if (!in_array($schedule->status, ['booked', 'event'])) {
-            return redirect()->back()->with('error', 'Invoice tidak tersedia untuk jadwal yang belum dibooking.');
+        // 2. Validasi status
+        if (!in_array($currentSchedule->status, ['booked', 'event'])) {
+            return redirect()->back()->with('error', 'Invoice tidak tersedia.');
         }
 
-        // 3. Generate Nomor Invoice (Opsional / Custom Format)
-        // Contoh format: INV-TAHUNBULANTANGGAL-ID (misal: INV-20231025-0045)
-        $invoiceNumber = 'INV-' . $schedule->date->format('Ymd') . '-' . str_pad($schedule->id, 4, '0', STR_PAD_LEFT);
+        // 3. AMBIL SEMUA BOOKING MILIK TAMU INI
+        // Kita filter berdasarkan Email ATAU No HP agar spesifik
+        $query = GrandSchedule::where('status', 'booked')
+            ->orderBy('date', 'asc'); // Wajib urut ASC (14, 15, 16...)
 
-        // 4. Return ke View Invoice
+        if (!empty($currentSchedule->booked_email)) {
+            $query->where('booked_email', $currentSchedule->booked_email);
+        } elseif (!empty($currentSchedule->booked_phone)) {
+            $query->where('booked_phone', $currentSchedule->booked_phone);
+        }
+
+        $allBookings = $query->get();
+
+        // 4. LOGIKA "BLOCK BUILDING" (Membangun Blok Tanggal Berurutan)
+        $targetGroup = collect([]);
+        $currentGroup = collect([]);
+
+        foreach ($allBookings as $booking) {
+            // Jika grup kosong, isi item pertama
+            if ($currentGroup->isEmpty()) {
+                $currentGroup->push($booking);
+                continue;
+            }
+
+            $lastItem = $currentGroup->last();
+
+            // Gunakan startOfDay() untuk memastikan jam diabaikan
+            $lastDate = Carbon::parse($lastItem->date)->startOfDay();
+            $thisDate = Carbon::parse($booking->date)->startOfDay();
+
+            // LOGIKA KETAT: Cek apakah tanggal ini ADALAH BESOKNYA dari tanggal terakhir?
+            // (14 Jan + 1 Hari == 15 Jan) -> TRUE
+            if ($lastDate->copy()->addDay()->isSameDay($thisDate)) {
+                $currentGroup->push($booking);
+            } else {
+                // Jika tanggal putus (misal loncat dari 15 ke 20), cek apakah grup sebelumnya memuat ID target?
+                if ($currentGroup->contains('id', $currentSchedule->id)) {
+                    $targetGroup = $currentGroup;
+                    break;
+                }
+                // Reset grup baru
+                $currentGroup = collect([$booking]);
+            }
+        }
+
+        // Cek pengaman untuk grup terakhir (jika loop selesai tanpa break)
+        if ($targetGroup->isEmpty() && $currentGroup->contains('id', $currentSchedule->id)) {
+            $targetGroup = $currentGroup;
+        }
+
+        // Fallback jika gagal total (jarang terjadi)
+        if ($targetGroup->isEmpty()) {
+            $targetGroup = collect([$currentSchedule]);
+        }
+
+        // 5. KALKULASI FINAL UNTUK VIEW
+        $firstDate = Carbon::parse($targetGroup->first()->date); // Pasti 14 Jan
+        $lastDate = Carbon::parse($targetGroup->last()->date);   // Pasti 15 Jan
+
+        $checkIn = $firstDate;
+        $checkOut = $lastDate->copy()->addDay(); // 15 + 1 = 16 Jan
+
+        $duration = $targetGroup->count(); // 2 Item = 2 Malam
+        $totalPrice = $targetGroup->sum('price'); // Total harga semua tanggal
+
+        // Generate Invoice Number menggunakan ID item pertama dalam grup agar konsisten
+        $invoiceId = str_pad($targetGroup->first()->id, 4, '0', STR_PAD_LEFT);
+        $invoiceNumber = 'INV-' . $checkIn->format('Ymd') . '-' . $invoiceId;
+
+        // Hitung Balance
+        $amountPaid = 0;
+        $balanceDue = $totalPrice - $amountPaid;
+
         return view('admin.grand-schedules.invoice', [
-            'schedule' => $schedule,
+            'schedule' => $currentSchedule,
             'invoiceNumber' => $invoiceNumber,
-            'generatedDate' => now() // Tanggal cetak
+            'checkIn' => $checkIn,
+            'checkOut' => $checkOut,
+            'duration' => $duration,
+            'totalPrice' => $totalPrice,
+            'amountPaid' => $amountPaid,
+            'balanceDue' => $balanceDue,
+            'pax' => $currentSchedule->pax ?? 1,
+            'generatedDate' => now()
         ]);
     }
 }

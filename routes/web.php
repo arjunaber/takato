@@ -187,7 +187,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'owner'])->group(fun
         Route::get('gross-profit', [ReportController::class, 'grossProfitIndex'])->name('gross_profit.index');
         Route::get('gross-profit/export', [ReportController::class, 'exportGrossProfit'])->name('gross_profit.export'); // Untuk export
     });
-
+    Route::put('/grand-schedules/batch-update', [App\Http\Controllers\GrandScheduleController::class, 'batchUpdate'])
+        ->name('grand-schedules.batch-update');
     Route::get('/grand-schedules', [GrandScheduleController::class, 'index'])->name('grand-schedules.index');
     Route::get('/grand-schedules/dashboard', [GrandScheduleController::class, 'dashboard'])->name('grand-schedules.dashboard');
     Route::get('/grand-schedules/calendar', [GrandScheduleController::class, 'calendar'])->name('grand-schedules.calendar');

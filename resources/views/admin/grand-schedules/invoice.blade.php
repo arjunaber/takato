@@ -202,11 +202,14 @@
                     </thead>
                     <tbody>
                         <tr class="fw-bold bg-white">
-                            <td class="editable">{{ now()->format('d M, Y') }}</td>
+                            <td class="editable">{{ $generatedDate->format('d M, Y') }}</td>
+
+                            {{-- Due Date: H-1 dari Check In --}}
                             <td class="editable">
-                                {{ isset($schedule) ? \Carbon\Carbon::parse($schedule->date)->subDay()->format('d M, Y') : 'Feb 7, 2026' }}
+                                {{ $checkIn->copy()->subDay()->format('d M, Y') }}
                             </td>
-                            <td class="editable">Rp {{ number_format($balanceDue ?? 3250000, 0, ',', '.') }}</td>
+
+                            <td class="editable">Rp {{ number_format($balanceDue, 0, ',', '.') }}</td>
                         </tr>
                     </tbody>
                 </table>
@@ -242,36 +245,32 @@
                     </tr>
                 </thead>
                 <tbody id="sortableItems">
-                    @php
-                        // Contoh Data Dummy jika variabel tidak tersedia dari controller
-                        $checkIn = isset($schedule)
-                            ? \Carbon\Carbon::parse($schedule->date)
-                            : \Carbon\Carbon::parse('2026-02-07');
-                        $duration = $duration ?? 1; // Default 1 malam
-                        $checkOut = $checkIn->copy()->addDays($duration);
-                        $totalPrice = $totalPrice ?? ($schedule->price ?? 5500000);
-                        $pax = $pax ?? 1; // Default Pax
-                    @endphp
-
                     <tr>
                         <td class="text-center no-print"><i class="fas fa-grip-vertical drag-handle"></i></td>
                         <td>
-                            <div class="fw-bold editable">Villa Accommodation ({{ $duration }}
-                                Night{{ $duration > 1 ? 's' : '' }})</div>
+                            {{-- Deskripsi Durasi --}}
+                            <div class="fw-bold editable">
+                                Villa Accommodation ({{ $duration }} Night{{ $duration > 1 ? 's' : '' }})
+                            </div>
 
+                            {{-- Detail Tanggal (Menggunakan variabel dari Controller) --}}
                             <div class="small text-muted editable fst-italic mt-1">
                                 Check-in: {{ $checkIn->format('d F Y') }}<br>
                                 Check-out: {{ $checkOut->format('d F Y') }}
                             </div>
 
                             <div class="small text-muted editable fst-italic mt-1">
-                                Guests: {{ $pax }} Pax
+                                Guests: {{ $schedule->pax ?? 1 }} Pax
                             </div>
                         </td>
 
+                        {{-- Qty --}}
                         <td class="text-center editable">1</td>
 
+                        {{-- Rate (Total) --}}
                         <td class="text-end editable">Rp {{ number_format($totalPrice, 0, ',', '.') }}</td>
+
+                        {{-- Amount --}}
                         <td class="text-end fw-bold editable">Rp {{ number_format($totalPrice, 0, ',', '.') }}</td>
                     </tr>
                 </tbody>
