@@ -24,6 +24,7 @@ use App\Http\Controllers\Admin\StrukConfigController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\TableMonitoringController;
 use App\Http\Controllers\Online\OnlineOrderController;
+use App\Http\Controllers\AccountController;
 use App\Models\Table;
 
 
@@ -117,6 +118,24 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin_or_owner'])->
         Route::post('/confirm-payment/{order}', [PosController::class, 'confirmPayment'])->name('confirm_payment');
     });
 
+    Route::put('/grand-schedules/batch-update', [App\Http\Controllers\GrandScheduleController::class, 'batchUpdate'])
+        ->name('grand-schedules.batch-update');
+    Route::get('/grand-schedules', [GrandScheduleController::class, 'index'])->name('grand-schedules.index');
+
+    Route::get('/grand-schedules/calendar', [GrandScheduleController::class, 'calendar'])->name('grand-schedules.calendar');
+    Route::get('/grand-schedules/export', [App\Http\Controllers\GrandScheduleController::class, 'exportPdf'])->name('grand-schedules.export-pdf');
+
+    Route::get('/grand-schedules/data', [GrandScheduleController::class, 'getCalendarData'])->name('grand-schedules.calendar-data');
+
+    // 4. Create & Update
+    Route::post('/grand-schedules/store', [GrandScheduleController::class, 'store'])->name('grand-schedules.store');
+    Route::put('/grand-schedules/{grandSchedule}', [GrandScheduleController::class, 'update'])->name('grand-schedules.update');
+
+    // 5. Bulk Action
+    Route::post('/grand-schedules/bulk-store', [GrandScheduleController::class, 'bulkStore'])->name('grand-schedules.bulk-store');
+    Route::get('/grand-schedules/{id}/invoice', [GrandScheduleController::class, 'printInvoice'])
+        ->name('grand-schedules.invoice');
+
 
     // ========================================
     // ORDERS
@@ -162,6 +181,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'owner'])->group(fun
     Route::get('/pick', function () {
         return view('admin.pick');
     })->name('pick');
+    Route::resource('accounts', AccountController::class);
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::post('/ingredients/adjust-stock', [IngredientController::class, 'adjustStock'])->name('ingredients.adjust-stock');
@@ -187,23 +207,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'owner'])->group(fun
         Route::get('gross-profit', [ReportController::class, 'grossProfitIndex'])->name('gross_profit.index');
         Route::get('gross-profit/export', [ReportController::class, 'exportGrossProfit'])->name('gross_profit.export'); // Untuk export
     });
-    Route::put('/grand-schedules/batch-update', [App\Http\Controllers\GrandScheduleController::class, 'batchUpdate'])
-        ->name('grand-schedules.batch-update');
-    Route::get('/grand-schedules', [GrandScheduleController::class, 'index'])->name('grand-schedules.index');
+
     Route::get('/grand-schedules/dashboard', [GrandScheduleController::class, 'dashboard'])->name('grand-schedules.dashboard');
-    Route::get('/grand-schedules/calendar', [GrandScheduleController::class, 'calendar'])->name('grand-schedules.calendar');
-    Route::get('/grand-schedules/export', [App\Http\Controllers\GrandScheduleController::class, 'exportPdf'])->name('grand-schedules.export-pdf');
-
-    Route::get('/grand-schedules/data', [GrandScheduleController::class, 'getCalendarData'])->name('grand-schedules.calendar-data');
-
-    // 4. Create & Update
-    Route::post('/grand-schedules/store', [GrandScheduleController::class, 'store'])->name('grand-schedules.store');
-    Route::put('/grand-schedules/{grandSchedule}', [GrandScheduleController::class, 'update'])->name('grand-schedules.update');
-
-    // 5. Bulk Action
-    Route::post('/grand-schedules/bulk-store', [GrandScheduleController::class, 'bulkStore'])->name('grand-schedules.bulk-store');
-    Route::get('/grand-schedules/{id}/invoice', [GrandScheduleController::class, 'printInvoice'])
-        ->name('grand-schedules.invoice');
 });
 
 Route::prefix('online/order')->name('online.order.')->group(function () {

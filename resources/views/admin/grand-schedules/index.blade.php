@@ -431,12 +431,14 @@
 
     <div class="sidebar" id="sidebar">
         <ul class="sidebar-menu">
-            <li class="sidebar-item">
-                <a href="{{ route('admin.grand-schedules.dashboard') }}" class="sidebar-link">
-                    <span class="sidebar-icon"><i class="fas fa-tachometer-alt"></i></span>
-                    <span class="sidebar-text">Dashboard</span>
-                </a>
-            </li>
+            @if (auth()->check() && auth()->user()->role === 'owner')
+                <li class="sidebar-item">
+                    <a href="{{ route('admin.grand-schedules.dashboard') }}" class="sidebar-link">
+                        <span class="sidebar-icon"><i class="fas fa-tachometer-alt"></i></span>
+                        <span class="sidebar-text">Dashboard</span>
+                    </a>
+                </li>
+            @endif
             <li class="sidebar-item">
                 <a href="{{ route('admin.grand-schedules.index') }}" class="sidebar-link active">
                     <span class="sidebar-icon"><i class="fas fa-calendar-alt"></i></span>

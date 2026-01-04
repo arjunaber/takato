@@ -36,7 +36,7 @@ class LoginController extends Controller
                 return redirect()->intended(route('admin.pick'));
             } 
             elseif ($user->isAdmin()) {
-                return redirect()->intended(route('admin.pos.index'));
+                return redirect()->intended(route('admin.grand-schedules.index'));
             } else {
                 // Pengguna biasa
                 return redirect()->intended('/');
