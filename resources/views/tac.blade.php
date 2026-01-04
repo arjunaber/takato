@@ -120,7 +120,6 @@
             </h2>
 
             <div class="mb-16">
-                <h3 class="font-hatton font-bold text-lg mb-6 flex items-center gap-2 italic">🇮🇩 Bahasa Indonesia</h3>
                 <div class="font-marcellus text-base md:text-lg leading-relaxed space-y-6 text-justify">
                     <p>Dengan melakukan reservasi dan/atau menggunakan layanan Takato House, tamu dianggap telah
                         menyetujui syarat dan ketentuan yang berlaku.</p>
@@ -133,8 +132,7 @@
                 </div>
             </div>
 
-            <div class="pt-12 border-t border-black/5">
-                <h3 class="font-hatton font-bold text-lg mb-6 flex items-center gap-2 italic">🇬🇧 English Version</h3>
+            <div class="pt-12 border-t border-black">
                 <div class="font-marcellus text-base md:text-lg leading-relaxed space-y-6 text-justify">
                     <p>By making a reservation and/or using Takato House services, guests agree to these Terms &
                         Conditions.</p>

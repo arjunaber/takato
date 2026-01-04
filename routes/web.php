@@ -52,6 +52,10 @@ Route::get('/privacy-and-policy', function () {
     return view('privacypolicy');
 });
 
+Route::get('/feedback', function () {
+    return view('feedback');
+});
+
 Route::get('/booking', [GrandScheduleController::class, 'userView'])->name('booking');
 Route::get('/api/grand-schedules/calendar-data', [GrandScheduleController::class, 'getCalendarData'])->name('grand-schedules.calendar-data');
 Route::post('/api/grand-schedules/calculate-price', [GrandScheduleController::class, 'calculatePrice'])->name('grand-schedules.calculate-price');

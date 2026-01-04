@@ -131,7 +131,7 @@
                 </div>
             </div>
 
-            <div class="pt-8 border-t border-black/5">
+            <div class="pt-8 border-t border-black">
                 <div class="font-marcellus text-base md:text-lg leading-relaxed space-y-4 text-justify">
                     <p>Takato House is committed to protecting the privacy and security of our guests’ personal
                         information. Any data collected is used solely for booking purposes, service delivery, and
