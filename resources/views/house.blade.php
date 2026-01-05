@@ -161,6 +161,7 @@
                 resources: {
                     en: {
                         menu_house: "Facilities",
+                        menu_houses: "House",
                         menu_resto: "Catering",
                         menu_exp: "Experiences",
                         menu_partner: "Partnership",
@@ -205,6 +206,7 @@
                     },
                     id: {
                         menu_house: "Facilities",
+                        menu_houses: "House",
                         menu_resto: "Catering",
                         menu_exp: "Pengalaman",
                         menu_partner: "Kemitraan",
@@ -329,7 +331,9 @@
     @scroll.window="isScrolled = (window.pageYOffset > 50)" x-init="isScrolled = (window.pageYOffset > 50)">
 
     <div id="loading-screen" :class="!isLoading ? 'loader-hidden' : ''">
-        <div class="water-fill-text tracking-widest text-4xl md:text-7xl uppercase z-10" data-text="TAKATO">TAKATO</div>
+        <div class="flex flex-col items-center animate-pulse">
+            <img src="house-logo.png" alt="Takato Logo" class="w-[200px] md:w-[350px] drop-shadow-2xl opacity-90">
+        </div>
     </div>
 
     <div x-show="mobileMenuOpen"
@@ -343,7 +347,7 @@
         </button>
 
         <nav class="flex flex-col gap-8 md:gap-10 relative z-10 items-start text-left">
-            <a href="/house" @click="mobileMenuOpen = false" x-text="resources[lang].menu_house"
+            <a href="/house" @click="mobileMenuOpen = false" x-text="resources[lang].menu_houses"
                 class="font-cinzel-dec font-bold text-xl md:text-3xl text-white hover:text-[#dbc06e] transition-colors tracking-wider">
             </a>
             <a href="/restaurant" @click="mobileMenuOpen = false" x-text="resources[lang].menu_kitchen"
@@ -402,7 +406,7 @@
         </div>
 
         <div x-show="!isScrolled" class="w-full flex flex-col">
-            <div class="w-full h-1 md:h-1.5 bg-white opacity-90"></div>
+            <div class="w-full h-1 md:h-0.5 bg-white opacity-90"></div>
             <div class="w-full bg-transparent hidden md:block py-4">
                 <div class="max-w-[1920px] mx-auto w-full px-12 flex justify-center text-center">
                     <div class="flex justify-center gap-16 font-hatton text-white text-sm md:text-lg tracking-wider">
@@ -412,7 +416,7 @@
                     </div>
                 </div>
             </div>
-            <div class="w-full h-1 md:h-1.5 bg-white opacity-90 hidden md:block"></div>
+            <div class="w-full h-1 md:h-0.5 bg-white opacity-90 hidden md:block"></div>
         </div>
     </header>
 
@@ -495,7 +499,7 @@
                 <div
                     class="col-span-1 md:col-span-2 p-6 md:p-24 md:border-r border-black/15 flex flex-col justify-between">
                     <div>
-                        <h2 class="font-cinzel-dec text-3xl md:text-6xl text-black leading-tight mb-4"
+                        <h2 class="font-cinzel-dec text-3xl md:text-5xl text-black leading-tight mb-4"
                             x-html="resources[lang].fac_title"></h2>
                     </div>
                     <figure class="mt-0">
@@ -568,7 +572,7 @@
 
         <section id="experiences" class="py-16 md:py-20 bg-house-bg px-5 border-t border-black/10">
             <div class="max-w-[1600px] mx-auto flex flex-col items-center">
-                <h2 class="font-cinzel-dec text-3xl md:text-6xl text-black mb-8 md:mb-12 text-center"
+                <h2 class="font-cinzel-dec text-3xl md:text-5xl text-black mb-8 md:mb-12 text-center"
                     x-text="resources[lang].exp_title"></h2>
 
                 <div class="flex flex-col md:flex-row flex-wrap justify-center gap-10 md:gap-6 w-full">
@@ -634,9 +638,9 @@
                 </div>
 
                 <div class="w-full md:w-1/2 md:pl-24 text-center md:text-left">
-                    <h2 class="font-cinzel-dec text-3xl md:text-5xl text-black mb-6 leading-tight"
+                    <h2 class="font-cinzel-dec text-3xl md:text-4xl text-black mb-6 leading-tight"
                         x-text="resources[lang].cat_title"></h2>
-                    <p class="font-marcellus text-black text-sm md:text-xl leading-relaxed max-w-xl mx-auto md:mx-0"
+                    <p class="font-marcellus text-black text-sm md:text-l leading-relaxed max-w-xl mx-auto md:mx-0"
                         x-text="resources[lang].cat_desc"></p>
                     <div class="mt-8">
                         <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20menanyakan%20informasi%20lebih%20lanjut%20mengenai%20layanan%20Takato%20Catering%20Services.%20Apakah%20saya%20bisa%20mendapatkan%20detail%20menu%20dan%20penawaran%20harga%20untuk%20acara%20saya?%20Terima%20kasih."
