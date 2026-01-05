@@ -240,12 +240,6 @@
     <div class="sidebar" id="sidebar">
         <ul class="list-unstyled p-2">
             <li class="mb-1">
-                <a href="{{ route('admin.grand-schedules.index') }}" class="sidebar-link">
-                    <span class="sidebar-icon"><i class="fas fa-calendar-alt"></i></span>
-                    <span>Schedules</span>
-                </a>
-            </li>
-            <li class="mb-1">
                 <a href="{{ route('admin.accounts.index') }}" class="sidebar-link active">
                     <span class="sidebar-icon"><i class="fas fa-users-cog"></i></span>
                     <span>Manage Accounts</span>
