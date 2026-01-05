@@ -119,6 +119,23 @@
             background-color: #e0e0e0;
         }
 
+        /* --- TOMBOL DELETE (BARU) --- */
+        .btn-delete-row {
+            display: none;
+            cursor: pointer;
+            color: #dc3545;
+            transition: 0.2s;
+        }
+
+        .btn-delete-row:hover {
+            color: #a71d2a;
+        }
+
+        /* Hanya muncul saat mode edit */
+        .editing-mode .btn-delete-row {
+            display: inline-block;
+        }
+
         /* --- PRINT SETTINGS --- */
         @media print {
             @page {
@@ -144,6 +161,11 @@
                 display: none !important;
             }
 
+            .btn-delete-row {
+                display: none !important;
+            }
+
+            /* Sembunyikan tombol hapus saat print */
             .table thead th {
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
@@ -158,7 +180,7 @@
         <div class="d-flex justify-content-between align-items-center">
             <div>
                 <span class="badge bg-secondary" id="modeStatus">View Mode</span>
-                <small class="text-muted ms-2">Klik tombol edit untuk mengubah teks.</small>
+                <small class="text-muted ms-2">Klik tombol edit untuk mengubah / menghapus item.</small>
             </div>
             <div class="d-flex gap-2">
                 <button onclick="toggleEditMode()" id="btnEdit" class="btn btn-outline-dark btn-sm">
@@ -183,7 +205,7 @@
                     <strong class="font-cinzel fs-5">TAKATO House</strong><br>
                     Jl. Babakan Palasari No.1 Cijeruk,<br>
                     Kab. Bogor, Jawa Barat<br>
-                    08111198803
+                    0813-1214-035
                 </div>
             </div>
             <div class="col-5 text-end">
@@ -203,12 +225,7 @@
                     <tbody>
                         <tr class="fw-bold bg-white">
                             <td class="editable">{{ $generatedDate->format('d M, Y') }}</td>
-
-                            {{-- Due Date: H-1 dari Check In --}}
-                            <td class="editable">
-                                {{ $checkIn->copy()->subDay()->format('d M, Y') }}
-                            </td>
-
+                            <td class="editable">{{ $checkIn->copy()->subDay()->format('d M, Y') }}</td>
                             <td class="editable">Rp {{ number_format($balanceDue, 0, ',', '.') }}</td>
                         </tr>
                     </tbody>
@@ -220,16 +237,11 @@
             <div class="col-12">
                 <h6 class="font-cinzel fw-bold text-uppercase border-bottom border-dark pb-1 d-inline-block mb-2">Bill
                     To:</h6>
-
                 <div class="fs-5 fw-bold editable">{{ $schedule->guest_name ?? 'Guest Name' }}</div>
-
-                <div class="editable">
-                    <i class="fas fa-phone fa-xs me-1"></i> {{ $schedule->booked_phone ?? '08xxxxxxxxxx' }}
-                </div>
-
-                <div class="editable">
-                    <i class="fas fa-envelope fa-xs me-1"></i> {{ $schedule->booked_email ?? 'guest@example.com' }}
-                </div>
+                <div class="editable"><i class="fas fa-phone fa-xs me-1"></i>
+                    {{ $schedule->booked_phone ?? '08xxxxxxxxxx' }}</div>
+                <div class="editable"><i class="fas fa-envelope fa-xs me-1"></i>
+                    {{ $schedule->booked_email ?? 'guest@example.com' }}</div>
             </div>
         </div>
 
@@ -238,40 +250,38 @@
                 <thead>
                     <tr>
                         <th style="width: 5%;" class="no-print"></th>
-                        <th style="width: 50%;">Item Description</th>
+                        <th style="width: 45%;">Item Description</th>
                         <th style="width: 15%;" class="text-center">Qty</th>
                         <th style="width: 20%;" class="text-end">Rate</th>
                         <th style="width: 20%;" class="text-end">Amount</th>
+                        <th style="width: 5%;" class="no-print"></th>
                     </tr>
                 </thead>
                 <tbody id="sortableItems">
                     <tr>
                         <td class="text-center no-print"><i class="fas fa-grip-vertical drag-handle"></i></td>
                         <td>
-                            {{-- Deskripsi Durasi --}}
                             <div class="fw-bold editable">
                                 Villa Accommodation ({{ $duration }} Night{{ $duration > 1 ? 's' : '' }})
                             </div>
-
-                            {{-- Detail Tanggal (Menggunakan variabel dari Controller) --}}
                             <div class="small text-muted editable fst-italic mt-1">
                                 Check-in: {{ $checkIn->format('d F Y') }}<br>
                                 Check-out: {{ $checkOut->format('d F Y') }}
                             </div>
-
                             <div class="small text-muted editable fst-italic mt-1">
                                 Guests: {{ $schedule->pax ?? 1 }} Pax
                             </div>
                         </td>
-
-                        {{-- Qty --}}
                         <td class="text-center editable">1</td>
-
-                        {{-- Rate (Total) --}}
                         <td class="text-end editable">Rp {{ number_format($totalPrice, 0, ',', '.') }}</td>
-
-                        {{-- Amount --}}
                         <td class="text-end fw-bold editable">Rp {{ number_format($totalPrice, 0, ',', '.') }}</td>
+
+                        <td class="text-center no-print align-middle">
+                            <button onclick="deleteRow(this)" class="btn btn-link btn-sm btn-delete-row p-0 border-0"
+                                title="Hapus Item">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </td>
                     </tr>
                 </tbody>
             </table>
@@ -285,11 +295,8 @@
             <div class="col-7 pe-5">
                 <div class="mb-3">
                     <h6 class="font-cinzel fw-bold mb-2">Notes:</h6>
-                    <p class="small fst-italic editable mb-3">
-                        {{ $schedule->notes ?? 'DP Sudah dibayarkan' }}
-                    </p>
+                    <p class="small fst-italic editable mb-3">{{ $schedule->notes ?? 'DP Sudah dibayarkan' }}</p>
                 </div>
-
                 <div>
                     <h6 class="font-cinzel fw-bold mb-2">Terms & Conditions:</h6>
                     <ul class="small ps-3 text-muted editable-area" style="line-height: 1.5;">
@@ -300,7 +307,6 @@
                         <li class="editable">Check-in time: 14:00 | Check-out time: 12:00</li>
                     </ul>
                 </div>
-
                 <div class="mt-4 p-2 border border-dark bg-white">
                     <p class="small mb-0 text-center fw-bold editable">
                         Pembayaran Transfer:<br>
@@ -338,7 +344,6 @@
     </div>
 
     <script>
-        // --- SCRIPT SAMA SEPERTI SEBELUMNYA ---
         const tbody = document.getElementById('sortableItems');
         let sortable = new Sortable(tbody, {
             animation: 150,
@@ -356,6 +361,7 @@
             const isEditing = invoiceArea.classList.contains('editing-mode');
 
             if (isEditing) {
+                // MATIKAN EDIT MODE
                 invoiceArea.classList.remove('editing-mode');
                 btn.innerHTML = '<i class="fas fa-pen me-2"></i> Edit Invoice';
                 btn.classList.remove('btn-success');
@@ -367,6 +373,7 @@
                 sortable.option("disabled", true);
                 editables.forEach(el => el.contentEditable = "false");
             } else {
+                // NYALAKAN EDIT MODE
                 invoiceArea.classList.add('editing-mode');
                 btn.innerHTML = '<i class="fas fa-check me-2"></i> Finish Editing';
                 btn.classList.remove('btn-outline-dark');
@@ -380,17 +387,34 @@
             }
         }
 
+        // --- FUNGSI ADD ROW (DIPERBARUI) ---
         function addRow() {
             const row = `
                 <tr>
                     <td class="text-center no-print"><i class="fas fa-grip-vertical drag-handle"></i></td>
-                    <td><div class="fw-bold editable" contenteditable="true">Extra Item</div><div class="small text-muted editable fst-italic" contenteditable="true">Description</div></td>
+                    <td>
+                        <div class="fw-bold editable" contenteditable="true">Extra Item</div>
+                        <div class="small text-muted editable fst-italic" contenteditable="true">Description</div>
+                    </td>
                     <td class="text-center editable" contenteditable="true">1</td>
                     <td class="text-end editable" contenteditable="true">Rp 0</td>
                     <td class="text-end fw-bold editable" contenteditable="true">Rp 0</td>
+                    <td class="text-center no-print align-middle">
+                        <button onclick="deleteRow(this)" class="btn btn-link btn-sm btn-delete-row p-0 border-0" title="Hapus Item">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </td>
                 </tr>
             `;
             tbody.insertAdjacentHTML('beforeend', row);
+        }
+
+        // --- FUNGSI DELETE ROW (BARU) ---
+        function deleteRow(btn) {
+            if (confirm('Apakah Anda yakin ingin menghapus baris item ini?')) {
+                const row = btn.closest('tr');
+                row.remove();
+            }
         }
     </script>
 </body>
