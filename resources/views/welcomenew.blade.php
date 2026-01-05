@@ -595,6 +595,9 @@
                                     class="font-bold text-white hover:text-[#dbc06e] transition-colors whitespace-nowrap">
                                 </a>
                             </li>
+                            <li class="flex flex-col items-center md:items-start gap-2">
+                                <a href="/feedback" class="hover:text-[#cb6843] font-bold">Feedback & Suggestions</a>
+                            </li>
                         </ul>
                     </div>
                 </div>

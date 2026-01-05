@@ -212,11 +212,8 @@
                     class="flex flex-col md:flex-row gap-4 md:gap-8 font-marcellus text-[#f5f5dc]/80 items-center md:items-start">
                     <li><a href="/privacy-and-policy" class="hover:text-[#cb6843]">Privacy Policy</a></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#cb6843]">Terms and Conditions</a></li>
-
                     <li class="flex flex-col items-center md:items-start gap-2">
                         <a href="/feedback" class="hover:text-[#cb6843] font-bold">Feedback & Suggestions</a>
-                        <img src="feedback.png" alt="Feedback"
-                            class="w-20 h-auto opacity-80 hover:opacity-100 transition-opacity">
                     </li>
                 </ul>
                 <p class="font-marcellus text-[#f5f5dc]/40 text-xs mt-8">© 2025 Takato House. All Rights Reserved.</p>
