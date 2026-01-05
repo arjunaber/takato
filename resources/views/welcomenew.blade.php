@@ -502,7 +502,7 @@
                 this.status = 'loading';
                 const formData = new FormData(e.target);
         
-                fetch('https://script.google.com/macros/s/AKfycbxLybHLFH1aNtVkd4IILuxGyid-UlziMNTg99FZjy5L56isjeOFrULL6rScIlZklxKK/exec', { // TEMPEL URL DI SINI
+                fetch('https://script.google.com/macros/s/AKfycbz8tpAIgyUBvp_xNwfvH2icGMQAIn722gOk03HdU-UdySpKST1pSk9nBXhqFipKw2_I/exec', { // TEMPEL URL DI SINI
                         method: 'POST',
                         mode: 'no-cors',
                         body: formData

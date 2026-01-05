@@ -121,7 +121,7 @@
                 const formData = new FormData(e.target);
         
                 // Pastikan URL Google Script Anda benar di sini
-                fetch('https://script.google.com/macros/s/AKfycbxLybHLFH1aNtVkd4IILuxGyid-UlziMNTg99FZjy5L56isjeOFrULL6rScIlZklxKK/exec', {
+                fetch('https://script.google.com/macros/s/AKfycbz8tpAIgyUBvp_xNwfvH2icGMQAIn722gOk03HdU-UdySpKST1pSk9nBXhqFipKw2_I/exec', {
                         method: 'POST',
                         mode: 'no-cors',
                         body: formData
