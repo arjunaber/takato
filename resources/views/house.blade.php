@@ -18,6 +18,7 @@
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 
+    <script src="https://unpkg.com/@alpinejs/intersect@3.x.x/dist/cdn.min.js" defer></script>
     <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
 
     <script>
@@ -51,9 +52,8 @@
             --takato-gold: #dbc06e;
         }
 
-        /* --- NEW: TEXT GRADIENT ANIMATION --- */
+        /* --- TEXT GRADIENT ANIMATION --- */
         .text-gradient-animate {
-            /* Kombinasi warna Coklat Tua, Emas, Hitam, dan Emas lagi untuk efek kilau */
             background: linear-gradient(to right,
                     #4e3726 0%,
                     #C5A059 20%,
@@ -63,7 +63,6 @@
                     #000000 100%);
             background-size: 200% auto;
             color: #4e3726;
-            /* Fallback color */
             background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -76,14 +75,34 @@
             }
         }
 
-        /* --- UTILITIES --- */
-        body,
+        /* --- MOTION ANIMATION CSS --- */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+            will-change: opacity, transform;
+        }
+
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- SCROLL & LAYOUT FIXES (Mencegah Double Scroll) --- */
         html {
+            height: auto;
+            min-height: 100%;
+            /* Pastikan HTML tidak membatasi tinggi */
+        }
+
+        body {
             margin: 0;
             padding: 0;
             background-color: #f8f9f0;
             overflow-x: hidden;
-            /* Mencegah horizontal scroll di HP */
+            /* Hanya sembunyikan scroll horizontal */
+            width: 100%;
+            min-height: 100vh;
         }
 
         .no-scrollbar::-webkit-scrollbar {
@@ -144,7 +163,7 @@
                 mobileMenuOpen: false,
                 isScrolled: false,
                 isLoading: true,
-                lang: 'en', // DEFAULT LANGUAGE: ENGLISH
+                lang: 'en',
 
                 resources: {
                     en: {
@@ -173,8 +192,6 @@
                         fac_item4_d: "From. a spacious villa with. many. rooms available, to a huge outdoor space included parkir area",
                         fac_item5_t: "Nature",
                         fac_item5_d: "Sounds. of birds chirping, leaves rustling. and gentle gentle breeze. with green scenery for. your relaxing stay",
-
-                        // --- UPDATED TEXT START ---
                         exp_title: "Curated Experiences",
                         exp_wed: "Weddings",
                         exp_wed_d: "Exchange vows amidst the lush greenery of Bogor, where nature’s serenity meets architectural elegance. Our dedicated team ensures every detail—from floral arrangements to exquisite catering—reflects your unique love story, creating a celebration that is as seamless as it is unforgettable.",
@@ -182,8 +199,6 @@
                         exp_gath_d: "Reconnect with loved ones in our private sanctuaries designed for warmth and togetherness. Whether it’s a family reunion or a casual get-together, enjoy the perfect blend of privacy and open spaces. Let the laughter flow over gourmet meals and serene views, making every moment spent together a cherished memory.",
                         exp_retreat: "Company Retreat",
                         exp_retreat_d: "Escape the office routine and immerse your team in an environment that sparks innovation and renewal. With state-of-the-art facilities surrounded by calming nature, Takato House offers the ideal balance of productivity and relaxation. Strengthen bonds through curated activities and return with a refreshed perspective.",
-                        // --- UPDATED TEXT END ---
-
                         cat_title: "Takato Catering Services",
                         cat_desc: "Ensure your event is perfect with our in-house catering, offering bespoke menus from authentic Nusantara cuisine to international delights. Available for all events held at Takato House.",
                         cat_btn: "Enquire Now",
@@ -193,9 +208,9 @@
                         footer_contact: 'Contact Us',
                     },
                     id: {
-                        menu_house: "Facilities",
+                        menu_house: "Fasilitas",
                         menu_houses: "House",
-                        menu_resto: "Catering",
+                        menu_resto: "Katering",
                         menu_exp: "Pengalaman",
                         menu_partner: "Kemitraan",
                         menu_book: "Cek Ketersediaan",
@@ -218,8 +233,6 @@
                         fac_item4_d: "Mulai dari bangunan villa yang lapang dengan banyak pilihan kamar, hingga area luar ruangan yang sangat luas termasuk area parkir.",
                         fac_item5_t: "Alam",
                         fac_item5_d: "Suara kicauan burung, gemerisik dedaunan, dan hembusan angin sepoi-sepoi dengan pemandangan hijau untuk pengalaman menginap yang santai.",
-
-                        // --- UPDATED TEXT START ---
                         exp_title: "Pengalaman Terkurasi",
                         exp_wed: "Pernikahan",
                         exp_wed_d: "Ucapkan janji suci di tengah rimbunnya alam Bogor, di mana ketenangan alam berpadu dengan keanggunan arsitektur. Tim kami memastikan setiap detail—mulai dari dekorasi bunga hingga katering istimewa—mencerminkan kisah cinta Anda yang unik, menciptakan perayaan yang semulus kenangan yang tak terlupakan.",
@@ -227,8 +240,6 @@
                         exp_gath_d: "Terhubung kembali dengan orang-orang terkasih di ruang pribadi kami yang dirancang untuk kehangatan dan kebersamaan. Baik itu reuni keluarga atau pertemuan santai, nikmati perpaduan sempurna antara privasi dan ruang terbuka. Biarkan tawa mengalir di atas hidangan gourmet dan pemandangan tenang, menjadikan setiap momen bersama kenangan yang berharga.",
                         exp_retreat: "Retreat Perusahaan",
                         exp_retreat_d: "Lepaskan diri dari rutinitas kantor dan bawa tim Anda ke lingkungan yang memicu inovasi dan pembaruan. Dengan fasilitas canggih yang dikelilingi oleh alam yang menenangkan, Takato House menawarkan keseimbangan ideal antara produktivitas dan relaksasi. Perkuat ikatan melalui aktivitas terkurasi dan kembali dengan perspektif yang lebih segar.",
-                        // --- UPDATED TEXT END ---
-
                         cat_title: "Layanan Katering Takato",
                         cat_desc: "Pastikan acara Anda sempurna dengan katering in-house kami, menawarkan menu khusus dari masakan Nusantara otentik hingga hidangan internasional. Tersedia untuk semua acara yang diadakan di Takato House.",
                         cat_btn: "Tanya Sekarang",
@@ -250,7 +261,6 @@
                 isDragging: false,
 
                 init() {
-                    // Check initial scroll position to fix navbar transparency bug on reload
                     this.isScrolled = (window.pageYOffset > 50);
 
                     this.virtualSlides = [this.slides[this.slides.length - 1], ...this.slides, this
@@ -259,7 +269,7 @@
                     this.startSlideshow();
                     setTimeout(() => {
                         this.isLoading = false;
-                    }, 2500); // Sedikit dipercepat untuk UX
+                    }, 2500);
                 },
 
                 startSlideshow() {
@@ -433,7 +443,10 @@
         </section>
 
         <section
-            class="pt-10 pb-16 md:pt-16 md:pb-32 bg-house-bg px-5 md:px-12 flex flex-col items-center text-center">
+            class="pt-10 pb-16 md:pt-16 md:pb-32 bg-house-bg px-5 md:px-12 flex flex-col items-center text-center animate-on-scroll"
+            x-intersect:enter="$el.classList.add('is-visible')"
+            x-intersect:leave="$el.classList.remove('is-visible')">
+
             <h3 class="font-cinzel-dec font-bold text-base md:text-2xl text-black mb-2 tracking-wide"
                 x-text="resources[lang].intro_subtitle"></h3>
 
@@ -486,8 +499,9 @@
         <section id="facilities" class="bg-house-bg border-t border-black/10">
             <div class="max-w-[1920px] mx-auto grid grid-cols-1 md:grid-cols-4">
 
-                <div
-                    class="col-span-1 md:col-span-2 p-6 md:p-24 md:border-r border-black/15 flex flex-col justify-between">
+                <div class="col-span-1 md:col-span-2 p-6 md:p-24 md:border-r border-black/15 flex flex-col justify-between animate-on-scroll"
+                    x-intersect:enter="$el.classList.add('is-visible')"
+                    x-intersect:leave="$el.classList.remove('is-visible')">
                     <div>
                         <h2 class="font-cinzel-dec text-3xl md:text-5xl leading-tight mb-4 text-gradient-animate pb-1"
                             x-html="resources[lang].fac_title"></h2>
@@ -515,8 +529,9 @@
                     </figure>
                 </div>
 
-                <div
-                    class="col-span-1 md:col-span-1 p-6 md:p-16 border-t md:border-t-0 md:border-r border-black/15 flex flex-col justify-center gap-10">
+                <div class="col-span-1 md:col-span-1 p-6 md:p-16 border-t md:border-t-0 md:border-r border-black/15 flex flex-col justify-center gap-10 animate-on-scroll"
+                    style="transition-delay: 150ms;" x-intersect:enter="$el.classList.add('is-visible')"
+                    x-intersect:leave="$el.classList.remove('is-visible')">
                     <article>
                         <h4 class="font-hatton font-normal text-xl md:text-2xl text-[#3d3100] mb-2"
                             x-text="resources[lang].fac_item1_t"></h4>
@@ -533,8 +548,9 @@
                     </article>
                 </div>
 
-                <div
-                    class="col-span-1 md:col-span-1 p-6 md:p-16 border-t md:border-t-0 flex flex-col justify-center gap-10">
+                <div class="col-span-1 md:col-span-1 p-6 md:p-16 border-t md:border-t-0 flex flex-col justify-center gap-10 animate-on-scroll"
+                    style="transition-delay: 300ms;" x-intersect:enter="$el.classList.add('is-visible')"
+                    x-intersect:leave="$el.classList.remove('is-visible')">
                     <article>
                         <h4 class="font-hatton font-normal text-xl md:text-2xl text-[#3d3100] mb-2"
                             x-text="resources[lang].fac_item5_t"></h4>
@@ -562,10 +578,13 @@
 
         <section id="experiences" class="py-16 md:py-20 bg-house-bg px-5 border-t border-black/10">
             <div class="max-w-[1600px] mx-auto flex flex-col items-center">
-                <h2 class="font-cinzel-dec text-3xl md:text-5xl mb-8 md:mb-12 text-center text-gradient-animate pb-2"
-                    x-text="resources[lang].exp_title"></h2>
+                <h2 class="font-cinzel-dec text-3xl md:text-5xl mb-8 md:mb-12 text-center text-gradient-animate pb-2 animate-on-scroll"
+                    x-intersect:enter="$el.classList.add('is-visible')"
+                    x-intersect:leave="$el.classList.remove('is-visible')" x-text="resources[lang].exp_title"></h2>
 
-                <div class="flex flex-col md:flex-row flex-wrap justify-center gap-10 md:gap-6 w-full">
+                <div class="flex flex-col md:flex-row flex-wrap justify-center gap-10 md:gap-6 w-full animate-on-scroll"
+                    x-intersect:enter="$el.classList.add('is-visible')"
+                    x-intersect:leave="$el.classList.remove('is-visible')">
 
                     <div class="flex flex-col items-start text-left group w-full md:w-[400px] lg:w-[473px]">
                         <div class="w-full aspect-square overflow-hidden mb-3 relative rounded-sm">
@@ -615,7 +634,9 @@
         <section id="catering" class="py-16 md:py-32 bg-house-bg border-t border-black/10 overflow-hidden">
             <div class="max-w-[1920px] mx-auto px-5 md:px-12 flex flex-col md:flex-row items-center md:items-start">
 
-                <div class="w-full md:w-1/2 relative h-[350px] md:h-[600px] mb-10 md:mb-0">
+                <div class="w-full md:w-1/2 relative h-[350px] md:h-[600px] mb-10 md:mb-0 animate-on-scroll"
+                    x-intersect:enter="$el.classList.add('is-visible')"
+                    x-intersect:leave="$el.classList.remove('is-visible')">
                     <div class="absolute top-0 left-0 w-3/4 h-3/4 overflow-hidden z-0 rounded-sm">
                         <img src="https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=800&auto=format&fit=crop"
                             class="w-full h-full object-cover opacity-90">
@@ -627,7 +648,9 @@
                     </div>
                 </div>
 
-                <div class="w-full md:w-1/2 md:pl-24 text-center md:text-left">
+                <div class="w-full md:w-1/2 md:pl-24 text-center md:text-left animate-on-scroll"
+                    style="transition-delay: 200ms;" x-intersect:enter="$el.classList.add('is-visible')"
+                    x-intersect:leave="$el.classList.remove('is-visible')">
                     <h2 class="font-cinzel-dec text-3xl md:text-4xl mb-6 leading-tight text-gradient-animate pb-1"
                         x-text="resources[lang].cat_title"></h2>
 
@@ -644,7 +667,10 @@
             </div>
         </section>
 
-        <footer class="footer-section bg-house-nav text-white py-12 md:py-16 border-t-8 border-house-bg">
+        <footer
+            class="footer-section bg-house-nav text-white py-12 md:py-16 border-t-8 border-house-bg animate-on-scroll"
+            x-intersect:enter="$el.classList.add('is-visible')"
+            x-intersect:leave="$el.classList.remove('is-visible')">
             <div
                 class="max-w-[1920px] w-full mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-5 gap-10 md:gap-12 text-sm text-center md:text-left">
 
