@@ -605,11 +605,6 @@
                                     Terms and Conditions
                                 </a>
                             </li>
-                            <li class="flex flex-col items-center md:items-start gap-2">
-                                <a href="/feedback" class="hover:text-[#cb6843] font-bold">Feedback & Suggestions</a>
-                                <img src="feedback.png" alt="Feedback"
-                                    class="w-20 h-auto opacity-80 hover:opacity-100 transition-opacity">
-                            </li>
                         </ul>
                     </div>
                 </div>

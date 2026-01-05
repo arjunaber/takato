@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cinzel+Decorative:wght@400;700;900&family=Libre+Baskerville:wght@400;700&family=Marcellus&family=DM+Serif+Display:ital@0;1&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Cinzel+Decorative:wght@400;700;900&family=Libre+Baskerville:wght@400;700&family=Marcellus&family=DM+Serif+Display:ital@0;1&display=swap"
         rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
@@ -49,6 +49,31 @@
             --takato-beige: #f5f5dc;
             --takato-light: #f8f9f0;
             --takato-gold: #dbc06e;
+        }
+
+        /* --- NEW: TEXT GRADIENT ANIMATION --- */
+        .text-gradient-animate {
+            /* Kombinasi warna Coklat Tua, Emas, Hitam, dan Emas lagi untuk efek kilau */
+            background: linear-gradient(to right,
+                    #4e3726 0%,
+                    #C5A059 20%,
+                    #6b4c35 40%,
+                    #C5A059 60%,
+                    #4e3726 80%,
+                    #000000 100%);
+            background-size: 200% auto;
+            color: #4e3726;
+            /* Fallback color */
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientMove 4s linear infinite;
+        }
+
+        @keyframes gradientMove {
+            to {
+                background-position: 200% center;
+            }
         }
 
         /* --- UTILITIES --- */
@@ -110,43 +135,6 @@
         .loader-hidden {
             opacity: 0 !important;
             visibility: hidden !important;
-        }
-
-        .water-fill-text {
-            font-family: 'Libre Baskerville', serif;
-            font-weight: 700;
-            position: relative;
-            color: rgba(245, 245, 220, 0.1);
-            -webkit-text-stroke: 0px;
-        }
-
-        .water-fill-text::after {
-            content: attr(data-text);
-            position: absolute;
-            top: 0;
-            left: 0;
-            height: 0%;
-            width: 100%;
-            overflow: hidden;
-            color: #f5f5dc;
-            animation: fill-up 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-        }
-
-        @keyframes fill-up {
-            0% {
-                height: 0%;
-            }
-
-            100% {
-                height: 100%;
-            }
-        }
-
-        /* --- SIDEBAR ASSETS --- */
-        .scattered-leaf {
-            position: absolute;
-            pointer-events: none;
-            mix-blend-mode: overlay;
         }
     </style>
 
@@ -448,8 +436,10 @@
             class="pt-10 pb-16 md:pt-16 md:pb-32 bg-house-bg px-5 md:px-12 flex flex-col items-center text-center">
             <h3 class="font-cinzel-dec font-bold text-base md:text-2xl text-black mb-2 tracking-wide"
                 x-text="resources[lang].intro_subtitle"></h3>
-            <h2 class="font-cinzel-dec font-normal text-3xl md:text-7xl text-black mb-6 md:mb-6"
+
+            <h2 class="font-cinzel-dec text-3xl md:text-7xl mb-6 md:mb-6 text-gradient-animate pb-2"
                 x-text="resources[lang].intro_title"></h2>
+
             <p class="font-marcellus text-[#737373] text-sm md:text-lg max-w-2xl leading-relaxed mb-4 text-center mx-auto"
                 x-text="resources[lang].intro_desc"></p>
             <div class="w-full max-w-2xl h-[2px] bg-[#dcdcdc] mb-8 md:mb-12 mx-auto"></div>
@@ -499,7 +489,7 @@
                 <div
                     class="col-span-1 md:col-span-2 p-6 md:p-24 md:border-r border-black/15 flex flex-col justify-between">
                     <div>
-                        <h2 class="font-cinzel-dec text-3xl md:text-5xl text-black leading-tight mb-4"
+                        <h2 class="font-cinzel-dec text-3xl md:text-5xl leading-tight mb-4 text-gradient-animate pb-1"
                             x-html="resources[lang].fac_title"></h2>
                     </div>
                     <figure class="mt-0">
@@ -572,7 +562,7 @@
 
         <section id="experiences" class="py-16 md:py-20 bg-house-bg px-5 border-t border-black/10">
             <div class="max-w-[1600px] mx-auto flex flex-col items-center">
-                <h2 class="font-cinzel-dec text-3xl md:text-5xl text-black mb-8 md:mb-12 text-center"
+                <h2 class="font-cinzel-dec text-3xl md:text-5xl mb-8 md:mb-12 text-center text-gradient-animate pb-2"
                     x-text="resources[lang].exp_title"></h2>
 
                 <div class="flex flex-col md:flex-row flex-wrap justify-center gap-10 md:gap-6 w-full">
@@ -638,8 +628,9 @@
                 </div>
 
                 <div class="w-full md:w-1/2 md:pl-24 text-center md:text-left">
-                    <h2 class="font-cinzel-dec text-3xl md:text-4xl text-black mb-6 leading-tight"
+                    <h2 class="font-cinzel-dec text-3xl md:text-4xl mb-6 leading-tight text-gradient-animate pb-1"
                         x-text="resources[lang].cat_title"></h2>
+
                     <p class="font-marcellus text-black text-sm md:text-l leading-relaxed max-w-xl mx-auto md:mx-0"
                         x-text="resources[lang].cat_desc"></p>
                     <div class="mt-8">
@@ -681,11 +672,6 @@
                                     class="hover:text-[#C5A059] transition-colors whitespace-nowrap"
                                     x-text="resources[lang].footer_terms">
                                 </a>
-                            </li>
-                            <li class="flex flex-col items-center md:items-start gap-2">
-                                <a href="/feedback" class="hover:text-[#cb6843] font-bold">Feedback & Suggestions</a>
-                                <img src="feedback.png" alt="Feedback"
-                                    class="w-20 h-auto opacity-80 hover:opacity-100 transition-opacity">
                             </li>
                         </ul>
                     </div>
