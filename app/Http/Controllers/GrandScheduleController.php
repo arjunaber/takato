@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Storage;
 
 class GrandScheduleController extends Controller
 {
@@ -30,6 +31,7 @@ class GrandScheduleController extends Controller
             $isStatusSame = $currentGroup['status'] === $schedule->status;
             $isContactSame = ($schedule->booked_email === $currentGroup['booked_email']) &&
                 ($schedule->booked_phone === $currentGroup['booked_phone']);
+            $isPaymentSame = $currentGroup['payment_status'] === $schedule->payment_status;
 
             $lastDateInGroup = Carbon::parse($currentGroup['min_date']);
             $currentDate = Carbon::parse($schedule->date);
@@ -92,6 +94,7 @@ class GrandScheduleController extends Controller
             'rawSchedules' => $paginatedItems, // Biar kompatibel sama view lama
             'dayTypes' => $dayTypes,
             'statuses' => $statuses,
+            'paymentStatuses' => GrandSchedule::paymentStatuses(),
             'sortBy' => $sortBy,
             'sortOrder' => $sortOrder
         ]);
@@ -107,6 +110,8 @@ class GrandScheduleController extends Controller
             'day_type' => 'required',
             'price' => 'required|numeric',
             'status' => 'required',
+            'payment_status' => 'required|in:unpaid,downpay,paid', // <-- Validasi
+            'transfer_proof' => 'nullable|image|max:2048',
             'notes' => 'nullable|string',
             'booked_email' => 'nullable|required_if:status,booked|email',
             'booked_phone' => 'nullable|required_if:status,booked|string',
@@ -114,21 +119,24 @@ class GrandScheduleController extends Controller
 
         $oldIds = json_decode($request->ids, true);
 
-        if (empty($oldIds)) {
-            return redirect()->back()->with('error', 'No schedules selected.');
+        $proofPath = null;
+
+        if ($request->hasFile('transfer_proof')) {
+            $proofPath = $request->file('transfer_proof')->store('proofs', 'public');
+        } else {
+            $existing = GrandSchedule::whereIn('id', $oldIds)->first();
+            $proofPath = $existing ? $existing->transfer_proof : null;
         }
 
         DB::beginTransaction();
         try {
-            // 2. RESET ID LAMA (KOSONGKAN DULU)
-            // Kita ubah status jadwal lama menjadi 'available' dan hapus data pemesan.
-            // Ini penting agar jika tanggal digeser, tanggal lama jadi kosong.
             GrandSchedule::whereIn('id', $oldIds)->update([
                 'status' => 'available',
                 'booked_email' => null,
                 'booked_phone' => null,
                 'notes' => null,
-                // Harga tidak direset (biarkan harga lama/default)
+                'payment_status' => 'unpaid', // Reset payment
+                'transfer_proof' => null // Reset proof
             ]);
 
             // 3. PROSES TANGGAL BARU (LOOPING PER HARI)
@@ -161,6 +169,8 @@ class GrandScheduleController extends Controller
                     'notes' => $request->notes,
                     'booked_email' => $request->status === 'booked' ? $request->booked_email : null,
                     'booked_phone' => $request->status === 'booked' ? $request->booked_phone : null,
+                    'payment_status' => $request->status === 'booked' ? $request->payment_status : 'unpaid',
+                    'transfer_proof' => $request->status === 'booked' ? $proofPath : null,
                 ];
 
                 // C. UPDATE OR CREATE (KUNCI PERBAIKAN)
@@ -172,14 +182,16 @@ class GrandScheduleController extends Controller
             }
 
             DB::commit();
-            return redirect()->route('admin.grand-schedules.index')
-                ->with('success', 'Schedule updated successfully.');
+            return redirect()->route('admin.grand-schedules.index')->with('success', 'Schedule updated successfully.');
         } catch (\Exception $e) {
             DB::rollBack();
+            if ($request->hasFile('transfer_proof') && $proofPath) {
+                Storage::disk('public')->delete($proofPath);
+            }
             return redirect()->back()->with('error', 'Update Failed: ' . $e->getMessage());
         }
     }
-    // Helper kecil untuk inisialisasi array group
+
     private function initGroup($schedule)
     {
         return [
@@ -192,6 +204,8 @@ class GrandScheduleController extends Controller
             'price_total' => $schedule->price,
             'booked_email' => $schedule->booked_email,
             'booked_phone' => $schedule->booked_phone,
+            'payment_status' => $schedule->payment_status,
+            'transfer_proof' => $schedule->transfer_proof,
             'notes' => $schedule->notes,
             'day_count' => 1
         ];

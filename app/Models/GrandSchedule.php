@@ -18,6 +18,8 @@ class GrandSchedule extends Model
         'notes',
         'booked_email',
         'booked_phone',
+        'payment_status',
+        'transfer_proof',
     ];
 
     protected $casts = [
@@ -39,6 +41,16 @@ class GrandSchedule extends Model
             'available' => 'Available',
             'booked'    => 'Booked',
             'event'     => 'Event / Blocked'
+        ];
+    }
+
+    // Tambahan Helper untuk Dropdown Payment
+    public static function paymentStatuses()
+    {
+        return [
+            'unpaid'  => 'Unpaid',
+            'downpay' => 'Down Payment (DP)',
+            'paid'    => 'Paid (Lunas)',
         ];
     }
 

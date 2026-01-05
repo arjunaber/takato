@@ -32,7 +32,6 @@
             --primary-hover: var(--takato-gold);
 
             --border-radius: 0px;
-            /* Sharp edges for elegant look */
             --box-shadow: 0 4px 20px rgba(78, 55, 38, 0.08);
         }
 
@@ -105,7 +104,6 @@
             color: var(--takato-brown);
             background-color: var(--takato-beige);
             padding-left: 20px;
-            /* Slight movement effect */
         }
 
         .sidebar-link.active {
@@ -305,18 +303,15 @@
             color: #f5f5dc;
         }
 
-        /* Available uses Brown */
         .bg-danger {
             background-color: #9CA3AF !important;
         }
 
-        /* Booked uses Grey like Booking page */
         .badge-event {
             background-color: #EAB308 !important;
             color: #4e3726;
         }
 
-        /* Event uses Gold */
         .bg-secondary {
             background-color: #cbbcb3 !important;
             color: #4e3726;
@@ -486,12 +481,24 @@
                         <input type="text" id="searchInput" class="form-control border-start-0"
                             placeholder="Search...">
                     </div>
-                    <select id="statusFilter" class="form-select form-select-sm" style="width: 140px;">
+
+                    {{-- DROPDOWN FILTER DENGAN GROUPING --}}
+                    <select id="statusFilter" class="form-select form-select-sm" style="width: 150px;">
                         <option value="">All Status</option>
-                        @foreach ($statuses as $key => $value)
-                            <option value="{{ $key }}">{{ $value }}</option>
-                        @endforeach
+
+                        <optgroup label="Booking Status">
+                            @foreach ($statuses as $key => $value)
+                                <option value="{{ $key }}">{{ $value }}</option>
+                            @endforeach
+                        </optgroup>
+
+                        <optgroup label="Payment Status">
+                            @foreach ($paymentStatuses as $key => $value)
+                                <option value="{{ $key }}">{{ $value }}</option>
+                            @endforeach
+                        </optgroup>
                     </select>
+
                 </div>
             </div>
             <div class="card-body">
@@ -541,9 +548,15 @@
                                 <th>
                                     {!! sortLink('Total Price', 'price_total', $sortBy, $sortOrder) !!}
                                 </th>
+
+                                {{-- KOLOM 3: STATUS BOOKING --}}
                                 <th>
                                     {!! sortLink('Status', 'status', $sortBy, $sortOrder) !!}
                                 </th>
+
+                                {{-- KOLOM 4: PAYMENT & PROOF --}}
+                                <th>Payment & Proof</th>
+
                                 <th>
                                     {!! sortLink('Notes / Booked By', 'notes_booked', $sortBy, $sortOrder) !!}
                                 </th>
@@ -553,7 +566,7 @@
                         <tbody>
                             @if ($groupedSchedules->isEmpty())
                                 <tr>
-                                    <td colspan="6" class="text-center py-4">No schedules found.</td>
+                                    <td colspan="7" class="text-center py-4">No schedules found.</td>
                                 </tr>
                             @else
                                 @foreach ($groupedSchedules as $group)
@@ -579,7 +592,8 @@
                                                     @if ($group['status'] == 'booked')
                                                         (Checkout: {{ $displayEndDate->format('D') }})
                                                     @else
-                                                        {{ $startDate->format('l') }} - {{ $endDate->format('l') }}
+                                                        {{ $startDate->format('l') }} -
+                                                        {{ $endDate->format('l') }}
                                                     @endif
                                                 </small>
                                             </div>
@@ -596,6 +610,7 @@
                                             Rp {{ number_format($group['price_total']) }}
                                         </td>
 
+                                        {{-- KOLOM 3 --}}
                                         <td>
                                             @if ($group['status'] == 'available')
                                                 <span class="badge bg-success shadow-sm">Available</span>
@@ -606,6 +621,38 @@
                                             @else
                                                 <span
                                                     class="badge bg-secondary shadow-sm">{{ $group['status'] }}</span>
+                                            @endif
+                                        </td>
+
+                                        <td>
+                                            @if ($group['status'] == 'booked')
+                                                <div class="d-flex flex-column gap-1">
+                                                    @if ($group['payment_status'] == 'paid')
+                                                        <span class="badge bg-primary"
+                                                            style="width: fit-content;">PAID</span>
+                                                    @elseif($group['payment_status'] == 'downpay')
+                                                        <span class="badge bg-warning text-dark"
+                                                            style="width: fit-content;">DP / PARTIAL</span>
+                                                    @else
+                                                        <span class="badge bg-secondary"
+                                                            style="width: fit-content;">UNPAID</span>
+                                                    @endif
+
+                                                    @if ($group['transfer_proof'])
+                                                        <button type="button"
+                                                            class="btn btn-sm btn-outline-dark mt-1 view-proof-btn p-0 px-2"
+                                                            style="font-size: 0.75rem; border-radius: 0;"
+                                                            data-bs-toggle="modal" data-bs-target="#proofModal"
+                                                            data-img="{{ asset('storage/' . $group['transfer_proof']) }}">
+                                                            <i class="fas fa-image me-1"></i> View Proof
+                                                        </button>
+                                                    @else
+                                                        <small class="text-muted fst-italic"
+                                                            style="font-size: 0.7rem;">No Proof</small>
+                                                    @endif
+                                                </div>
+                                            @else
+                                                <span class="text-muted">-</span>
                                             @endif
                                         </td>
 
@@ -643,6 +690,10 @@
                                                 data-notes="{{ $group['notes'] }}"
                                                 data-booked_email="{{ $group['booked_email'] ?? '' }}"
                                                 data-booked_phone="{{ $group['booked_phone'] ?? '' }}"
+                                                {{-- DATA BARU --}}
+                                                data-payment_status="{{ $group['payment_status'] ?? 'unpaid' }}"
+                                                data-has_proof="{{ $group['transfer_proof'] ? 'yes' : 'no' }}"
+                                                data-proof_url="{{ $group['transfer_proof'] ? asset('storage/' . $group['transfer_proof']) : '' }}"
                                                 title="Edit Schedule Range">
                                                 <i class="fas fa-pen" style="font-size: 0.8rem;"></i>
                                             </button>
@@ -662,6 +713,7 @@
     </div>
     </div>
 
+    {{-- MODAL EDIT --}}
     <div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content" style="border-radius: 0;">
@@ -673,12 +725,11 @@
                         aria-label="Close"></button>
                 </div>
 
-                {{-- Form tidak memiliki action default, akan diisi oleh JavaScript --}}
-                <form id="editForm" method="POST">
+                {{-- FORM UPDATE: Ditambahkan enctype agar bisa upload file --}}
+                <form id="editForm" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
 
-                    {{-- INPUT HIDDEN PENTING: Menyimpan Array ID [1,2,3] --}}
                     <input type="hidden" name="ids" id="edit_ids">
 
                     <div class="modal-body" style="background-color: var(--takato-beige);">
@@ -738,6 +789,34 @@
                                 <input type="text" class="form-control" id="edit_booked_phone"
                                     name="booked_phone">
                             </div>
+
+                            <hr class="my-2" style="opacity: 0.2; border-color: var(--takato-brown);">
+
+                            {{-- NEW FIELDS: Payment Status & Proof --}}
+                            <div class="mb-2">
+                                <label class="form-label small">Payment Status</label>
+                                <select class="form-select form-select-sm" id="edit_payment_status"
+                                    name="payment_status">
+                                    @foreach ($paymentStatuses as $key => $value)
+                                        <option value="{{ $key }}">{{ $value }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="mb-2">
+                                <label class="form-label small">Bukti Transfer</label>
+                                <input type="file" class="form-control form-control-sm" id="edit_transfer_proof"
+                                    name="transfer_proof" accept="image/*">
+
+                                {{-- Area Preview Gambar Lama --}}
+                                <div id="current_proof_container" class="mt-2" style="display: none;">
+                                    <p class="mb-1" style="font-size: 0.75rem;">Current Proof:</p>
+                                    <img id="current_proof_img" src="" alt="Bukti Transfer"
+                                        class="img-thumbnail" style="max-height: 100px;">
+                                    <div class="text-muted" style="font-size: 0.7rem;">*Upload baru untuk mengganti
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="mb-3">
@@ -763,6 +842,27 @@
         </div>
     </div>
 
+    {{-- MODAL VIEW PROOF (Untuk melihat gambar besar) --}}
+    <div class="modal fade" id="proofModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 0;">
+                <div class="modal-header border-0 pb-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img id="modal_proof_img" src="" class="img-fluid shadow-sm border"
+                        alt="Bukti Transfer">
+                </div>
+                <div class="modal-footer justify-content-center border-0 pt-0">
+                    <a id="download_proof_link" href="" download class="btn btn-sm btn-dark"
+                        style="border-radius: 0;">
+                        <i class="fas fa-download me-1"></i> Download
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
@@ -783,7 +883,37 @@
 
             // 2. Filter Status (Dropdown di atas tabel)
             $('#statusFilter').change(function() {
-                table.column(4).search(this.value).draw();
+                var val = this.value;
+
+                // Reset semua filter kolom dulu
+                table.columns().search('');
+
+                if (val === '') {
+                    table.draw();
+                    return;
+                }
+
+                // Cek jika yang dipilih adalah status pembayaran
+                if (val === 'paid' || val === 'unpaid' || val === 'downpay') {
+
+                    // Gunakan Regex agar "PAID" tidak match "UNPAID"
+                    // \\b adalah batas kata (Word Boundary)
+                    if (val === 'paid') {
+                        // Cari "PAID" secara eksak sebagai kata (Regex ON, Smart Search OFF)
+                        table.column(4).search('\\bPAID\\b', true, false).draw();
+                    } else if (val === 'unpaid') {
+                        // Cari "UNPAID"
+                        table.column(4).search('UNPAID', true, false).draw();
+                    } else if (val === 'downpay') {
+                        // Cari "DP"
+                        table.column(4).search('DP', true, false).draw();
+                    }
+
+                } else {
+                    // Jika bukan payment, berarti Booking Status (Available, Booked, Event)
+                    // Cari di Kolom Index 3 (Status)
+                    table.column(3).search(val).draw();
+                }
             });
 
             // 3. Search Input (Pencarian global)
@@ -792,7 +922,7 @@
             });
 
             // ==========================================
-            // LOGIKA BARU UNTUK MODAL EDIT & INVOICE
+            // LOGIKA MODAL EDIT, INVOICE & PROOF
             // ==========================================
 
             function toggleModalElements(status) {
@@ -811,6 +941,13 @@
 
             $(document).on('change', '#edit_status', function() {
                 toggleModalElements($(this).val());
+            });
+
+            // LOGIKA TOMBOL LIHAT BUKTI (VIEW PROOF)
+            $(document).on('click', '.view-proof-btn', function() {
+                var imgSrc = $(this).data('img');
+                $('#modal_proof_img').attr('src', imgSrc);
+                $('#download_proof_link').attr('href', imgSrc);
             });
 
             // Event listener saat tombol Edit (pensil) diklik
@@ -853,6 +990,11 @@
                 var email = $(this).attr('data-booked_email');
                 var phone = $(this).attr('data-booked_phone');
 
+                // DATA BARU: Payment & Proof
+                var paymentStatus = $(this).attr('data-payment_status');
+                var hasProof = $(this).attr('data-has_proof');
+                var proofUrl = $(this).attr('data-proof_url');
+
                 // 7. Isi form lainnya
                 $('#edit_day_type').val(dayType).change();
                 $('#edit_price').val(price);
@@ -860,6 +1002,20 @@
                 $('#edit_notes').val(notes);
                 $('#edit_booked_email').val(email);
                 $('#edit_booked_phone').val(phone);
+
+                // 8. Isi field baru
+                $('#edit_payment_status').val(paymentStatus);
+
+                // Logic Tampilkan Gambar Lama
+                if (hasProof === 'yes') {
+                    $('#current_proof_container').show();
+                    $('#current_proof_img').attr('src', proofUrl);
+                } else {
+                    $('#current_proof_container').hide();
+                }
+
+                // Reset input file agar bersih setiap kali buka modal
+                $('#edit_transfer_proof').val('');
 
                 toggleModalElements(status);
             });
