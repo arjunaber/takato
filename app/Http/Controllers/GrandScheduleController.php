@@ -318,21 +318,30 @@ class GrandScheduleController extends Controller
         $events = [];
 
         foreach ($schedules as $sched) {
-            // --- LOGIKA WARNA ---
 
-            // 1. Jika Status BOOKED -> Merah/Abu
+            // --- LOGIKA BARU: AVAILABLE DI-SKIP ---
+            // Jika statusnya 'available', kita 'continue' (lanjut ke loop berikutnya).
+            // Artinya: Data ini TIDAK dimasukkan ke array $events, 
+            // sehingga tidak akan muncul kotak/tulisan apapun di kalender.
+            if ($sched->status === 'available') {
+                continue;
+            }
+
+            // --- LOGIKA UNTUK BOOKED & EVENT SAJA ---
+
             if ($sched->status === 'booked') {
-                $color = '#6B7280';
+                // KONDISI 1: BOOKED
+                $color = '#6B7280'; // Abu-abu
                 $title = 'Booked';
                 $className = 'bg-booked cursor-not-allowed';
+                $textColor = '#FFFFFF'; // Teks Putih
 
-                // 2. Jika Status EVENT atau Day Type SPECIAL EVENT -> KUNING (EAB308)
             } elseif ($sched->status === 'event' || $sched->day_type === 'special_event') {
-                $color = '#EAB308';
+                // KONDISI 2: EVENT
+                $color = '#EAB308'; // Kuning Emas
                 $title = 'Event';
                 $className = 'bg-event';
-
-                // 3. Sisanya (Available) -> Hijau
+                $textColor = '#4e3726'; // Teks Coklat
             }
 
             // Logic privasi admin
@@ -341,11 +350,13 @@ class GrandScheduleController extends Controller
                 $title = "Booked ($contactInfo)";
             }
 
+            // Masukkan ke array events (Hanya Booked & Event yang sampai sini)
             $events[] = [
                 'title' => $title,
                 'start' => $sched->date->format('Y-m-d'),
-                'display' => 'background',
+                'display' => 'block',
                 'backgroundColor' => $color,
+                'textColor' => $textColor,
                 'classNames' => [$className],
                 'extendedProps' => [
                     'status' => $sched->status,
