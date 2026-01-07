@@ -700,7 +700,7 @@
                                 </a>
                             </li>
                             <li class="flex flex-col items-center md:items-start gap-2">
-                                <a href="/feedback" class="hover:text-[#cb6843] font-bold">Feedback & Suggestions</a>
+                                <a href="/feedback" class="hover:text-[#cb6843]">Feedback & Suggestions</a>
                             </li>
                         </ul>
                     </div>
