@@ -58,6 +58,6 @@ class GrandSchedule extends Model
     {
         $carbonDate = Carbon::parse($date);
         // Harga default: Weekend 10jt, Weekday 6jt
-        return $carbonDate->isWeekend() ? 10000000 : 6000000;
+        return $carbonDate->isWeekend() ? 6000000 : 6000000;
     }
 }
