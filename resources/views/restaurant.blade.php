@@ -408,7 +408,7 @@
             </div>
 
             <div class="absolute inset-0 flex items-center justify-center z-30 pointer-events-none">
-                <img src="biko.png" alt="Takato Symbol" class="w-[180px] md:w-[280px] opacity-90 drop-shadow-2xl block">
+                <img src="biko.png" alt="Takato Symbol" class="w-[150px] md:w-[250px] opacity-90 drop-shadow-2xl block">
             </div>
         </section>
 
