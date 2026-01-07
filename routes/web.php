@@ -121,6 +121,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin_or_owner'])->
     Route::put('/grand-schedules/batch-update', [App\Http\Controllers\GrandScheduleController::class, 'batchUpdate'])
         ->name('grand-schedules.batch-update');
     Route::get('/grand-schedules', [GrandScheduleController::class, 'index'])->name('grand-schedules.index');
+    Route::delete('/grand-schedules/batch-delete', [GrandScheduleController::class, 'batchDelete'])
+        ->name('grand-schedules.batch-delete');
 
     Route::get('/grand-schedules/calendar', [GrandScheduleController::class, 'calendar'])->name('grand-schedules.calendar');
     Route::get('/grand-schedules/export', [App\Http\Controllers\GrandScheduleController::class, 'exportPdf'])->name('grand-schedules.export-pdf');

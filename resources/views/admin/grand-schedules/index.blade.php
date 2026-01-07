@@ -697,6 +697,12 @@
                                                 title="Edit Schedule Range">
                                                 <i class="fas fa-pen" style="font-size: 0.8rem;"></i>
                                             </button>
+                                            <button class="btn btn-sm btn-outline-danger delete-btn ms-1"
+                                                style="border-radius: 50%; width: 32px; height: 32px; padding: 0;"
+                                                data-bs-toggle="modal" data-bs-target="#deleteModal"
+                                                data-ids="{{ json_encode($group['ids']) }}" title="Delete Schedule">
+                                                <i class="fas fa-trash" style="font-size: 0.8rem;"></i>
+                                            </button>
                                         </td>
                                     </tr>
                                 @endforeach
@@ -711,8 +717,47 @@
             </div>
         </div>
     </div>
-    </div>
 
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 0;">
+                <div class="modal-header text-white" style="background-color: #4e3726; border-radius: 0;">
+                    <h5 class="modal-title fw-bold font-cinzel">
+                        <i class="fas fa-exclamation-triangle me-1"></i> Confirm Delete
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+
+                {{-- Form Hapus --}}
+                {{-- PENTING: Ganti route di bawah sesuai route delete Anda --}}
+                <form id="deleteForm" action="{{ route('admin.grand-schedules.batch-delete') }}" method="POST">
+                    @csrf
+                    @method('DELETE')
+
+                    <div class="modal-body text-center p-4" style="background-color: var(--takato-beige);">
+                        {{-- Input Hidden untuk menyimpan Array ID yang akan dihapus --}}
+                        <input type="hidden" name="ids" id="delete_ids">
+
+                        <div class="mb-3 text-danger">
+                            <i class="fas fa-trash-alt fa-3x"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3" style="color: var(--takato-brown);">Are you sure?</h5>
+                        <p class="text-muted mb-0 font-marcellus">
+                            Do you really want to delete these records? <br>
+                            This process cannot be undone.
+                        </p>
+                    </div>
+
+                    <div class="modal-footer justify-content-center" style="background-color: var(--takato-light);">
+                        <button type="button" class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-danger text-white">Delete Data</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
     {{-- MODAL EDIT --}}
     <div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
@@ -921,6 +966,16 @@
                 table.search($(this).val()).draw();
             });
 
+            $(document).on('click', '.delete-btn', function() {
+                // 1. Ambil data IDs dari tombol yang diklik
+                var ids = $(this).attr('data-ids');
+
+                // 2. Masukkan ke dalam input hidden di form delete
+                $('#delete_ids').val(ids);
+
+                // Opsional: Jika Anda butuh mengganti action URL secara dinamis berdasarkan ID
+                // $('#deleteForm').attr('action', '/admin/grand-schedules/delete/' + ids);
+            });
             // ==========================================
             // LOGIKA MODAL EDIT, INVOICE & PROOF
             // ==========================================

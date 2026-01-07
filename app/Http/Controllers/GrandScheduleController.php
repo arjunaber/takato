@@ -100,6 +100,25 @@ class GrandScheduleController extends Controller
         ]);
     }
 
+    public function batchDelete(Request $request)
+    {
+        // Validasi data
+        $request->validate([
+            'ids' => 'required',
+        ]);
+
+        // Decode JSON string "[1,2,3]" menjadi array PHP [1,2,3]
+        $ids = json_decode($request->ids);
+
+        // Hapus data berdasarkan array ID
+        if (!empty($ids)) {
+            GrandSchedule::whereIn('id', $ids)->delete();
+            return redirect()->back()->with('success', 'Data berhasil dihapus.');
+        }
+
+        return redirect()->back()->with('error', 'Gagal menghapus data.');
+    }
+
     public function batchUpdate(Request $request)
     {
         // 1. Validasi
