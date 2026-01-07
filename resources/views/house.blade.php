@@ -78,8 +78,8 @@
         /* --- MOTION ANIMATION CSS --- */
         .animate-on-scroll {
             opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 1s ease-out, transform 1s ease-out;
+            transform: translateY(50px);
+            transition: opacity 2.5s ease-out, transform 2.5s ease-out;
             will-change: opacity, transform;
         }
 
@@ -281,12 +281,12 @@
                 },
                 nextSlide() {
                     if (this.isDragging) return;
-                    this.transitionDuration = '0.7s';
+                    this.transitionDuration = '1.5s';
                     this.activeIndex++;
                     this.handleLoop();
                 },
                 prevSlide() {
-                    this.transitionDuration = '0.7s';
+                    this.transitionDuration = '1.5s';
                     this.activeIndex--;
                     this.handleLoop();
                 },
@@ -447,7 +447,7 @@
             x-intersect:enter="$el.classList.add('is-visible')"
             x-intersect:leave="$el.classList.remove('is-visible')">
 
-            <h3 class="font-cinzel-dec font-bold text-base md:text-2xl text-black mb-2 tracking-wide"
+            <h3 class="font-marcellus-dec font-bold text-base md:text-1xl text-black mb-2 tracking-wide"
                 x-text="resources[lang].intro_subtitle"></h3>
 
             <h2 class="font-cinzel-dec text-3xl md:text-7xl mb-6 md:mb-6 text-gradient-animate pb-2"
