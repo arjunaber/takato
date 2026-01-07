@@ -432,7 +432,7 @@
 
                     <a href="/house" class="block w-full">
                         <div class="relative w-full h-[35vh] md:h-[70vh] overflow-hidden group mb-4 md:mb-6">
-                            <img src="img1.jpg"
+                            <img src="standard 2.png"
                                 class="w-full h-full object-cover transition-transform duration-[800ms] group-hover:scale-110">
                             <div
                                 class="absolute inset-0 bg-black/0 group-hover:bg-black transition-colors duration-500 z-10">
@@ -465,7 +465,7 @@
 
                     <a href="/restaurant" class="block w-full">
                         <div class="relative w-full h-[35vh] md:h-[70vh] overflow-hidden group mb-4 md:mb-6">
-                            <img src="width_800.webp"
+                            <img src="standard.png"
                                 onerror="this.src='https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1000&auto=format&fit=crop'"
                                 class="w-full h-full object-cover transition-transform duration-[800ms] group-hover:scale-110">
                             <div

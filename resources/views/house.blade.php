@@ -251,7 +251,7 @@
                 },
 
                 // Hero Slider Logic
-                slides: ['house-home.jpg', 'img2.jpg'],
+                slides: ['house1.png', 'house2.png', 'house3.png', 'house4.png'],
                 virtualSlides: [],
                 activeIndex: 1,
                 slideInterval: null,
@@ -462,35 +462,38 @@
                     <div class="swiper-wrapper">
 
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="img4.jpg"
+                            <img src="housein1.png"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
 
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="img5.jpg"
+                            <img src="housein2.png"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
 
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="img0.jpg"
+                            <img src="housein3.png"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
 
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="img1.jpg"
+                            <img src="housein4.png"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
 
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="img2.jpg"
+                            <img src="housein5.png"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
 
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="img3.jpg"
+                            <img src="housein6.png"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
-
+                        <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
+                            <img src="housein7.png"
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
                     </div>
                 </div>
             </div>

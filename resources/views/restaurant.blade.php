@@ -126,15 +126,7 @@
                 // ==========================================
                 // LOGIKA SLIDER HOME (1 Gambar per slide)
                 // ==========================================
-                originalSlides: ['width_1600.webp', 'width_2400.webp'],
-                virtualSlides: [],
-                activeIndex: 1, // Start dari 1 (setelah clone)
-                slideInterval: null,
-                transitionDuration: '0.5s',
-                sliderTranslate: 0,
-                isDragging: false,
-                startX: 0,
-                dragOffset: 0,
+                originalSlides: ['headercafe.png'],
 
                 // ==========================================
                 // LOGIKA SLIDER GALLERY (3 Gambar per slide)
