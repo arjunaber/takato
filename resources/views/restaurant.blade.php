@@ -132,12 +132,10 @@
                 // LOGIKA SLIDER GALLERY (3 Gambar per slide)
                 // ==========================================
                 galleryOriginalImages: [
-                    'https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=800&auto=format&fit=crop',
-                    'https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=800&auto=format&fit=crop',
-                    'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=800&auto=format&fit=crop',
-                    'https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=800&auto=format&fit=crop',
-                    'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800&auto=format&fit=crop',
-                    'https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop'
+                    'Gallery 1.png',
+                    'Gallery 3.png',
+                    'Gallery 5.png',
+                    'Gallery 7.png',
                 ],
                 galleryVirtualSlides: [],
                 galleryActiveIndex: 3, // Start dari 3 karena kita clone 3 item di awal
@@ -534,7 +532,7 @@
                 <div class="flex flex-row w-full items-stretch">
 
                     <div class="w-1/2 relative border-r-2 md:border-r-4 border-black">
-                        <img src="width_800.webp" class="absolute inset-0 w-full h-full object-cover block">
+                        <img src="samping rsvp.png" class="absolute inset-0 w-full h-full object-cover block">
                     </div>
 
                     <div class="w-1/2 bg-[#cb6843] relative flex flex-row items-stretch">

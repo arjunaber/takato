@@ -79,7 +79,7 @@
         .animate-on-scroll {
             opacity: 0;
             transform: translateY(50px);
-            transition: opacity 2.5s ease-out, transform 2.5s ease-out;
+            transition: opacity 1.5s ease-out, transform 1.5s ease-out;
             will-change: opacity, transform;
         }
 
@@ -88,11 +88,10 @@
             transform: translateY(0);
         }
 
-        /* --- SCROLL & LAYOUT FIXES (Mencegah Double Scroll) --- */
+        /* --- SCROLL & LAYOUT FIXES --- */
         html {
             height: auto;
             min-height: 100%;
-            /* Pastikan HTML tidak membatasi tinggi */
         }
 
         body {
@@ -100,7 +99,6 @@
             padding: 0;
             background-color: #f8f9f0;
             overflow-x: hidden;
-            /* Hanya sembunyikan scroll horizontal */
             width: 100%;
             min-height: 100vh;
         }
@@ -137,6 +135,11 @@
             justify-content: center;
             align-items: center;
             overflow: hidden;
+        }
+
+        /* Custom Pagination for Experience Sliders */
+        .swiper-pagination-bullet-active {
+            background-color: #C5A059 !important;
         }
 
         /* --- LOADING SCREEN --- */
@@ -185,20 +188,34 @@
                         fac_item1_t: "All-Villa",
                         fac_item1_d: "A villa, private swimming pool, big garden and badminton hall with. all facilities",
                         fac_item2_t: "Exclusive",
-                        fac_item2_d: "Enjoy a truly exclusive stay. just for. you and your beloved family and friends with homey  feelings.",
+                        fac_item2_d: "Enjoy a truly exclusive stay. just for. you and your beloved family and friends with homey feelings.",
                         fac_item3_t: "Peaceful",
-                        fac_item3_d: "Located. in Cijeruk, Bogor serving you. peaceful surrounding great for a break.  after a hustle day",
+                        fac_item3_d: "Located. in Cijeruk, Bogor serving you. peaceful surrounding great for a break. after a hustle day",
                         fac_item4_t: "Big Space",
                         fac_item4_d: "From. a spacious villa with. many. rooms available, to a huge outdoor space included parkir area",
                         fac_item5_t: "Nature",
                         fac_item5_d: "Sounds. of birds chirping, leaves rustling. and gentle gentle breeze. with green scenery for. your relaxing stay",
+
+                        // EXPERIENCE SECTION (NEW TRANSLATIONS)
                         exp_title: "Curated Experiences",
-                        exp_wed: "Weddings",
-                        exp_wed_d: "Exchange vows amidst the lush greenery of Bogor, where nature’s serenity meets architectural elegance. Our dedicated team ensures every detail—from floral arrangements to exquisite catering—reflects your unique love story, creating a celebration that is as seamless as it is unforgettable.",
-                        exp_gath: "Gatherings",
-                        exp_gath_d: "Reconnect with loved ones in our private sanctuaries designed for warmth and togetherness. Whether it’s a family reunion or a casual get-together, enjoy the perfect blend of privacy and open spaces. Let the laughter flow over gourmet meals and serene views, making every moment spent together a cherished memory.",
-                        exp_retreat: "Company Retreat",
-                        exp_retreat_d: "Escape the office routine and immerse your team in an environment that sparks innovation and renewal. With state-of-the-art facilities surrounded by calming nature, Takato House offers the ideal balance of productivity and relaxation. Strengthen bonds through curated activities and return with a refreshed perspective.",
+                        exp_wed_title: "Weddings",
+                        exp_wed_desc: "Unwind in a spacious setting with lush greenery views, featuring elegant spaces for your sacred vows and accommodation for your closest family members.",
+
+                        offer_label: "Direct Booking Special",
+                        offer_btn: "LEARN MORE →",
+
+                        offer1_title: "Intimate Moments at Takato",
+                        offer1_desc: "Create meaningful memories in a private setting — perfect for proposals, bridal showers, recitation, and intimate celebrations with your closest people.",
+
+                        offer2_title: "Creative & Social Experience",
+                        offer2_desc: "A flexible space designed for creativity — from workshops and community gatherings to mini music sessions and experimental events.",
+
+                        offer3_title: "Corporate & Retreat Escape",
+                        offer3_desc: "Step away from routine and reconnect your team through focused meetings, team bonding, and private company retreats in a calm environment.",
+
+                        exp_gath_title: "Gatherings",
+                        exp_gath_desc: "Relax in a spacious area with your choice of garden or rooftop views, featuring ample space for adults and children to bond and play.",
+
                         cat_title: "Takato Catering Services",
                         cat_desc: "Ensure your event is perfect with our in-house catering, offering bespoke menus from authentic Nusantara cuisine to international delights. Available for all events held at Takato House.",
                         cat_btn: "Enquire Now",
@@ -233,13 +250,27 @@
                         fac_item4_d: "Mulai dari bangunan villa yang lapang dengan banyak pilihan kamar, hingga area luar ruangan yang sangat luas termasuk area parkir.",
                         fac_item5_t: "Alam",
                         fac_item5_d: "Suara kicauan burung, gemerisik dedaunan, dan hembusan angin sepoi-sepoi dengan pemandangan hijau untuk pengalaman menginap yang santai.",
+
+                        // EXPERIENCE SECTION (NEW TRANSLATIONS - INDONESIAN)
                         exp_title: "Pengalaman Terkurasi",
-                        exp_wed: "Pernikahan",
-                        exp_wed_d: "Ucapkan janji suci di tengah rimbunnya alam Bogor, di mana ketenangan alam berpadu dengan keanggunan arsitektur. Tim kami memastikan setiap detail—mulai dari dekorasi bunga hingga katering istimewa—mencerminkan kisah cinta Anda yang unik, menciptakan perayaan yang semulus kenangan yang tak terlupakan.",
-                        exp_gath: "Pertemuan",
-                        exp_gath_d: "Terhubung kembali dengan orang-orang terkasih di ruang pribadi kami yang dirancang untuk kehangatan dan kebersamaan. Baik itu reuni keluarga atau pertemuan santai, nikmati perpaduan sempurna antara privasi dan ruang terbuka. Biarkan tawa mengalir di atas hidangan gourmet dan pemandangan tenang, menjadikan setiap momen bersama kenangan yang berharga.",
-                        exp_retreat: "Retreat Perusahaan",
-                        exp_retreat_d: "Lepaskan diri dari rutinitas kantor dan bawa tim Anda ke lingkungan yang memicu inovasi dan pembaruan. Dengan fasilitas canggih yang dikelilingi oleh alam yang menenangkan, Takato House menawarkan keseimbangan ideal antara produktivitas dan relaksasi. Perkuat ikatan melalui aktivitas terkurasi dan kembali dengan perspektif yang lebih segar.",
+                        exp_wed_title: "Pernikahan",
+                        exp_wed_desc: "Bersantai di tempat yang luas dengan pemandangan hijau yang rimbun, menampilkan ruang elegan untuk janji suci Anda dan akomodasi untuk anggota keluarga terdekat.",
+
+                        offer_label: "Spesial Pemesanan Langsung",
+                        offer_btn: "PELAJARI LEBIH LANJUT →",
+
+                        offer1_title: "Momen Intim di Takato",
+                        offer1_desc: "Ciptakan kenangan bermakna dalam suasana privat — sempurna untuk lamaran, bridal shower, pengajian, dan perayaan intim dengan orang-orang terdekat Anda.",
+
+                        offer2_title: "Pengalaman Kreatif & Sosial",
+                        offer2_desc: "Ruang fleksibel yang dirancang untuk kreativitas — mulai dari lokakarya dan pertemuan komunitas hingga sesi musik mini dan acara eksperimental.",
+
+                        offer3_title: "Pelarian Korporat & Retret",
+                        offer3_desc: "Menjauh sejenak dari rutinitas dan hubungkan kembali tim Anda melalui pertemuan terfokus, ikatan tim, dan retret perusahaan pribadi di lingkungan yang tenang.",
+
+                        exp_gath_title: "Pertemuan",
+                        exp_gath_desc: "Bersantai di area luas dengan pilihan pemandangan taman atau atap, menampilkan ruang yang cukup bagi orang dewasa dan anak-anak untuk berkumpul dan bermain.",
+
                         cat_title: "Layanan Katering Takato",
                         cat_desc: "Pastikan acara Anda sempurna dengan katering in-house kami, menawarkan menu khusus dari masakan Nusantara otentik hingga hidangan internasional. Tersedia untuk semua acara yang diadakan di Takato House.",
                         cat_btn: "Tanya Sekarang",
@@ -251,7 +282,7 @@
                 },
 
                 // Hero Slider Logic
-                slides: ['house1.png', 'house2.png', 'house3.png', 'house4.png'],
+                slides: ['housein1.png', 'housein2.png', 'housein3.png', 'housein4.png'],
                 virtualSlides: [],
                 activeIndex: 1,
                 slideInterval: null,
@@ -263,15 +294,100 @@
                 init() {
                     this.isScrolled = (window.pageYOffset > 50);
 
+                    // Initialize Hero Slider
                     this.virtualSlides = [this.slides[this.slides.length - 1], ...this.slides, this
                         .slides[0]
                     ];
                     this.startSlideshow();
+
+                    // Hide Loading Screen
                     setTimeout(() => {
                         this.isLoading = false;
                     }, 2500);
+
+                    // --- INITIALIZE SWIPERS ---
+                    this.$nextTick(() => {
+
+                        // 1. Gallery Swiper (Hero Bottom)
+                        if (document.querySelector('.swiperGallery')) {
+                            new Swiper(".swiperGallery", {
+                                spaceBetween: 0,
+                                loop: true,
+                                grabCursor: true,
+                                speed: 1000,
+                                effect: "slide",
+                                autoplay: {
+                                    delay: 3500,
+                                    disableOnInteraction: false
+                                },
+                                navigation: {
+                                    nextEl: '.custom-next-btn',
+                                    prevEl: '.custom-prev-btn'
+                                },
+                                slidesPerView: 1,
+                                breakpoints: {
+                                    768: {
+                                        slidesPerView: 'auto',
+                                        spaceBetween: 24
+                                    }
+                                }
+                            });
+                        }
+
+                        // 2. Facilities Swiper
+                        if (document.querySelector('.swiperFloor')) {
+                            new Swiper(".swiperFloor", {
+                                spaceBetween: 0,
+                                loop: true,
+                                grabCursor: true,
+                                speed: 1000,
+                                effect: "slide",
+                                autoplay: {
+                                    delay: 5000,
+                                    disableOnInteraction: false
+                                }
+                            });
+                        }
+
+                        // 3. Wedding Swiper
+                        if (document.querySelector('.swiperWedding')) {
+                            new Swiper(".swiperWedding", {
+                                loop: true,
+                                speed: 1000,
+                                autoplay: {
+                                    delay: 3000,
+                                    disableOnInteraction: false
+                                },
+                                effect: 'slide',
+                                grabCursor: true,
+                                pagination: {
+                                    el: '.swiper-pagination',
+                                    clickable: true
+                                },
+                            });
+                        }
+
+                        // 4. Gathering Swiper
+                        if (document.querySelector('.swiperGathering')) {
+                            new Swiper(".swiperGathering", {
+                                loop: true,
+                                speed: 1000,
+                                autoplay: {
+                                    delay: 3500,
+                                    disableOnInteraction: false
+                                },
+                                effect: 'slide',
+                                grabCursor: true,
+                                pagination: {
+                                    el: '.swiper-pagination',
+                                    clickable: true
+                                },
+                            });
+                        }
+                    });
                 },
 
+                // Hero Slider Functions
                 startSlideshow() {
                     this.stopSlideshow();
                     this.slideInterval = setInterval(() => this.nextSlide(), 5000);
@@ -299,7 +415,7 @@
                             this.transitionDuration = '0s';
                             this.activeIndex = this.virtualSlides.length - 2;
                         }
-                    }, 700);
+                    }, 1500);
                 },
                 touchStart(e) {
                     this.stopSlideshow();
@@ -326,7 +442,7 @@
 </head>
 
 <body x-data="houseApp" class="bg-house-bg text-black antialiased"
-    @scroll.window="isScrolled = (window.pageYOffset > 50)" x-init="isScrolled = (window.pageYOffset > 50)">
+    @scroll.window="isScrolled = (window.pageYOffset > 50)">
 
     <div id="loading-screen" :class="!isLoading ? 'loader-hidden' : ''">
         <div class="flex flex-col items-center animate-pulse">
@@ -437,8 +553,6 @@
                 <img src="house-logo.png" alt="Takato House Logo"
                     class="w-[200px] md:w-[350px] drop-shadow-2xl opacity-90 block"
                     onerror="this.style.display='none'">
-                <h1 class="font-libre text-white text-5xl md:text-8xl tracking-widest"
-                    onerror="this.style.display='block'" style="display:none;">TAKATO</h1>
             </div>
         </section>
 
@@ -457,45 +571,71 @@
                 x-text="resources[lang].intro_desc"></p>
             <div class="w-full max-w-2xl h-[2px] bg-[#dcdcdc] mb-8 md:mb-12 mx-auto"></div>
 
-            <div class="w-full max-w-[1335px] mx-auto relative group">
+            <div class="w-full max-w-[1335px] mx-auto flex flex-col gap-8">
+
                 <div class="swiper swiperGallery w-full overflow-hidden rounded-sm">
                     <div class="swiper-wrapper">
-
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="housein1.png"
-                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
-                        </div>
-
-                        <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="housein2.png"
-                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
-                        </div>
-
-                        <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="housein3.png"
-                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
-                        </div>
-
-                        <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="housein4.png"
-                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
-                        </div>
-
-                        <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="housein5.png"
-                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
-                        </div>
-
-                        <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="housein6.png"
+                            <img src="house1.png"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="housein7.png"
+                            <img src="house2.png"
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
+                            <img src="house3.png"
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
+                            <img src="house4.png"
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
+                            <img src="house5.png"
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
+                            <img src="house6.png"
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
+                            <img src="house7.png"
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
+                            <img src="house8.png"
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
+                            <img src="house9.png"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                     </div>
                 </div>
+
+                <div class="flex justify-center items-center gap-4 mt-2">
+                    <button type="button" aria-label="Slide left"
+                        class="custom-prev-btn w-[56px] h-[32px] border border-black rounded-full flex items-center justify-center text-black hover:bg-[#C5A059] hover:border-[#C5A059] hover:text-white transition-all duration-300 group cursor-pointer z-20">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 25 8"
+                            fill="currentColor" class="transform rotate-180 w-6">
+                            <path
+                                d="M24.3536 4.35355C24.5488 4.15829 24.5488 3.84171 24.3536 3.64645L21.1716 0.464466C20.9763 0.269204 20.6597 0.269204 20.4645 0.464466C20.2692 0.659728 20.2692 0.976311 20.4645 1.17157L23.2929 4L20.4645 6.82843C20.2692 7.02369 20.2692 7.34027 20.4645 7.53553C20.6597 7.7308 20.9763 7.7308 21.1716 7.53553L24.3536 4.35355ZM0 4.5H24V3.5H0V4.5Z"
+                                fill="currentColor"></path>
+                        </svg>
+                    </button>
+
+                    <button type="button" aria-label="Slide right"
+                        class="custom-next-btn w-[56px] h-[32px] border border-black rounded-full flex items-center justify-center text-black hover:bg-[#C5A059] hover:border-[#C5A059] hover:text-white transition-all duration-300 group cursor-pointer z-20">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 25 8"
+                            fill="currentColor" class="w-6">
+                            <path
+                                d="M24.3536 4.35355C24.5488 4.15829 24.5488 3.84171 24.3536 3.64645L21.1716 0.464466C20.9763 0.269204 20.6597 0.269204 20.4645 0.464466C20.2692 0.659728 20.2692 0.976311 20.4645 1.17157L23.2929 4L20.4645 6.82843C20.2692 7.02369 20.2692 7.34027 20.4645 7.53553C20.6597 7.7308 20.9763 7.7308 21.1716 7.53553L24.3536 4.35355ZM0 4.5H24V3.5H0V4.5Z"
+                                fill="currentColor"></path>
+                        </svg>
+                    </button>
+                </div>
+
             </div>
         </section>
 
@@ -579,55 +719,167 @@
             </div>
         </section>
 
-        <section id="experiences" class="py-16 md:py-20 bg-house-bg px-5 border-t border-black/10">
+        <section id="experiences" class="py-16 md:py-24 bg-house-bg px-5 md:px-12 border-t border-black/10">
             <div class="max-w-[1600px] mx-auto flex flex-col items-center">
-                <h2 class="font-cinzel-dec text-3xl md:text-5xl mb-8 md:mb-12 text-center text-gradient-animate pb-2 animate-on-scroll"
-                    x-intersect:enter="$el.classList.add('is-visible')"
-                    x-intersect:leave="$el.classList.remove('is-visible')" x-text="resources[lang].exp_title"></h2>
 
-                <div class="flex flex-col md:flex-row flex-wrap justify-center gap-10 md:gap-6 w-full animate-on-scroll"
+                <h2 class="font-cinzel-dec text-3xl md:text-5xl mb-12 md:mb-16 text-center text-gradient-animate pb-2 animate-on-scroll"
+                    x-intersect:enter="$el.classList.add('is-visible')"
+                    x-intersect:leave="$el.classList.remove('is-visible')" x-text="resources[lang].exp_title">
+                </h2>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 w-full animate-on-scroll"
                     x-intersect:enter="$el.classList.add('is-visible')"
                     x-intersect:leave="$el.classList.remove('is-visible')">
 
-                    <div class="flex flex-col items-start text-left group w-full md:w-[400px] lg:w-[473px]">
-                        <div class="w-full aspect-square overflow-hidden mb-3 relative rounded-sm">
-                            <img src="wedding5.jpg"
-                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="flex flex-col text-left group h-full">
+                        <div class="swiper swiperWedding w-full max-w-[437px] aspect-square relative rounded-sm mb-6">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Wedding."
+                                        target="_blank" class="w-full h-full block">
+                                        <img src="Wedding 1.png" class="w-full h-full object-cover">
+                                    </a>
+                                </div>
+                                <div class="swiper-slide">
+                                    <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Wedding."
+                                        target="_blank" class="w-full h-full block">
+                                        <img src="Wedding 2.jpg" class="w-full h-full object-cover">
+                                    </a>
+                                </div>
+                                <div class="swiper-slide">
+                                    <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Wedding."
+                                        target="_blank" class="w-full h-full block">
+                                        <img src="Wedding 3.jpg" class="w-full h-full object-cover">
+                                    </a>
+                                </div>
+                                <div class="swiper-slide">
+                                    <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Wedding."
+                                        target="_blank" class="w-full h-full block">
+                                        <img src="Wedding 4.jpg" class="w-full h-full object-cover">
+                                    </a>
+                                </div>
+                                <div class="swiper-slide">
+                                    <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Wedding."
+                                        target="_blank" class="w-full h-full block">
+                                        <img src="Wedding 5.jpg" class="w-full h-full object-cover">
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="swiper-pagination"></div>
                         </div>
+
                         <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Wedding."
                             target="_blank"
-                            class="font-cinzel-dec font-bold text-xl md:text-2xl text-black border-b-2 border-black pb-1 mb-2 hover:text-[#C5A059] hover:border-[#C5A059] transition-colors"
-                            x-text="resources[lang].exp_wed"></a>
-                        <p class="font-marcellus text-sm text-[#737373] w-full pr-0 md:pr-4 leading-relaxed mt-6"
-                            x-text="resources[lang].exp_wed_d">
+                            class="font-cinzel-dec font-bold text-2xl md:text-3xl text-black mb-4 uppercase tracking-wide border-b-2 border-transparent hover:border-[#C5A059] w-fit transition-colors"
+                            x-text="resources[lang].exp_wed_title">
+                        </a>
+
+                        <p class="font-marcellus text-sm md:text-base text-[#737373] leading-relaxed"
+                            x-text="resources[lang].exp_wed_desc">
                         </p>
                     </div>
 
-                    <div class="flex flex-col items-start text-left group w-full md:w-[400px] lg:w-[473px]">
-                        <div class="w-full aspect-square overflow-hidden mb-3 relative rounded-sm">
-                            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=600&auto=format&fit=crop"
-                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div
+                        class="flex flex-col justify-between gap-8 h-full py-4 lg:px-4 border-y lg:border-y-0 lg:border-x border-black/10 bg-[#f8f9f0]">
+
+                        <div
+                            class="flex flex-col items-start p-6 hover:bg-[#f2f2e8] transition-colors duration-300 rounded-sm">
+                            <span
+                                class="font-cinzel text-[10px] md:text-xs font-bold text-[#C5A059] tracking-[0.2em] uppercase mb-2"
+                                x-text="resources[lang].offer_label">
+                            </span>
+                            <h4 class="font-cinzel-dec font-bold text-xl text-black mb-3"
+                                x-text="resources[lang].offer1_title">
+                            </h4>
+                            <p class="font-marcellus text-sm text-[#737373] leading-relaxed mb-4"
+                                x-text="resources[lang].offer1_desc">
+                            </p>
+                            <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20tertarik%20dengan%20paket%20Intimate%20Moments."
+                                target="_blank"
+                                class="font-cinzel text-xs font-bold text-black border-b border-black pb-0.5 hover:text-[#C5A059] hover:border-[#C5A059] transition-all"
+                                x-text="resources[lang].offer_btn">
+                            </a>
                         </div>
+
+                        <div class="w-full h-[1px] bg-black/10 lg:block hidden"></div>
+
+                        <div
+                            class="flex flex-col items-start p-6 hover:bg-[#f2f2e8] transition-colors duration-300 rounded-sm">
+                            <span
+                                class="font-cinzel text-[10px] md:text-xs font-bold text-[#C5A059] tracking-[0.2em] uppercase mb-2"
+                                x-text="resources[lang].offer_label">
+                            </span>
+                            <h4 class="font-cinzel-dec font-bold text-xl text-black mb-3"
+                                x-text="resources[lang].offer2_title">
+                            </h4>
+                            <p class="font-marcellus text-sm text-[#737373] leading-relaxed mb-4"
+                                x-text="resources[lang].offer2_desc">
+                            </p>
+                            <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20tertarik%20dengan%20paket%20Creative%20and%20Social%20Experience."
+                                target="_blank"
+                                class="font-cinzel text-xs font-bold text-black border-b border-black pb-0.5 hover:text-[#C5A059] hover:border-[#C5A059] transition-all"
+                                x-text="resources[lang].offer_btn">
+                            </a>
+                        </div>
+
+                        <div class="w-full h-[1px] bg-black/10 lg:block hidden"></div>
+
+                        <div
+                            class="flex flex-col items-start p-6 hover:bg-[#f2f2e8] transition-colors duration-300 rounded-sm">
+                            <span
+                                class="font-cinzel text-[10px] md:text-xs font-bold text-[#C5A059] tracking-[0.2em] uppercase mb-2"
+                                x-text="resources[lang].offer_label">
+                            </span>
+                            <h4 class="font-cinzel-dec font-bold text-xl text-black mb-3"
+                                x-text="resources[lang].offer3_title">
+                            </h4>
+                            <p class="font-marcellus text-sm text-[#737373] leading-relaxed mb-4"
+                                x-text="resources[lang].offer3_desc">
+                            </p>
+                            <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20tertarik%20dengan%20paket%20Corporate%20and%20Retreat%20Escape."
+                                target="_blank"
+                                class="font-cinzel text-xs font-bold text-black border-b border-black pb-0.5 hover:text-[#C5A059] hover:border-[#C5A059] transition-all"
+                                x-text="resources[lang].offer_btn">
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <div class="flex flex-col text-left group h-full">
+                        <div
+                            class="swiper swiperGathering w-full max-w-[437px] aspect-square relative rounded-sm mb-6">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Gathering."
+                                        target="_blank" class="w-full h-full block">
+                                        <img src="Gathering 1.jpeg" class="w-full h-full object-cover">
+                                    </a>
+                                </div>
+                                <div class="swiper-slide">
+                                    <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Gathering."
+                                        target="_blank" class="w-full h-full block">
+                                        <img src="Gathering 2.jpg" class="w-full h-full object-cover">
+                                    </a>
+                                </div>
+                                <div class="swiper-slide">
+                                    <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Gathering."
+                                        target="_blank" class="w-full h-full block">
+                                        <img src="Gathering 3.jpg" class="w-full h-full object-cover">
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="swiper-pagination"></div>
+                        </div>
+
                         <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Gathering."
                             target="_blank"
-                            class="font-cinzel-dec font-bold text-xl md:text-2xl text-black border-b-2 border-black pb-1 mb-2 hover:text-[#C5A059] hover:border-[#C5A059] transition-colors"
-                            x-text="resources[lang].exp_gath"></a>
-                        <p class="font-marcellus text-sm text-[#737373] w-full pr-0 md:pr-4 leading-relaxed mt-6"
-                            x-text="resources[lang].exp_gath_d">
-                        </p>
-                    </div>
+                            class="font-cinzel-dec font-bold text-2xl md:text-3xl text-black mb-4 uppercase tracking-wide border-b-2 border-transparent hover:border-[#C5A059] w-fit transition-colors"
+                            x-text="resources[lang].exp_gath_title">
+                        </a>
 
-                    <div class="flex flex-col items-start text-left group w-full md:w-[400px] lg:w-[473px]">
-                        <div class="w-full aspect-square overflow-hidden mb-3 relative rounded-sm">
-                            <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?q=80&w=600&auto=format&fit=crop"
-                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                        </div>
-                        <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Company%20Retreat."
-                            target="_blank"
-                            class="font-cinzel-dec font-bold text-xl md:text-2xl text-black border-b-2 border-black pb-1 mb-2 hover:text-[#C5A059] hover:border-[#C5A059] transition-colors"
-                            x-text="resources[lang].exp_retreat"></a>
-                        <p class="font-marcellus text-sm text-[#737373] w-full pr-0 md:pr-4 leading-relaxed mt-6"
-                            x-text="resources[lang].exp_retreat_d"></p>
+                        <p class="font-marcellus text-sm md:text-base text-[#737373] leading-relaxed"
+                            x-text="resources[lang].exp_gath_desc">
+                        </p>
                     </div>
 
                 </div>
@@ -641,12 +893,11 @@
                     x-intersect:enter="$el.classList.add('is-visible')"
                     x-intersect:leave="$el.classList.remove('is-visible')">
                     <div class="absolute top-0 left-0 w-3/4 h-3/4 overflow-hidden z-0 rounded-sm">
-                        <img src="https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=800&auto=format&fit=crop"
-                            class="w-full h-full object-cover opacity-90">
+                        <img src="catering2.jpg" class="w-full h-full object-cover opacity-90">
                     </div>
                     <div
                         class="absolute bottom-0 right-4 md:right-16 w-2/3 h-2/3 overflow-hidden z-10 catering-img-shadow group rounded-sm">
-                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=800&auto=format&fit=crop"
+                        <img src="catering1.png"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                     </div>
                 </div>
@@ -743,42 +994,6 @@
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script>
-        const commonConfig = {
-            spaceBetween: 0,
-            loop: true,
-            grabCursor: true,
-            speed: 1000,
-            effect: "slide",
-            autoplay: {
-                delay: 3500,
-                disableOnInteraction: false
-            }
-        };
-        var swiperGallery = new Swiper(".swiperGallery", {
-            ...commonConfig,
-            slidesPerView: 1, // Mobile: 1 gambar full
-            spaceBetween: 16,
-            autoplay: {
-                delay: 3000,
-                disableOnInteraction: false
-            },
-            breakpoints: {
-                768: {
-                    // PENTING: Ganti ke 'auto' agar mengikuti lebar CSS (883px)
-                    slidesPerView: 'auto',
-                    spaceBetween: 24,
-                }
-            }
-        });
-        var swiperFloor = new Swiper(".swiperFloor", {
-            ...commonConfig,
-            autoplay: {
-                delay: 5000,
-                disableOnInteraction: false
-            }
-        });
-    </script>
 </body>
 
 </html>
