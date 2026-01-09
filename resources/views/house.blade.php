@@ -44,6 +44,14 @@
     </script>
 
     <style>
+        /* --- SOLUSI ZOOM 80% --- */
+        /* Mengubah base font-size dari 16px ke 13px (sekitar 81.25%) */
+        /* Ini akan mengecilkan semua elemen Tailwind (w-, h-, p-, m-, text-) secara proporsional */
+        html {
+            font-size: 13px;
+            height: 100%;
+        }
+
         /* --- VARIABLES --- */
         :root {
             --takato-brown: #4e3726;
@@ -89,11 +97,6 @@
         }
 
         /* --- SCROLL & LAYOUT FIXES --- */
-        html {
-            height: 100%;
-            min-height: 100%;
-        }
-
         body {
             margin: 0;
             padding: 0;
@@ -282,7 +285,7 @@
                 },
 
                 // Hero Slider Logic
-                slides: ['house1.png', 'house2.png', 'house3.png', 'house4.png'],
+                slides: ['housein1.png', 'housein2.png', 'housein3.png', 'housein4.png'],
                 virtualSlides: [],
                 activeIndex: 1,
                 slideInterval: null,
@@ -662,7 +665,8 @@
                             x-html="resources[lang].fac_title"></h2>
                     </div>
                     <figure class="mt-0">
-                        <div class="swiper swiperFloor w-full overflow-hidden relative group rounded-sm bg-white/10">
+                        <div
+                            class="swiper swiperFloor w-full overflow-hidden mb-1 relative group rounded-sm bg-white/10">
                             <div class="swiper-wrapper">
                                 <div class="swiper-slide flex-col items-start justify-start">
                                     <h3 class="font-hatton text-xl md:text-2xl text-black italic w-full text-left -mb-1"
@@ -764,9 +768,9 @@
                     x-intersect:enter="$el.classList.add('is-visible')"
                     x-intersect:leave="$el.classList.remove('is-visible')">
 
-                    <div class="flex flex-col text-left group min-w-0 lg:mt-24">
+                    <div class="flex flex-col text-left group min-w-0 lg:mt-24 items-center">
 
-                        <div class="swiper swiperWedding w-full h-[300px] relative rounded-sm mb-4 bg-gray-200">
+                        <div class="swiper swiperWedding w-full h-[300px] relative rounded-sm mb-2 bg-gray-200">
                             <div class="swiper-wrapper">
                                 <div class="swiper-slide">
                                     <img src="Wedding 1.png" class="w-full h-full object-cover">
@@ -786,7 +790,7 @@
                             </div>
                         </div>
 
-                        <div class="flex justify-center items-center gap-4 mb-6">
+                        <div class="flex justify-center items-center gap-4 mb-4">
                             <button type="button" aria-label="Slide left"
                                 class="prev-wed w-[40px] h-[40px] border border-black rounded-full flex items-center justify-center text-black hover:bg-[#C5A059] hover:border-[#C5A059] hover:text-white transition-all duration-300 group cursor-pointer z-20">
                                 <i class="fas fa-chevron-left text-sm"></i>
@@ -799,11 +803,11 @@
 
                         <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Wedding."
                             target="_blank"
-                            class="font-cinzel-dec font-bold text-2xl md:text-3xl text-black mb-4 tracking-wide border-b-2 border-transparent hover:border-[#C5A059] w-fit transition-colors"
+                            class="self-start font-cinzel-dec items-center font-bold text-2xl md:text-3xl text-black mb-4 tracking-wide border-b-2 border-transparent hover:border-[#C5A059] w-fit transition-colors"
                             x-text="resources[lang].exp_wed_title">
                         </a>
 
-                        <p class="font-marcellus text-sm md:text-base text-[#737373] leading-relaxed"
+                        <p class="font-marcellus text-sm md:text-base text-[#737373] leading-relaxed text-center lg:text-left"
                             x-text="resources[lang].exp_wed_desc">
                         </p>
                     </div>
@@ -861,9 +865,9 @@
                         </div>
                     </div>
 
-                    <div class="flex flex-col text-left group min-w-0 lg:mt-24">
+                    <div class="flex flex-col text-left group min-w-0 lg:mt-24 items-center">
 
-                        <div class="swiper swiperGathering w-full h-[300px] relative rounded-sm mb-4 bg-gray-200">
+                        <div class="swiper swiperGathering w-full h-[300px] relative rounded-sm mb-2 bg-gray-200">
                             <div class="swiper-wrapper">
                                 <div class="swiper-slide">
                                     <img src="Gathering 1.jpeg" class="w-full h-full object-cover">
@@ -877,7 +881,7 @@
                             </div>
                         </div>
 
-                        <div class="flex justify-center items-center gap-4 mb-6">
+                        <div class="flex justify-center items-center gap-4 mb-4">
                             <button type="button" aria-label="Slide left"
                                 class="prev-gath w-[40px] h-[40px] border border-black rounded-full flex items-center justify-center text-black hover:bg-[#C5A059] hover:border-[#C5A059] hover:text-white transition-all duration-300 group cursor-pointer z-20">
                                 <i class="fas fa-chevron-left text-sm"></i>
@@ -890,11 +894,11 @@
 
                         <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Gathering."
                             target="_blank"
-                            class="font-cinzel-dec font-bold text-2xl md:text-3xl text-black mb-4 tracking-wide border-b-2 border-transparent hover:border-[#C5A059] w-fit transition-colors"
+                            class="self-start font-cinzel-dec font-bold text-2xl md:text-3xl text-black mb-4 tracking-wide border-b-2 border-transparent hover:border-[#C5A059] w-fit transition-colors"
                             x-text="resources[lang].exp_gath_title">
                         </a>
 
-                        <p class="font-marcellus text-sm md:text-base text-[#737373] leading-relaxed"
+                        <p class="font-marcellus text-sm md:text-base text-[#737373] leading-relaxed text-center lg:text-left"
                             x-text="resources[lang].exp_gath_desc">
                         </p>
                     </div>
