@@ -19,6 +19,13 @@
     <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
 
     <style>
+        /* --- SOLUSI ZOOM 80% --- */
+        html {
+            font-size: 13px;
+            /* ~80% dari 16px default */
+            height: 100%;
+        }
+
         /* --- VARIABLES --- */
         :root {
             --takato-green-dark: #387a62;
@@ -27,13 +34,13 @@
             --takato-green-text: #006d4f;
         }
 
-        body,
-        html {
+        body {
             margin: 0;
             padding: 0;
             font-family: 'Poppins', sans-serif;
             background-color: var(--takato-beige);
             height: 100%;
+            overflow-x: hidden;
         }
 
         img {
@@ -67,7 +74,9 @@
         }
 
         #gallery {
-            height: 600px;
+            /* Tinggi gallery disesuaikan agar proporsional */
+            height: 60vh;
+            min-height: 500px;
         }
 
         #menu-contact {
@@ -403,19 +412,19 @@
         </section>
 
         <section id="happening" class="flexible-section flex flex-col pt-16 md:pt-28">
-            <div class="relative w-full flex-grow flex flex-col justify-center bg-[#cb6843] min-h-[367px]">
+            <div class="relative w-full flex-grow flex flex-col justify-center bg-[#cb6843] min-h-[250px]">
                 <div
-                    class="px-6 py-12 md:py-0 text-center text-white font-poppins max-w-4xl mx-auto flex-grow flex flex-col justify-center">
+                    class="px-6 py-8 md:py-0 text-center text-white font-poppins max-w-4xl mx-auto flex-grow flex flex-col justify-center">
                     <p class="text-[10px] md:text-base leading-relaxed">
                         <span class="font-bold">Takato Coffee and Kitchen</span> is the embodiment of a warm and
                         friendly culinary experience. Through honest flavors and a family-friendly atmosphere,
                         we present a place where guests can rest, share stories, or simply enjoy time together.
                     </p>
-                    <p class="text-[10px] md:text-base mt-3 md:mt-4 leading-relaxed">
+                    <p class="text-[10px] md:text-base mt-2 md:mt-3 leading-relaxed">
                         Every dish we serve is not just food—but an invitation to feel connected.
                     </p>
                 </div>
-                <div class="triple-line-separator w-full mt-auto mb-4 md:mb-8"></div>
+                <div class="triple-line-separator w-full mt-auto mb-3 md:mb-5"></div>
             </div>
 
             <div
@@ -472,6 +481,24 @@
                         </div>
                     </template>
                 </div>
+
+                <button type="button" @click="prevGallery(); stopGallerySlideshow();"
+                    class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-[40px] h-[40px] md:w-[50px] md:h-[50px] rounded-full bg-white/20 hover:bg-[#387a62] text-white backdrop-blur-sm border border-white/30 flex items-center justify-center transition-all duration-300 group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+
+                <button type="button" @click="nextGallery(); stopGallerySlideshow();"
+                    class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-[40px] h-[40px] md:w-[50px] md:h-[50px] rounded-full bg-white/20 hover:bg-[#387a62] text-white backdrop-blur-sm border border-white/30 flex items-center justify-center transition-all duration-300 group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </button>
 
             </div>
         </section>
