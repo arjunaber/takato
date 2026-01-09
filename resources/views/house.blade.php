@@ -44,11 +44,10 @@
     </script>
 
     <style>
-        /* --- SOLUSI ZOOM 80% --- */
-        /* Mengubah base font-size dari 16px ke 13px (sekitar 81.25%) */
-        /* Ini akan mengecilkan semua elemen Tailwind (w-, h-, p-, m-, text-) secara proporsional */
+        /* --- SOLUSI ZOOM ~80-90% --- */
         html {
             font-size: 13px;
+            /* Mengecilkan skala base font agar terasa seperti zoom out 80-90% */
             height: 100%;
         }
 
@@ -198,27 +197,19 @@
                         fac_item4_d: "From. a spacious villa with. many. rooms available, to a huge outdoor space included parkir area",
                         fac_item5_t: "Nature",
                         fac_item5_d: "Sounds. of birds chirping, leaves rustling. and gentle gentle breeze. with green scenery for. your relaxing stay",
-
-                        // EXPERIENCE SECTION
                         exp_title: "Curated Experiences",
                         exp_wed_title: "Weddings",
                         exp_wed_desc: "Unwind in a spacious setting with lush greenery views, featuring elegant spaces for your sacred vows and accommodation for your closest family members.",
-
                         offer_label: "Direct Booking Special",
                         offer_btn: "LEARN MORE →",
-
                         offer1_title: "Intimate Moments at Takato",
                         offer1_desc: "Create meaningful memories in a private setting — perfect for proposals, bridal showers, recitation, and intimate celebrations with your closest people.",
-
                         offer2_title: "Creative & Social Experience",
                         offer2_desc: "A flexible space designed for creativity — from workshops and community gatherings to mini music sessions and experimental events.",
-
                         offer3_title: "Corporate & Retreat Escape",
                         offer3_desc: "Step away from routine and reconnect your team through focused meetings, team bonding, and private company retreats in a calm environment.",
-
                         exp_gath_title: "Gatherings",
                         exp_gath_desc: "Relax in a spacious area with your choice of garden or rooftop views, featuring ample space for adults and children to bond and play.",
-
                         cat_title: "Takato Catering Services",
                         cat_desc: "Ensure your event is perfect with our in-house catering, offering bespoke menus from authentic Nusantara cuisine to international delights. Available for all events held at Takato House.",
                         cat_btn: "Enquire Now",
@@ -253,27 +244,19 @@
                         fac_item4_d: "Mulai dari bangunan villa yang lapang dengan banyak pilihan kamar, hingga area luar ruangan yang sangat luas termasuk area parkir.",
                         fac_item5_t: "Alam",
                         fac_item5_d: "Suara kicauan burung, gemerisik dedaunan, dan hembusan angin sepoi-sepoi dengan pemandangan hijau untuk pengalaman menginap yang santai.",
-
-                        // EXPERIENCE SECTION (INDONESIAN)
                         exp_title: "Pengalaman Terkurasi",
                         exp_wed_title: "Pernikahan",
                         exp_wed_desc: "Bersantai di tempat yang luas dengan pemandangan hijau yang rimbun, menampilkan ruang elegan untuk janji suci Anda dan akomodasi untuk anggota keluarga terdekat.",
-
                         offer_label: "Spesial Pemesanan Langsung",
                         offer_btn: "PELAJARI LEBIH LANJUT →",
-
                         offer1_title: "Momen Intim di Takato",
                         offer1_desc: "Ciptakan kenangan bermakna dalam suasana privat — sempurna untuk lamaran, bridal shower, pengajian, dan perayaan intim dengan orang-orang terdekat Anda.",
-
                         offer2_title: "Pengalaman Kreatif & Sosial",
                         offer2_desc: "Ruang fleksibel yang dirancang untuk kreativitas — mulai dari lokakarya dan pertemuan komunitas hingga sesi musik mini dan acara eksperimental.",
-
                         offer3_title: "Pelarian Korporat & Retret",
                         offer3_desc: "Menjauh sejenak dari rutinitas dan hubungkan kembali tim Anda melalui pertemuan terfokus, ikatan tim, dan retret perusahaan pribadi di lingkungan yang tenang.",
-
                         exp_gath_title: "Pertemuan",
                         exp_gath_desc: "Bersantai di area luas dengan pilihan pemandangan taman atau atap, menampilkan ruang yang cukup bagi orang dewasa dan anak-anak untuk berkumpul dan bermain.",
-
                         cat_title: "Layanan Katering Takato",
                         cat_desc: "Pastikan acara Anda sempurna dengan katering in-house kami, menawarkan menu khusus dari masakan Nusantara otentik hingga hidangan internasional. Tersedia untuk semua acara yang diadakan di Takato House.",
                         cat_btn: "Tanya Sekarang",
@@ -475,7 +458,9 @@
             <i class="fas fa-times"></i>
         </button>
 
-        <nav class="flex flex-col gap-8 md:gap-10 relative z-10 items-start text-left">
+        <nav
+            class="flex flex-col gap-6 md:gap-10 relative z-10 items-start text-left max-h-[80vh] overflow-y-auto no-scrollbar">
+
             <a href="/house" @click="mobileMenuOpen = false" x-text="resources[lang].menu_houses"
                 class="font-cinzel-dec font-bold text-xl md:text-3xl text-white hover:text-[#dbc06e] transition-colors tracking-wider">
             </a>
@@ -486,7 +471,7 @@
                 class="font-cinzel-dec font-bold text-xl md:text-3xl text-white hover:text-[#dbc06e] transition-colors tracking-wider">
             </a>
             <a href="/login" x-text="resources[lang].menu_login"
-                class="font-cinzel-dec font-bold text-lg md:text-2xl text-white mt-8 md:mt-12 hover:text-[#dbc06e] transition-colors tracking-wider">
+                class="font-cinzel-dec font-bold text-lg md:text-2xl text-white mt-4 hover:text-[#dbc06e] transition-colors tracking-wider">
             </a>
         </nav>
     </div>
@@ -518,15 +503,18 @@
                 </nav>
             </div>
 
-            <div class="w-1/3 flex justify-end items-center gap-4 md:gap-6">
-                <a href="/booking" x-show="isScrolled" x-transition x-text="resources[lang].menu_book"
-                    class="hidden md:block bg-[#f5f5dc] text-[#4e3726] px-5 py-2 text-xs font-bold font-cinzel tracking-widest hover:bg-[#dbc06e] hover:text-[#4e3726] transition-all uppercase rounded-sm shadow-md">
+            <div class="w-1/3 flex justify-end items-center gap-2 md:gap-6">
+                <a href="/booking" x-show="isScrolled" x-transition
+                    class="block bg-[#f5f5dc] text-[#4e3726] px-3 py-1.5 md:px-5 md:py-2 text-[10px] md:text-xs font-bold font-cinzel tracking-widest hover:bg-[#dbc06e] hover:text-[#4e3726] transition-all uppercase rounded-sm shadow-md whitespace-nowrap">
+                    <span class="md:hidden">BOOK</span>
+                    <span class="hidden md:inline" x-text="resources[lang].menu_book"></span>
                 </a>
+
                 <div class="font-libre font-bold text-white text-xs md:text-sm tracking-widest flex items-center">
                     <span class="cursor-pointer hover:text-[#C5A059]"
                         :class="lang === 'en' ? 'border-b border-[#C5A059]' : 'opacity-70'"
                         @click="lang='en'">EN</span>
-                    <span class="mx-2">|</span>
+                    <span class="mx-1 md:mx-2">|</span>
                     <span class="cursor-pointer hover:text-[#C5A059]"
                         :class="lang === 'id' ? 'border-b border-[#C5A059]' : 'opacity-70'"
                         @click="lang='id'">IN</span>
@@ -657,34 +645,35 @@
         <section id="facilities" class="bg-house-bg border-t border-black/10">
             <div class="max-w-[1920px] mx-auto grid grid-cols-1 md:grid-cols-4">
 
-                <div class="col-span-1 md:col-span-2 p-6 md:p-24 md:border-r border-black/15 flex flex-col justify-between animate-on-scroll"
+                <div class="col-span-1 md:col-span-2 p-6 md:p-24 md:border-r border-black/15 flex flex-col justify-between animate-on-scroll mb-10 md:mb-0"
                     x-intersect:enter="$el.classList.add('is-visible')"
                     x-intersect:leave="$el.classList.remove('is-visible')">
                     <div>
                         <h2 class="font-cinzel-dec text-3xl md:text-5xl leading-tight mb-4 text-gradient-animate pb-1"
                             x-html="resources[lang].fac_title"></h2>
                     </div>
+
                     <figure class="mt-0">
                         <div
-                            class="swiper swiperFloor w-full overflow-hidden mb-1 relative group rounded-sm bg-white/10">
+                            class="swiper swiperFloor w-full !h-auto overflow-hidden mb-1 relative group rounded-sm bg-white/10">
                             <div class="swiper-wrapper">
                                 <div class="swiper-slide flex-col items-start justify-start">
                                     <h3 class="font-hatton text-xl md:text-2xl text-black italic w-full text-left -mb-1"
                                         x-text="resources[lang].fac_floor1"></h3>
                                     <img src="floor1.png"
-                                        class="w-full h-[50px] md:h-[300px] object-contain mix-blend-multiply opacity-90 transition-transform duration-700">
+                                        class="w-full h-[300px] md:h-[300px] object-contain mix-blend-multiply opacity-90 transition-transform duration-700">
                                 </div>
                                 <div class="swiper-slide flex-col items-start justify-start">
                                     <h3 class="font-hatton text-xl md:text-2xl text-black italic w-full text-left -mb-1"
                                         x-text="resources[lang].fac_floor2"></h3>
                                     <img src="floor2.png"
-                                        class="w-full h-[50px] md:h-[300px] object-contain mix-blend-multiply opacity-90 transition-transform duration-700">
+                                        class="w-full h-[300px] md:h-[300px] object-contain mix-blend-multiply opacity-90 transition-transform duration-700">
                                 </div>
                             </div>
                         </div>
 
                         <div class="flex justify-center items-center gap-4 -mt-2">
-                            <button type="button" aria-label="Slide left"
+                            <button type="button"
                                 class="prev-fac w-[56px] h-[32px] border border-black rounded-full flex items-center justify-center text-black hover:bg-[#C5A059] hover:border-[#C5A059] hover:text-white transition-all duration-300 group cursor-pointer z-20">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                     viewBox="0 0 25 8" fill="currentColor" class="transform rotate-180 w-6">
@@ -693,7 +682,7 @@
                                         fill="currentColor"></path>
                                 </svg>
                             </button>
-                            <button type="button" aria-label="Slide right"
+                            <button type="button"
                                 class="next-fac w-[56px] h-[32px] border border-black rounded-full flex items-center justify-center text-black hover:bg-[#C5A059] hover:border-[#C5A059] hover:text-white transition-all duration-300 group cursor-pointer z-20">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                     viewBox="0 0 25 8" fill="currentColor" class="w-6">
@@ -704,7 +693,7 @@
                             </button>
                         </div>
 
-                        <figcaption class="font-marcellus text-[10px] md:text-xs text-[#737373] italic mt-2"
+                        <figcaption class="font-marcellus text-[10px] md:text-xs text-[#737373] italic mt-4 block"
                             x-text="resources[lang].fac_caption"></figcaption>
                     </figure>
                 </div>

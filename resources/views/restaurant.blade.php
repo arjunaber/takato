@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
@@ -19,10 +19,10 @@
     <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
 
     <style>
-        /* --- SOLUSI ZOOM 80% --- */
+        /* --- ZOOM OUT 90% --- */
         html {
-            font-size: 13px;
-            /* ~80% dari 16px default */
+            /* 14.4px is 90% of default 16px */
+            font-size: 14.4px;
             height: 100%;
         }
 
@@ -67,6 +67,7 @@
 
         #home {
             height: 100vh;
+            height: 100dvh;
         }
 
         #happening {
@@ -74,9 +75,15 @@
         }
 
         #gallery {
-            /* Tinggi gallery disesuaikan agar proporsional */
-            height: 60vh;
-            min-height: 500px;
+            /* Mobile: Height menyesuaikan aspect ratio square */
+            height: auto;
+        }
+
+        @media (min-width: 768px) {
+            #gallery {
+                /* Desktop: Fixed height */
+                height: 600px;
+            }
         }
 
         #menu-contact {
@@ -132,13 +139,16 @@
                 isScrolled: false,
                 isLoading: true,
 
+                // Responsive Check
+                isMobile: window.innerWidth < 768,
+
                 // ==========================================
-                // LOGIKA SLIDER HOME (1 Gambar per slide)
+                // LOGIKA SLIDER HOME
                 // ==========================================
                 originalSlides: ['headercafe.png'],
 
                 // ==========================================
-                // LOGIKA SLIDER GALLERY (3 Gambar per slide)
+                // LOGIKA SLIDER GALLERY
                 // ==========================================
                 galleryOriginalImages: [
                     'Gallery 1.png',
@@ -147,7 +157,7 @@
                     'Gallery 7.png',
                 ],
                 galleryVirtualSlides: [],
-                galleryActiveIndex: 3, // Start dari 3 karena kita clone 3 item di awal
+                galleryActiveIndex: 3,
                 galleryInterval: null,
                 galleryTransitionDuration: '0.5s',
                 isGalleryDragging: false,
@@ -166,19 +176,17 @@
                 },
 
                 init() {
-                    // 1. Setup Home Slider (Clone 1 depan, 1 belakang)
                     this.virtualSlides = [
                         this.originalSlides[this.originalSlides.length - 1],
                         ...this.originalSlides,
                         this.originalSlides[0]
                     ];
 
-                    // 2. Setup Gallery Slider (Clone 3 depan, 3 belakang untuk tampilan 3 kolom)
                     const gImgs = this.galleryOriginalImages;
                     this.galleryVirtualSlides = [
-                        ...gImgs.slice(-3), // Ambil 3 terakhir taruh depan
-                        ...gImgs, // Gambar asli
-                        ...gImgs.slice(0, 3) // Ambil 3 pertama taruh belakang
+                        ...gImgs.slice(-3),
+                        ...gImgs,
+                        ...gImgs.slice(0, 3)
                     ];
 
                     setTimeout(() => {
@@ -186,11 +194,14 @@
                         this.startSlideshow();
                         this.startGallerySlideshow();
                     }, 2500);
+
+                    // Listener for resize
+                    window.addEventListener('resize', () => {
+                        this.isMobile = window.innerWidth < 768;
+                    });
                 },
 
-                // ========================
-                // FUNGSI HOME
-                // ========================
+                // HOME FUNCTIONS
                 startSlideshow() {
                     if (this.slideInterval) clearInterval(this.slideInterval);
                     this.slideInterval = setInterval(() => {
@@ -200,7 +211,6 @@
                 stopSlideshow() {
                     clearInterval(this.slideInterval);
                 },
-
                 nextSlide() {
                     if (this.isDragging) return;
                     this.transitionDuration = '0.5s';
@@ -223,8 +233,6 @@
                         }
                     }, 500);
                 },
-
-                // Touch Home
                 touchStart(e) {
                     this.stopSlideshow();
                     this.isDragging = true;
@@ -244,9 +252,7 @@
                     this.startSlideshow();
                 },
 
-                // ========================
-                // FUNGSI GALLERY
-                // ========================
+                // GALLERY FUNCTIONS
                 startGallerySlideshow() {
                     if (this.galleryInterval) clearInterval(this.galleryInterval);
                     this.galleryInterval = setInterval(() => {
@@ -256,7 +262,6 @@
                 stopGallerySlideshow() {
                     clearInterval(this.galleryInterval);
                 },
-
                 nextGallery() {
                     if (this.isGalleryDragging) return;
                     this.galleryTransitionDuration = '0.5s';
@@ -270,26 +275,17 @@
                 },
                 handleGalleryInfiniteLoop() {
                     setTimeout(() => {
-                        // Total item: 3 (clone) + N (asli) + 3 (clone)
-                        // Batas kanan: index mencapai (Total - 3)
                         if (this.galleryActiveIndex >= this.galleryVirtualSlides.length - 3) {
                             this.galleryTransitionDuration = '0s';
-                            // Reset ke index 3 (item asli pertama) + sisa langkah
-                            // Rumus simpel: Index sekarang dikurangi jumlah item asli
                             this.galleryActiveIndex = this.galleryActiveIndex - this
                                 .galleryOriginalImages.length;
-                        }
-                        // Batas kiri: index kurang dari 3
-                        else if (this.galleryActiveIndex < 3) {
+                        } else if (this.galleryActiveIndex < 3) {
                             this.galleryTransitionDuration = '0s';
-                            // Loncat ke belakang: Index sekarang ditambah jumlah item asli
                             this.galleryActiveIndex = this.galleryActiveIndex + this
                                 .galleryOriginalImages.length;
                         }
                     }, 500);
                 },
-
-                // Touch Gallery
                 galleryTouchStart(e) {
                     this.stopGallerySlideshow();
                     this.isGalleryDragging = true;
@@ -308,8 +304,6 @@
                     this.galleryDragOffset = 0;
                     this.startGallerySlideshow();
                 },
-
-                // Helper
                 getPositionX(e) {
                     return e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
                 }
@@ -412,19 +406,19 @@
         </section>
 
         <section id="happening" class="flexible-section flex flex-col pt-16 md:pt-28">
-            <div class="relative w-full flex-grow flex flex-col justify-center bg-[#cb6843] min-h-[250px]">
+            <div class="relative w-full flex-grow flex flex-col justify-center bg-[#cb6843] min-h-[367px]">
                 <div
-                    class="px-6 py-8 md:py-0 text-center text-white font-poppins max-w-4xl mx-auto flex-grow flex flex-col justify-center">
+                    class="px-6 py-12 md:py-0 text-center text-white font-poppins max-w-4xl mx-auto flex-grow flex flex-col justify-center">
                     <p class="text-[10px] md:text-base leading-relaxed">
                         <span class="font-bold">Takato Coffee and Kitchen</span> is the embodiment of a warm and
                         friendly culinary experience. Through honest flavors and a family-friendly atmosphere,
                         we present a place where guests can rest, share stories, or simply enjoy time together.
                     </p>
-                    <p class="text-[10px] md:text-base mt-2 md:mt-3 leading-relaxed">
+                    <p class="text-[10px] md:text-base mt-3 md:mt-4 leading-relaxed">
                         Every dish we serve is not just food—but an invitation to feel connected.
                     </p>
                 </div>
-                <div class="triple-line-separator w-full mt-auto mb-3 md:mb-5"></div>
+                <div class="triple-line-separator w-full mt-auto mb-4 md:mb-8"></div>
             </div>
 
             <div
@@ -465,17 +459,18 @@
             </div>
 
             <div
-                class="relative w-full flex-grow overflow-hidden flex items-center group cursor-grab active:cursor-grabbing">
+                class="relative w-full aspect-square md:aspect-auto md:h-full flex-grow overflow-hidden flex items-center group cursor-grab active:cursor-grabbing">
 
                 <div class="flex h-full w-full"
-                    :style="`transform: translateX(calc(-${galleryActiveIndex * (100/3)}% + ${galleryDragOffset}px)); transition-duration: ${galleryTransitionDuration}; transition-property: transform; transition-timing-function: ease-out;`"
+                    :style="`transform: translateX(calc(-${galleryActiveIndex * (isMobile ? 100 : 100/3)}% + ${galleryDragOffset}px)); transition-duration: ${galleryTransitionDuration}; transition-property: transform; transition-timing-function: ease-out;`"
                     @touchstart="galleryTouchStart($event)" @touchmove="galleryTouchMove($event)"
                     @touchend="galleryTouchEnd()" @mousedown="galleryTouchStart($event)"
                     @mousemove="galleryTouchMove($event)" @mouseup="galleryTouchEnd()"
                     @mouseleave="galleryTouchEnd()">
 
                     <template x-for="(img, index) in galleryVirtualSlides" :key="index">
-                        <div class="w-1/3 shrink-0 h-full border-r border-white/50 relative select-none">
+                        <div class="shrink-0 h-full border-r border-white/50 relative select-none"
+                            :class="isMobile ? 'w-full' : 'w-1/3'">
                             <img :src="img" class="w-full h-full object-cover pointer-events-none block"
                                 draggable="false">
                         </div>
@@ -483,7 +478,7 @@
                 </div>
 
                 <button type="button" @click="prevGallery(); stopGallerySlideshow();"
-                    class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-[40px] h-[40px] md:w-[50px] md:h-[50px] rounded-full bg-white/20 hover:bg-[#387a62] text-white backdrop-blur-sm border border-white/30 flex items-center justify-center transition-all duration-300 group">
+                    class="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-20 w-[40px] h-[40px] md:w-[50px] md:h-[50px] rounded-full bg-white/20 hover:bg-[#387a62] text-white backdrop-blur-sm border border-white/30 flex items-center justify-center transition-all duration-300 group shadow-lg active:scale-95">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
@@ -492,7 +487,7 @@
                 </button>
 
                 <button type="button" @click="nextGallery(); stopGallerySlideshow();"
-                    class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-[40px] h-[40px] md:w-[50px] md:h-[50px] rounded-full bg-white/20 hover:bg-[#387a62] text-white backdrop-blur-sm border border-white/30 flex items-center justify-center transition-all duration-300 group">
+                    class="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-20 w-[40px] h-[40px] md:w-[50px] md:h-[50px] rounded-full bg-white/20 hover:bg-[#387a62] text-white backdrop-blur-sm border border-white/30 flex items-center justify-center transition-all duration-300 group shadow-lg active:scale-95">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
@@ -556,13 +551,14 @@
                     </h2>
                 </div>
 
-                <div class="flex flex-row w-full items-stretch">
+                <div class="flex flex-col md:flex-row w-full items-stretch">
 
-                    <div class="w-1/2 relative border-r-2 md:border-r-4 border-black">
+                    <div
+                        class="w-full md:w-1/2 relative border-b-2 md:border-b-0 md:border-r-4 border-black h-[250px] md:h-auto">
                         <img src="samping rsvp.png" class="absolute inset-0 w-full h-full object-cover block">
                     </div>
 
-                    <div class="w-1/2 bg-[#cb6843] relative flex flex-row items-stretch">
+                    <div class="w-full md:w-1/2 bg-[#cb6843] relative flex flex-row items-stretch min-h-[200px]">
 
                         <div
                             class="w-3/4 py-6 md:py-16 px-4 md:px-8 flex flex-col justify-center text-left text-black font-poppins border-r-2 md:border-r-4 border-black">
@@ -579,7 +575,7 @@
                         <div class="w-1/4 py-6 md:py-16 flex items-center justify-center">
                             <a href="https://wa.me/628131214065?text=Halo%20Takato%20Coffee%20%26%20Kitchen%2C%20saya%20ingin%20melakukan%20reservasi.%0A%0ANama%20%3A%20%0ATanggal%20%3A%20%0AWaktu%20%3A%20%0APax%20%3A%20"
                                 target="_blank"
-                                class="text-black font-bold text-sm md:text-2xl hover:text-black/70 transition-colors uppercase tracking-widest">
+                                class="text-black font-bold text-sm md:text-2xl hover:text-black/70 transition-colors uppercase tracking-widest rotate-0 md:rotate-0">
                                 RSVP
                             </a>
                         </div>
@@ -637,12 +633,14 @@
 
                     <ul
                         class="flex flex-col md:flex-row items-center md:items-start justify-center md:justify-start gap-4 md:gap-8 font-marcellus">
+
                         <li>
                             <a href="https://wa.me/628131214065" target="_blank"
                                 class="hover:text-[#cb6843] transition-colors flex items-center justify-center md:justify-start gap-2 whitespace-nowrap">
                                 <i class="fab fa-whatsapp"></i> +62 813-1214-065
                             </a>
                         </li>
+
                         <li>
                             <a href="mailto:info.takato@gmail.com"
                                 class="hover:text-[#cb6843] transition-colors flex items-center justify-center md:justify-start gap-2 whitespace-nowrap">

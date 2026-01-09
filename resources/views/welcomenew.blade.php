@@ -62,9 +62,11 @@
             font-family: 'Marcellus', serif;
         }
 
-        /* --- SCROLL SNAP --- */
+        /* --- SCROLL SNAP & RESPONSIVE LAYOUT --- */
         .snap-container {
             height: 100vh;
+            height: 100dvh;
+            /* Support for dynamic mobile height */
             width: 100%;
             overflow-y: scroll;
             scroll-snap-type: y mandatory;
@@ -74,19 +76,26 @@
         .snap-section {
             scroll-snap-align: start;
             min-height: 100vh;
+            min-height: 100dvh;
             width: 100%;
             position: relative;
             overflow: hidden;
+            /* Default overflow hidden */
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
+        /* Mobile specific adjustments to prevent cut-off content */
         @media (max-width: 768px) {
             .snap-section {
                 height: auto;
-                padding-top: 5rem;
+                /* Allow auto height on mobile */
+                min-height: 100dvh;
+                padding-top: 4rem;
                 padding-bottom: 2rem;
+                overflow-y: auto;
+                /* Allow internal scrolling if content is huge */
             }
         }
 
@@ -235,15 +244,6 @@
                 isLoading: true,
                 lang: 'EN',
 
-                // Gallery Logic
-                galleryActiveIndex: 1, // Start middle (clone logic)
-                galleryImages: ['Gallery 1.png', 'Gallery 3.png',
-                    'Gallery 5.png'
-                ], // Ganti dengan gambar gallery asli
-                galleryVirtualSlides: [],
-                galleryTransition: '0.5s',
-                galleryInterval: null,
-
                 resources: {
                     ID: {
                         menu_house: "House",
@@ -307,32 +307,7 @@
                     setTimeout(() => {
                         this.isLoading = false;
                     }, 3000);
-
-                    // Initialize Gallery Slider
-                    this.initGallery();
-                },
-
-                initGallery() {
-                    // Simple infinite loop logic: Clone last to first, first to last
-                    this.galleryVirtualSlides = [
-                        this.galleryImages[this.galleryImages.length - 1],
-                        ...this.galleryImages,
-                        this.galleryImages[0]
-                    ];
-                },
-
-                handleGalleryLoop() {
-                    setTimeout(() => {
-                        if (this.galleryActiveIndex >= this.galleryVirtualSlides.length - 1) {
-                            this.galleryTransition = '0s';
-                            this.galleryActiveIndex = 1;
-                        } else if (this.galleryActiveIndex <= 0) {
-                            this.galleryTransition = '0s';
-                            this.galleryActiveIndex = this.galleryVirtualSlides.length - 2;
-                        }
-                    }, 500);
                 }
-
             }))
         })
     </script>
@@ -341,8 +316,7 @@
 <body x-data="app">
 
     <div id="loading-screen" :class="!isLoading ? 'loader-hidden' : ''">
-        <div class="water-fill-text tracking-widest text-4xl md:text-7xl uppercase z-10" data-text="TAKATO">TAKATO
-        </div>
+        <div class="water-fill-text tracking-widest text-4xl md:text-7xl uppercase z-10" data-text="TAKATO">TAKATO</div>
     </div>
 
     <div x-show="mobileMenuOpen"
@@ -404,7 +378,7 @@
 
     <main class="snap-container" @scroll="isScrolled = ($el.scrollTop > 50)">
 
-        <section id="home" class="snap-section bg-black h-screen" x-data="{ inView: true }"
+        <section id="home" class="snap-section bg-black h-screen w-full" x-data="{ inView: true }"
             x-intersect:enter="inView = true" x-intersect:leave="inView = false">
 
             <div class="absolute inset-0 z-0">
@@ -412,23 +386,23 @@
                 <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/70"></div>
             </div>
 
-            <div class="relative z-10 text-center px-4 w-full max-w-7xl mt-10 animate-on-scroll"
+            <div class="relative z-10 text-center px-4 w-full max-w-7xl mt-0 md:mt-10 animate-on-scroll"
                 :class="(!isLoading && inView) ? 'is-visible' : ''">
 
                 <h1
-                    class="font-cinzel-dec font-bold text-3xl sm:text-4xl md:text-6xl lg:text-7xl leading-tight luxury-gradient-text mb-12 md:mb-24 drop-shadow-2xl tracking-wide">
+                    class="font-cinzel-dec font-bold text-3xl sm:text-4xl md:text-6xl lg:text-7xl leading-tight luxury-gradient-text mb-8 md:mb-24 drop-shadow-2xl tracking-wide">
                     <span x-text="resources[lang].hero_title_1"></span><br>
                     <span class="text-2xl sm:text-3xl md:text-5xl lg:text-6xl"
                         x-text="resources[lang].hero_title_2"></span>
                 </h1>
 
                 <div
-                    class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-16 text-white font-cinzel font-bold tracking-widest text-[10px] md:text-sm drop-shadow-md">
+                    class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-16 text-white font-cinzel font-bold tracking-widest text-[12px] md:text-sm drop-shadow-md">
                     <a href="#house-resto" x-text="resources[lang].explore_house"
                         class="hover-underline mt-0 uppercase transition-all hover:text-[#dbc06e] pt-2">
                     </a>
                     <a href="/booking" x-text="resources[lang].check_avail"
-                        class="md:hover-underline uppercase text-[#dbc06e] transition-all hover:text-white border border-[#dbc06e] px-4 py-2 md:border-none md:p-0 md:mt-12">
+                        class="md:hover-underline uppercase text-[#dbc06e] transition-all hover:text-white border border-[#dbc06e] px-6 py-3 md:border-none md:p-0 md:mt-12">
                     </a>
                     <a href="#house-resto" x-text="resources[lang].explore_resto"
                         class="hover-underline mt-0 uppercase transition-all hover:text-[#dbc06e] pt-2">
@@ -437,13 +411,13 @@
             </div>
         </section>
 
-        <section id="group" class="snap-section bg-[#f5f5dc] relative overflow-hidden">
+        <section id="group" class="snap-section bg-[#f5f5dc] relative overflow-hidden flex flex-col justify-center">
             <img src="ranting.png"
                 class="hidden lg:block absolute -left-[25%] -top-[10%] h-[120%] w-auto max-w-none opacity-30 pointer-events-none mix-blend-multiply object-contain object-left">
             <img src="ranting.png"
                 class="hidden lg:block absolute -right-[25%] -top-[10%] h-[120%] w-auto max-w-none opacity-30 scale-x-[-1] pointer-events-none mix-blend-multiply object-contain object-left">
 
-            <div class="w-full max-w-5xl px-4 md:px-6 mx-auto text-center z-10 animate-on-scroll py-10"
+            <div class="w-full max-w-5xl px-6 md:px-6 mx-auto text-center z-10 animate-on-scroll py-12 md:py-10"
                 x-intersect:enter="$el.classList.add('is-visible')"
                 x-intersect:leave="$el.classList.remove('is-visible')">
 
@@ -465,14 +439,14 @@
 
         <section id="house-resto" class="snap-section bg-[#f5f5dc] px-4 md:px-12 py-12 md:py-0">
             <div
-                class="max-w-[1920px] mx-auto w-full flex flex-col md:flex-row gap-8 md:gap-6 h-full items-center justify-center relative">
+                class="max-w-[1920px] mx-auto w-full flex flex-col md:flex-row gap-10 md:gap-6 h-full items-center justify-center relative">
 
                 <div class="w-full md:w-1/2 flex flex-col h-auto animate-on-scroll"
                     x-intersect:enter="$el.classList.add('is-visible')"
                     x-intersect:leave="$el.classList.remove('is-visible')">
 
                     <a href="/house" class="block w-full">
-                        <div class="relative w-full h-[35vh] md:h-[70vh] overflow-hidden group mb-4 md:mb-6">
+                        <div class="relative w-full h-[40vh] md:h-[70vh] overflow-hidden group mb-4 md:mb-6">
                             <img src="standard 2.png"
                                 class="w-full h-full object-cover transition-transform duration-[800ms] group-hover:scale-110">
                             <div
@@ -483,7 +457,7 @@
                                 <img src="house-logo.png"
                                     onerror="this.src='https://placehold.co/150x150/000000/ffffff/png?text=VIEW'"
                                     alt="View"
-                                    class="w-50 md:w-56 h-auto object-contain invert brightness-0 filter">
+                                    class="w-40 md:w-56 h-auto object-contain invert brightness-0 filter">
                             </div>
                         </div>
                     </a>
@@ -494,7 +468,7 @@
                                 class="font-hatton font-normal text-xl md:text-2xl text-black hover-underline hover-underline-dark">
                             </a>
                         </h3>
-                        <p class="font-marcellus font-normal text-black text-[9px] md:text-xs tracking-[0.2em]"
+                        <p class="font-marcellus font-normal text-black text-[10px] md:text-xs tracking-[0.2em] leading-relaxed"
                             x-text="resources[lang].house_card_sub">
                         </p>
                     </div>
@@ -505,7 +479,7 @@
                     x-intersect:leave="$el.classList.remove('is-visible')">
 
                     <a href="/restaurant" class="block w-full">
-                        <div class="relative w-full h-[35vh] md:h-[70vh] overflow-hidden group mb-4 md:mb-6">
+                        <div class="relative w-full h-[40vh] md:h-[70vh] overflow-hidden group mb-4 md:mb-6">
                             <img src="standard.png"
                                 onerror="this.src='https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1000&auto=format&fit=crop'"
                                 class="w-full h-full object-cover transition-transform duration-[800ms] group-hover:scale-110">
@@ -528,7 +502,7 @@
                                 class="font-hatton font-normal text-xl md:text-2xl text-black hover-underline hover-underline-dark">
                             </a>
                         </h3>
-                        <p class="font-marcellus font-normal text-black text-[9px] md:text-xs tracking-[0.2em]"
+                        <p class="font-marcellus font-normal text-black text-[10px] md:text-xs tracking-[0.2em] leading-relaxed"
                             x-text="resources[lang].resto_card_sub">
                         </p>
                     </div>
@@ -537,32 +511,33 @@
             </div>
         </section>
 
-        <section id="partnership" class="snap-section bg-[#f8f9f0] relative overflow-hidden" x-data="{
-            status: 'idle', // idle, loading, success, error
-            sendEmail(e) {
-                this.status = 'loading';
-                const formData = new FormData(e.target);
-        
-                fetch('https://script.google.com/macros/s/AKfycbz8tpAIgyUBvp_xNwfvH2icGMQAIn722gOk03HdU-UdySpKST1pSk9nBXhqFipKw2_I/exec', { // TEMPEL URL DI SINI
-                        method: 'POST',
-                        mode: 'no-cors',
-                        body: formData
-                    })
-                    .then(() => {
-                        this.status = 'success';
-                        e.target.reset();
-                    })
-                    .catch(() => {
-                        this.status = 'error';
-                    });
-            }
-        }">
+        <section id="partnership" class="snap-section bg-[#f8f9f0] relative overflow-hidden py-16 md:py-0"
+            x-data="{
+                status: 'idle',
+                sendEmail(e) {
+                    this.status = 'loading';
+                    const formData = new FormData(e.target);
+            
+                    fetch('https://script.google.com/macros/s/AKfycbz8tpAIgyUBvp_xNwfvH2icGMQAIn722gOk03HdU-UdySpKST1pSk9nBXhqFipKw2_I/exec', {
+                            method: 'POST',
+                            mode: 'no-cors',
+                            body: formData
+                        })
+                        .then(() => {
+                            this.status = 'success';
+                            e.target.reset();
+                        })
+                        .catch(() => {
+                            this.status = 'error';
+                        });
+                }
+            }">
 
             <div
-                class="w-full max-w-7xl mx-auto px-4 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 items-center relative z-10 h-full py-10 md:py-0">
+                class="w-full max-w-7xl mx-auto px-4 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 items-center relative z-10 h-full">
 
                 <div class="animate-on-scroll" x-intersect:enter="$el.classList.add('is-visible')">
-                    <h2 class="font-cinzel-dec font-bold text-2xl md:text-5xl text-[#4e3726] mb-6 md:mb-10">
+                    <h2 class="font-cinzel-dec font-bold text-3xl md:text-5xl text-[#4e3726] mb-6 md:mb-10">
                         Partnership</h2>
 
                     <template x-if="status === 'success'">
@@ -596,7 +571,7 @@
                         </div>
 
                         <button type="submit" :disabled="status === 'loading'"
-                            class="bg-[#4e3726] text-[#f5f5dc] px-10 py-3 font-cinzel text-sm uppercase tracking-[0.2em] hover:bg-black transition-all">
+                            class="bg-[#4e3726] text-[#f5f5dc] px-10 py-3 font-cinzel text-sm uppercase tracking-[0.2em] hover:bg-black transition-all w-full md:w-auto">
                             <span x-text="status === 'loading' ? 'SENDING...' : 'SEND'"></span>
                         </button>
 
@@ -605,11 +580,15 @@
                     </form>
                 </div>
 
-                <div class="font-marcellus text-[#4e3726]">
+                <div class="font-marcellus text-[#4e3726] hidden lg:block">
                     <h3 class="text-2xl md:text-4xl mb-4">TAKATO'S HIDEOUT</h3>
                     <p>Jalan Babakan Palasari, No. 1,</p>
                     <p>Cijeruk, Kab. Bogor.</p>
                     <p class="mt-6 font-bold">(+62) 813 1214 035</p>
+                </div>
+                <div class="font-marcellus text-[#4e3726] lg:hidden text-center mt-4">
+                    <p class="text-sm font-bold">(+62) 813 1214 035</p>
+                    <p class="text-xs opacity-80">Jalan Babakan Palasari, No. 1, Cijeruk</p>
                 </div>
             </div>
         </section>

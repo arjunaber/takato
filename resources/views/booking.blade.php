@@ -34,16 +34,31 @@
             --cal-text: #4e3726;
             --cal-available: #fcfcf9;
             --cal-booked: #9CA3AF;
-            /* Grey for Booked */
             --cal-event: #EAB308;
-            /* Gold for Events */
             --cal-selected: #4e3726;
+        }
+
+        /* --- RESPONSIVE FONT SIZING (ZOOM LOGIC) --- */
+        html {
+            /* Mobile: Font normal agar terbaca (14px/16px) */
+            font-size: 14px;
+            height: 100%;
+        }
+
+        @media (min-width: 1024px) {
+            html {
+                /* Desktop: Zoom out effect (kecil elegan ~80%) */
+                font-size: 12.5px;
+            }
         }
 
         body {
             font-family: 'Marcellus', serif;
             background-color: var(--takato-beige);
             color: var(--takato-brown);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
         }
 
         /* Font Classes */
@@ -71,6 +86,22 @@
             box-shadow: 0 4px 20px rgba(78, 55, 38, 0.1);
             font-family: 'Marcellus', serif;
             border: 1px solid rgba(78, 55, 38, 0.1);
+        }
+
+        /* Mobile Calendar Padding Adjustment */
+        @media (max-width: 768px) {
+            #booking-calendar {
+                padding: 10px;
+            }
+
+            .fc-toolbar-title {
+                font-size: 1.1rem !important;
+            }
+
+            .fc-header-toolbar {
+                flex-direction: column;
+                gap: 10px;
+            }
         }
 
         .fc-toolbar-title {
@@ -106,7 +137,6 @@
             background-color: rgba(219, 192, 110, 0.2) !important;
         }
 
-        /* Disable Cursor for Booked */
         .cursor-not-allowed {
             cursor: not-allowed !important;
             pointer-events: auto;
@@ -123,15 +153,10 @@
             cursor: not-allowed;
         }
 
-        /* Past Days */
         .fc-day-past {
             background-color: #f3f3f3 !important;
             cursor: not-allowed !important;
             opacity: 0.6;
-        }
-
-        .fc-day-past:hover {
-            background-color: #f3f3f3 !important;
         }
 
         .fc-day-today {
@@ -142,7 +167,6 @@
             opacity: 1 !important;
         }
 
-        /* --- TEXT WHITE ON SELECTED --- */
         .fc-daygrid-day-frame {
             position: relative;
             z-index: 1;
@@ -201,22 +225,6 @@
             color: var(--takato-brown);
         }
 
-        .btn-outline-takato {
-            background-color: transparent;
-            border: 1px solid var(--takato-brown);
-            color: var(--takato-brown);
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            font-family: 'Cinzel', serif;
-            letter-spacing: 0.1em;
-            border-radius: 0;
-        }
-
-        .btn-outline-takato:hover {
-            background-color: var(--takato-brown);
-            color: var(--takato-beige);
-        }
-
         .custom-scrollbar::-webkit-scrollbar {
             width: 4px;
         }
@@ -229,101 +237,164 @@
             background: #4e3726;
             border-radius: 4px;
         }
+
+        /* Mobile Menu Transitions */
+        .mobile-menu-enter {
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-menu-enter-start {
+            opacity: 0;
+        }
+
+        .mobile-menu-enter-end {
+            opacity: 1;
+        }
+
+        .mobile-menu-leave {
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-menu-leave-start {
+            opacity: 1;
+        }
+
+        .mobile-menu-leave-end {
+            opacity: 0;
+        }
     </style>
 </head>
 
 <body x-data="bookingApp()" class="flex flex-col min-h-screen">
 
+    <div x-show="mobileMenuOpen"
+        class="fixed inset-0 z-[100] bg-[#4e3726] flex flex-col justify-center items-start pl-8 md:pl-32 transition-opacity duration-500 overflow-hidden"
+        x-transition:enter="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="opacity-100"
+        x-transition:leave-end="opacity-0" style="display: none;">
+
+        <button @click="mobileMenuOpen = false"
+            class="absolute top-8 left-8 text-[#f5f5dc] text-3xl md:text-4xl hover:rotate-90 transition-transform z-50">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <nav class="flex flex-col gap-8 md:gap-10 relative z-10 items-start text-left">
+            <a href="/house"
+                class="font-cinzel-dec font-bold text-xl md:text-3xl text-white hover:text-[#dbc06e] transition-colors tracking-wider">
+                House
+            </a>
+            <a href="/restaurant"
+                class="font-cinzel-dec font-bold text-xl md:text-3xl text-white hover:text-[#dbc06e] transition-colors tracking-wider">
+                Coffee & Kitchen
+            </a>
+            <a href="/#partnership"
+                class="font-cinzel-dec font-bold text-xl md:text-3xl text-white hover:text-[#dbc06e] transition-colors tracking-wider">
+                Partnership
+            </a>
+            <a href="/login"
+                class="font-cinzel-dec font-bold text-lg md:text-2xl text-white mt-8 md:mt-12 hover:text-[#dbc06e] transition-colors tracking-wider">
+                Login
+            </a>
+        </nav>
+    </div>
+
     <nav
-        class="fixed top-0 left-0 w-full z-50 py-8 px-4 md:px-12 transition-all duration-500 border-b border-[#4e3726]/10 bg-[#f5f5dc]">
+        class="fixed top-0 left-0 w-full z-50 py-4 md:py-8 px-4 md:px-12 transition-all duration-500 border-b border-[#4e3726]/10 bg-[#f5f5dc]">
         <div class="flex justify-between items-center max-w-[1920px] mx-auto w-full relative">
-            <button
-                class="text-[#4e3726] text-xl md:text-3xl focus:outline-none hover:text-[#dbc06e] transition-colors md:hidden">
+
+            <button @click="mobileMenuOpen = true"
+                class="text-[#4e3726] text-2xl md:text-3xl focus:outline-none hover:text-[#dbc06e] transition-colors">
                 <i class="fas fa-bars"></i>
             </button>
+
             <a href="/"
-                class="font-libre font-bold text-2xl md:text-4xl text-[#4e3726] tracking-widest absolute left-1/2 transform -translate-x-1/2 transition-colors">
+                class="font-libre font-bold text-xl md:text-4xl text-[#4e3726] tracking-widest absolute left-1/2 transform -translate-x-1/2 transition-colors">
                 TAKATO
             </a>
+
+            <div class="hidden md:block w-8"></div>
         </div>
     </nav>
 
-    <header class="pt-40 pb-12 px-6 text-center bg-[#4e3726] text-[#f5f5dc] relative overflow-hidden">
+    <header class="pt-28 md:pt-40 pb-8 md:pb-12 px-6 text-center bg-[#4e3726] text-[#f5f5dc] relative overflow-hidden">
         <div class="absolute inset-0 opacity-10">
             <img src="https://www.transparenttextures.com/patterns/cubes.png" class="w-full h-full object-cover">
         </div>
         <div class="relative z-10 animate-on-scroll">
-            <h1 class="font-cinzel-dec text-3xl md:text-5xl font-bold mb-4 tracking-wider text-[#dbc06e]">Reserve Your
-                Sanctuary</h1>
-            <p class="font-marcellus text-sm md:text-lg opacity-90 max-w-2xl mx-auto leading-relaxed">
+            <h1 class="font-cinzel-dec text-2xl md:text-5xl font-bold mb-3 md:mb-4 tracking-wider text-[#dbc06e]">
+                Reserve Your Sanctuary
+            </h1>
+            <p class="font-marcellus text-xs md:text-lg opacity-90 max-w-2xl mx-auto leading-relaxed px-4">
                 Select Check-in date, then select Check-out date.
             </p>
         </div>
     </header>
 
-    <main class="flex-grow max-w-7xl mx-auto px-4 md:px-6 py-16 w-full">
-        <div class="grid lg:grid-cols-3 gap-12">
+    <main class="flex-grow max-w-7xl mx-auto px-4 md:px-6 py-8 md:py-16 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12">
 
             <div class="lg:col-span-2">
                 <div id="booking-calendar"></div>
 
                 <div
-                    class="mt-8 flex flex-wrap gap-6 text-sm justify-center md:justify-start font-marcellus uppercase tracking-wider text-[#4e3726]">
+                    class="mt-6 md:mt-8 flex flex-wrap gap-4 md:gap-6 text-xs md:text-sm justify-center md:justify-start font-marcellus uppercase tracking-wider text-[#4e3726]">
                     <div class="flex items-center gap-2">
-                        <div class="w-4 h-4 border border-[#4e3726]" style="background-color: var(--cal-available);">
-                        </div>
+                        <div class="w-3 h-3 md:w-4 md:h-4 border border-[#4e3726]"
+                            style="background-color: var(--cal-available);"></div>
                         <span>Available</span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <div class="w-4 h-4" style="background-color: var(--takato-brown);"></div>
-                        <span>Check-in / Out</span>
+                        <div class="w-3 h-3 md:w-4 md:h-4" style="background-color: var(--takato-brown);"></div>
+                        <span>Check-in/Out</span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <div class="w-4 h-4" style="background-color: var(--cal-booked);"></div>
-                        <span>Booked (Unavailable)</span>
+                        <div class="w-3 h-3 md:w-4 md:h-4" style="background-color: var(--cal-booked);"></div>
+                        <span>Booked</span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <div class="w-4 h-4" style="background-color: var(--cal-event);"></div>
-                        <span>Event / Special</span>
+                        <div class="w-3 h-3 md:w-4 md:h-4" style="background-color: var(--cal-event);"></div>
+                        <span>Event</span>
                     </div>
                 </div>
             </div>
 
             <div class="lg:col-span-1">
                 <div
-                    class="bg-white p-8 shadow-[0_4px_20px_rgba(78,55,38,0.08)] border-t-4 border-[#4e3726] sticky top-32">
+                    class="bg-white p-6 md:p-8 shadow-[0_4px_20px_rgba(78,55,38,0.08)] border-t-4 border-[#4e3726] sticky top-24 lg:top-32">
 
                     <h3
-                        class="font-cinzel text-xl font-bold mb-8 text-[#4e3726] tracking-widest border-b border-[#4e3726]/20 pb-4">
+                        class="font-cinzel text-lg md:text-xl font-bold mb-6 md:mb-8 text-[#4e3726] tracking-widest border-b border-[#4e3726]/20 pb-4">
                         Reservation Details
                     </h3>
 
-                    <div class="mb-5">
-                        <label class="block text-xs font-bold uppercase text-[#7a6200] mb-2 tracking-widest">Full
+                    <div class="mb-4 md:mb-5">
+                        <label
+                            class="block text-[10px] md:text-xs font-bold uppercase text-[#7a6200] mb-2 tracking-widest">Full
                             Name</label>
                         <input type="text" x-model="guestName" placeholder="Guest Name"
-                            class="w-full p-3 takato-input font-marcellus text-lg transition"
+                            class="w-full p-3 takato-input font-marcellus text-base md:text-lg transition"
                             :class="{ 'border-red-500': totalPrice > 0 && !isGuestNameValid }">
                         <p x-show="totalPrice > 0 && !isGuestNameValid" class="text-xs text-red-600 mt-1 italic">
                             * Required (min. 3 chars)
                         </p>
                     </div>
 
-                    <div class="mb-5">
-                        <label class="block text-xs font-bold uppercase text-[#7a6200] mb-2 tracking-widest">
+                    <div class="mb-4 md:mb-5">
+                        <label
+                            class="block text-[10px] md:text-xs font-bold uppercase text-[#7a6200] mb-2 tracking-widest">
                             Email Address
                         </label>
                         <input type="email" x-model="guestEmail" placeholder="guest@example.com"
-                            class="w-full p-3 takato-input font-marcellus text-lg transition"
+                            class="w-full p-3 takato-input font-marcellus text-base md:text-lg transition"
                             :class="{ 'border-red-500': totalPrice > 0 && !isGuestEmailValid }">
                         <p x-show="totalPrice > 0 && !isGuestEmailValid" class="text-xs text-red-600 mt-1 italic">
                             * Valid email required
                         </p>
                     </div>
 
-                    <div class="mb-6">
-                        <label class="block text-xs font-bold uppercase text-[#7a6200] mb-2 tracking-widest">Number of
-                            Guests</label>
+                    <div class="mb-5 md:mb-6">
+                        <label
+                            class="block text-[10px] md:text-xs font-bold uppercase text-[#7a6200] mb-2 tracking-widest">Number
+                            of Guests</label>
                         <div class="flex items-center border border-[#4e3726]">
                             <button @click="if(guestCount > 1) guestCount--"
                                 class="px-4 py-2 bg-[#f5f5dc] text-[#4e3726] hover:bg-[#dbc06e] transition-colors font-bold text-lg">-</button>
@@ -345,7 +416,7 @@
                         <div>
                             <label
                                 class="block text-[10px] font-bold uppercase text-[#737373] mb-1 tracking-widest">Check-in</label>
-                            <div class="text-base font-bold text-[#4e3726] p-2 bg-[#f5f5dc] border border-[#4e3726]/20"
+                            <div class="text-sm md:text-base font-bold text-[#4e3726] p-2 bg-[#f5f5dc] border border-[#4e3726]/20"
                                 :class="{ 'bg-[#dbc06e]/30': selectionStep === 1 }" x-text="startDate || '-'"></div>
                             <span x-show="selectionStep === 1" class="text-[10px] text-[#7a6200] animate-pulse">Select
                                 Check-out...</span>
@@ -353,7 +424,7 @@
                         <div>
                             <label
                                 class="block text-[10px] font-bold uppercase text-[#737373] mb-1 tracking-widest">Check-out</label>
-                            <div class="text-base font-bold text-[#4e3726] p-2 bg-[#f5f5dc] border border-[#4e3726]/20"
+                            <div class="text-sm md:text-base font-bold text-[#4e3726] p-2 bg-[#f5f5dc] border border-[#4e3726]/20"
                                 x-text="endDate || '-'"></div>
                         </div>
                     </div>
@@ -365,11 +436,12 @@
 
                     <div x-show="priceDetails.length > 0 && !isLoading" x-transition
                         class="border-t border-[#4e3726]/20 pt-4">
-                        <p class="text-[10px] font-bold uppercase text-[#737373] mb-3 tracking-widest">Price Details</p>
+                        <p class="text-[10px] font-bold uppercase text-[#737373] mb-3 tracking-widest">Price Details
+                        </p>
 
                         <div class="max-h-48 overflow-y-auto custom-scrollbar space-y-2 mb-4 pr-1">
                             <template x-for="detail in priceDetails" :key="detail.raw_date">
-                                <div class="flex justify-between items-center text-sm p-2 bg-[#f8f9f0]">
+                                <div class="flex justify-between items-center text-xs md:text-sm p-2 bg-[#f8f9f0]">
                                     <div>
                                         <div class="font-medium text-[#4e3726]" x-text="detail.date"></div>
                                         <span class="text-[10px] uppercase tracking-wider font-bold"
@@ -387,7 +459,7 @@
                         </div>
 
                         <div
-                            class="flex justify-between text-lg font-cinzel font-bold text-[#4e3726] border-t-2 border-[#4e3726] pt-4 mt-2">
+                            class="flex justify-between text-base md:text-lg font-cinzel font-bold text-[#4e3726] border-t-2 border-[#4e3726] pt-4 mt-2">
                             <span>TOTAL</span>
                             <span x-text="'Rp ' + totalPriceFormatted"></span>
                         </div>
@@ -403,8 +475,8 @@
                     <div class="space-y-3 mt-8">
                         <a :href="isReservationValid ? whatsappLink : '#'" target="_blank"
                             :class="{ 'opacity-50 pointer-events-none grayscale': !isReservationValid }"
-                            class="btn-takato w-full py-4 flex items-center justify-center gap-2 shadow-lg">
-                            <i class="fab fa-whatsapp text-xl"></i> Book via WhatsApp
+                            class="btn-takato w-full py-4 flex items-center justify-center gap-2 shadow-lg text-sm md:text-base">
+                            <i class="fab fa-whatsapp text-lg md:text-xl"></i> Book via WhatsApp
                         </a>
                     </div>
 
@@ -413,16 +485,17 @@
         </div>
     </main>
 
-    <footer class="bg-[#4e3726] text-[#f5f5dc] py-12 border-t-4 border-[#dbc06e]">
+    <footer class="bg-[#4e3726] text-[#f5f5dc] py-8 md:py-12 border-t-4 border-[#dbc06e]">
         <div class="max-w-7xl mx-auto px-6 text-center">
-            <h4 class="font-cinzel text-2xl font-bold mb-4 tracking-widest uppercase">Takato</h4>
-            <p class="font-marcellus text-[#f5f5dc]/80 text-xs">© 2025 Takato.id</p>
+            <h4 class="font-cinzel text-xl md:text-2xl font-bold mb-4 tracking-widest uppercase">Takato</h4>
+            <p class="font-marcellus text-[#f5f5dc]/80 text-[10px] md:text-xs">© 2025 Takato.id</p>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
 
     <script>
+        // Dummy routes for frontend visualization
         const API_URL_EVENTS = "{{ route('grand-schedules.calendar-data') }}";
         const API_URL_CALCULATE = "{{ route('grand-schedules.calculate-price') }}";
         const CSRF_TOKEN = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
@@ -431,6 +504,7 @@
     <script>
         document.addEventListener('alpine:init', () => {
             Alpine.data('bookingApp', () => ({
+                mobileMenuOpen: false,
                 startDate: null,
                 endDate: null,
                 tempCheckInDate: null,
@@ -470,17 +544,12 @@
 
                 get whatsappLink() {
                     if (!this.startDate) return 'https://wa.me/628131214035';
-
                     const nameText = this.guestName.trim() ? `\nName: ${this.guestName.trim()}` :
-                        '';
-
-                    // Tambahkan Email ke pesan WA
+                    '';
                     const emailText = this.guestEmail.trim() ?
                         `\nEmail: ${this.guestEmail.trim()}` : '';
-
                     const text =
                         `Hello Admin Takato, I would like to reserve the House:${nameText}${emailText}\nCheck-in: ${this.startDate}\nCheck-out: ${this.endDate}\nDuration: ${this.dayCount} Nights\nGuests: ${this.guestCount} People\n\nEstimated Total: Rp ${this.totalPriceFormatted}\n\nPlease confirm availability.`;
-
                     return `https://wa.me/628131214035?text=${encodeURIComponent(text)}`;
                 },
 
@@ -497,47 +566,29 @@
                     }
                 },
 
-                // --- HOVER LOGIC ---
                 handleHover(hoverDateStr) {
                     if (this.selectionStep !== 1 || !this.tempCheckInDate) return;
-
                     const hoverDate = new Date(hoverDateStr);
                     const checkIn = new Date(this.tempCheckInDate);
-
                     this.clearHoverClasses();
-
                     if (hoverDate <= checkIn) return;
 
                     let current = new Date(checkIn);
                     current.setDate(current.getDate() + 1);
-
                     const events = window.calendar.getEvents();
 
                     while (current <= hoverDate) {
                         const dateStr = this.formatDateLocal(current);
                         const cell = document.querySelector(`.fc-day[data-date="${dateStr}"]`);
-
-                        // Check if blocked/booked
                         const isBlocked = events.some(e => {
                             if (e.extendedProps.status !== 'booked') return false;
                             const eStart = e.startStr;
                             const eEnd = e.endStr;
-                            if (eEnd) {
-                                return dateStr >= eStart && dateStr < eEnd;
-                            } else {
-                                return dateStr === eStart;
-                            }
+                            return eEnd ? (dateStr >= eStart && dateStr < eEnd) : (dateStr ===
+                                eStart);
                         });
-
-                        // Stop loop if hit booked date
-                        if (isBlocked) {
-                            break;
-                        }
-
-                        if (cell) {
-                            cell.classList.add('takato-hover-range');
-                        }
-
+                        if (isBlocked) break;
+                        if (cell) cell.classList.add('takato-hover-range');
                         current.setDate(current.getDate() + 1);
                     }
                 },
@@ -562,10 +613,8 @@
                     this.priceDetails = [];
                     this.statusMessage = '';
                     this.clearHoverClasses();
-
                     if (window.calendar) {
-                        const events = window.calendar.getEvents();
-                        events.forEach(event => {
+                        window.calendar.getEvents().forEach(event => {
                             if (event.groupId === 'selection-group') event.remove();
                         });
                         window.calendar.render();
@@ -584,23 +633,19 @@
                     today.setHours(0, 0, 0, 0);
 
                     if (clickedDate < today) return;
-
                     if (isBooked) {
                         this.showMessage('Sorry, this date is already booked.', 'error');
                         return;
                     }
 
-                    // STEP 1: Check-in
                     if (this.selectionStep === 0) {
                         this.resetSelection();
                         this.tempCheckInDate = clickedDate;
                         this.startDate = dateStr;
                         this.selectionStep = 1;
                         this.showMessage('Select Check-out date.', 'info');
-
                         let nextDay = new Date(clickedDate);
                         nextDay.setDate(nextDay.getDate() + 1);
-
                         window.calendar.addEvent({
                             groupId: 'selection-group',
                             start: dateStr,
@@ -608,12 +653,9 @@
                             display: 'background',
                             color: 'var(--takato-brown)',
                         });
-
                         window.calendar.render();
                         this.updateDayClasses();
-                    }
-                    // STEP 2: Check-out
-                    else if (this.selectionStep === 1) {
+                    } else if (this.selectionStep === 1) {
                         if (clickedDate < this.tempCheckInDate) {
                             this.resetSelection();
                             this.handleDateClick(dateStr, false);
@@ -625,32 +667,26 @@
                             return;
                         }
 
-                        // Validate Overlap
+                        // Overlap Check
                         let currentDate = new Date(this.tempCheckInDate);
                         currentDate.setDate(currentDate.getDate() + 1);
                         let hasBooked = false;
                         const events = window.calendar.getEvents();
-
                         while (currentDate < clickedDate) {
                             const checkStr = this.formatDateLocal(currentDate);
                             const isBlocked = events.some(e => {
                                 if (e.extendedProps.status !== 'booked') return false;
                                 const eStart = e.startStr;
                                 const eEnd = e.endStr;
-                                if (eEnd) {
-                                    return checkStr >= eStart && checkStr < eEnd;
-                                } else {
-                                    return checkStr === eStart;
-                                }
+                                return eEnd ? (checkStr >= eStart && checkStr < eEnd) : (
+                                    checkStr === eStart);
                             });
-
                             if (isBlocked) {
                                 hasBooked = true;
                                 break;
                             }
                             currentDate.setDate(currentDate.getDate() + 1);
                         }
-
                         if (hasBooked) {
                             this.showMessage('The selected range includes booked dates.', 'error');
                             return;
@@ -671,15 +707,13 @@
                         this.selectedDates.push(this.formatDateLocal(current));
                         current.setDate(current.getDate() + 1);
                     }
-
                     this.fetchPriceCalculation();
 
-                    const currentEvents = window.calendar.getEvents();
-                    currentEvents.forEach(e => {
+                    window.calendar.getEvents().forEach(e => {
                         if (e.groupId === 'selection-group') e.remove();
                     });
 
-                    // Visual Selection
+                    // Add visual events
                     let startNext = new Date(start);
                     startNext.setDate(startNext.getDate() + 1);
                     window.calendar.addEvent({
@@ -709,7 +743,6 @@
                             color: 'var(--takato-brown-light)'
                         });
                     }
-
                     window.calendar.render();
                     this.updateDayClasses();
                 },
@@ -727,16 +760,12 @@
                                 dates: this.selectedDates
                             })
                         });
-
                         const data = await response.json();
-
                         if (!response.ok) throw new Error(data.error || 'An error occurred');
-
                         this.totalPrice = data.total;
                         this.totalPriceFormatted = data.total_formatted;
                         this.priceDetails = data.details;
                         this.dayCount = this.selectedDates.length;
-
                     } catch (error) {
                         this.showMessage(error.message, 'error');
                         this.totalPrice = 0;
@@ -757,7 +786,6 @@
                             center: 'title',
                             right: 'next'
                         },
-
                         datesSet: () => {
                             this.updateDayClasses();
                         },
@@ -766,28 +794,18 @@
                                 this.handleHover(this.formatDateLocal(arg.date));
                             });
                         },
-
                         dateClick: (info) => {
                             const clickedStr = info.dateStr;
                             const events = window.calendar.getEvents();
                             let isBooked = false;
-
-                            // Check status
                             for (let e of events) {
                                 if (e.extendedProps.status === 'booked') {
                                     const eStart = e.startStr;
                                     const eEnd = e.endStr;
-
-                                    if (eEnd) {
-                                        if (clickedStr >= eStart && clickedStr < eEnd) {
-                                            isBooked = true;
-                                            break;
-                                        }
-                                    } else {
-                                        if (clickedStr === eStart) {
-                                            isBooked = true;
-                                            break;
-                                        }
+                                    if (eEnd ? (clickedStr >= eStart && clickedStr < eEnd) :
+                                        (clickedStr === eStart)) {
+                                        isBooked = true;
+                                        break;
                                     }
                                 }
                             }
