@@ -799,7 +799,7 @@
 
                         <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Wedding."
                             target="_blank"
-                            class="font-cinzel-dec font-bold text-2xl md:text-3xl text-black mb-4 uppercase tracking-wide border-b-2 border-transparent hover:border-[#C5A059] w-fit transition-colors"
+                            class="font-cinzel-dec font-bold text-2xl md:text-3xl text-black mb-4 tracking-wide border-b-2 border-transparent hover:border-[#C5A059] w-fit transition-colors"
                             x-text="resources[lang].exp_wed_title">
                         </a>
 
@@ -890,7 +890,7 @@
 
                         <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Gathering."
                             target="_blank"
-                            class="font-cinzel-dec font-bold text-2xl md:text-3xl text-black mb-4 uppercase tracking-wide border-b-2 border-transparent hover:border-[#C5A059] w-fit transition-colors"
+                            class="font-cinzel-dec font-bold text-2xl md:text-3xl text-black mb-4 tracking-wide border-b-2 border-transparent hover:border-[#C5A059] w-fit transition-colors"
                             x-text="resources[lang].exp_gath_title">
                         </a>
 
