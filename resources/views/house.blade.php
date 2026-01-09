@@ -90,7 +90,7 @@
 
         /* --- SCROLL & LAYOUT FIXES --- */
         html {
-            height: auto;
+            height: 100%;
             min-height: 100%;
         }
 
@@ -196,7 +196,7 @@
                         fac_item5_t: "Nature",
                         fac_item5_d: "Sounds. of birds chirping, leaves rustling. and gentle gentle breeze. with green scenery for. your relaxing stay",
 
-                        // EXPERIENCE SECTION (NEW TRANSLATIONS)
+                        // EXPERIENCE SECTION
                         exp_title: "Curated Experiences",
                         exp_wed_title: "Weddings",
                         exp_wed_desc: "Unwind in a spacious setting with lush greenery views, featuring elegant spaces for your sacred vows and accommodation for your closest family members.",
@@ -251,7 +251,7 @@
                         fac_item5_t: "Alam",
                         fac_item5_d: "Suara kicauan burung, gemerisik dedaunan, dan hembusan angin sepoi-sepoi dengan pemandangan hijau untuk pengalaman menginap yang santai.",
 
-                        // EXPERIENCE SECTION (NEW TRANSLATIONS - INDONESIAN)
+                        // EXPERIENCE SECTION (INDONESIAN)
                         exp_title: "Pengalaman Terkurasi",
                         exp_wed_title: "Pernikahan",
                         exp_wed_desc: "Bersantai di tempat yang luas dengan pemandangan hijau yang rimbun, menampilkan ruang elegan untuk janji suci Anda dan akomodasi untuk anggota keluarga terdekat.",
@@ -282,7 +282,7 @@
                 },
 
                 // Hero Slider Logic
-                slides: ['housein1.png', 'housein2.png', 'housein3.png', 'housein4.png'],
+                slides: ['house1.png', 'house2.png', 'house3.png', 'house4.png'],
                 virtualSlides: [],
                 activeIndex: 1,
                 slideInterval: null,
@@ -345,6 +345,10 @@
                                 autoplay: {
                                     delay: 5000,
                                     disableOnInteraction: false
+                                },
+                                navigation: {
+                                    nextEl: '.next-fac',
+                                    prevEl: '.prev-fac'
                                 }
                             });
                         }
@@ -360,6 +364,10 @@
                                 },
                                 effect: 'slide',
                                 grabCursor: true,
+                                navigation: {
+                                    nextEl: '.next-wed',
+                                    prevEl: '.prev-wed'
+                                },
                                 pagination: {
                                     el: '.swiper-pagination',
                                     clickable: true
@@ -378,6 +386,10 @@
                                 },
                                 effect: 'slide',
                                 grabCursor: true,
+                                navigation: {
+                                    nextEl: '.next-gath',
+                                    prevEl: '.prev-gath'
+                                },
                                 pagination: {
                                     el: '.swiper-pagination',
                                     clickable: true
@@ -557,11 +569,11 @@
         </section>
 
         <section
-            class="pt-10 pb-16 md:pt-16 md:pb-32 bg-house-bg px-5 md:px-12 flex flex-col items-center text-center animate-on-scroll"
+            class="pt-10 pb-16 md:pt-16 md:pb-16 bg-house-bg px-5 md:px-12 flex flex-col items-center text-center animate-on-scroll"
             x-intersect:enter="$el.classList.add('is-visible')"
             x-intersect:leave="$el.classList.remove('is-visible')">
 
-            <h3 class="font-marcellus-dec font-bold text-base md:text-1xl text-black mb-2 tracking-wide"
+            <h3 class="font-marcellus text-base md:text-1xl text-black mb-2 tracking-wide"
                 x-text="resources[lang].intro_subtitle"></h3>
 
             <h2 class="font-cinzel-dec text-3xl md:text-7xl mb-6 md:mb-6 text-gradient-animate pb-2"
@@ -650,8 +662,7 @@
                             x-html="resources[lang].fac_title"></h2>
                     </div>
                     <figure class="mt-0">
-                        <div
-                            class="swiper swiperFloor w-full overflow-hidden mb-1 relative group rounded-sm bg-white/10">
+                        <div class="swiper swiperFloor w-full overflow-hidden relative group rounded-sm bg-white/10">
                             <div class="swiper-wrapper">
                                 <div class="swiper-slide flex-col items-start justify-start">
                                     <h3 class="font-hatton text-xl md:text-2xl text-black italic w-full text-left -mb-1"
@@ -667,7 +678,29 @@
                                 </div>
                             </div>
                         </div>
-                        <figcaption class="font-marcellus text-[10px] md:text-xs text-[#737373] italic"
+
+                        <div class="flex justify-center items-center gap-4 -mt-2">
+                            <button type="button" aria-label="Slide left"
+                                class="prev-fac w-[56px] h-[32px] border border-black rounded-full flex items-center justify-center text-black hover:bg-[#C5A059] hover:border-[#C5A059] hover:text-white transition-all duration-300 group cursor-pointer z-20">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 25 8" fill="currentColor" class="transform rotate-180 w-6">
+                                    <path
+                                        d="M24.3536 4.35355C24.5488 4.15829 24.5488 3.84171 24.3536 3.64645L21.1716 0.464466C20.9763 0.269204 20.6597 0.269204 20.4645 0.464466C20.2692 0.659728 20.2692 0.976311 20.4645 1.17157L23.2929 4L20.4645 6.82843C20.2692 7.02369 20.2692 7.34027 20.4645 7.53553C20.6597 7.7308 20.9763 7.7308 21.1716 7.53553L24.3536 4.35355ZM0 4.5H24V3.5H0V4.5Z"
+                                        fill="currentColor"></path>
+                                </svg>
+                            </button>
+                            <button type="button" aria-label="Slide right"
+                                class="next-fac w-[56px] h-[32px] border border-black rounded-full flex items-center justify-center text-black hover:bg-[#C5A059] hover:border-[#C5A059] hover:text-white transition-all duration-300 group cursor-pointer z-20">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 25 8" fill="currentColor" class="w-6">
+                                    <path
+                                        d="M24.3536 4.35355C24.5488 4.15829 24.5488 3.84171 24.3536 3.64645L21.1716 0.464466C20.9763 0.269204 20.6597 0.269204 20.4645 0.464466C20.2692 0.659728 20.2692 0.976311 20.4645 1.17157L23.2929 4L20.4645 6.82843C20.2692 7.02369 20.2692 7.34027 20.4645 7.53553C20.6597 7.7308 20.9763 7.7308 21.1716 7.53553L24.3536 4.35355ZM0 4.5H24V3.5H0V4.5Z"
+                                        fill="currentColor"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <figcaption class="font-marcellus text-[10px] md:text-xs text-[#737373] italic mt-2"
                             x-text="resources[lang].fac_caption"></figcaption>
                     </figure>
                 </div>
@@ -719,58 +752,54 @@
             </div>
         </section>
 
-        <section id="experiences" class="py-16 md:py-24 bg-house-bg px-5 md:px-12 border-t border-black/10">
+        <section id="experiences" class="py-16 md:py-16 bg-house-bg px-5 md:px-12 border-t border-black/10">
             <div class="max-w-[1600px] mx-auto flex flex-col items-center">
 
-                <h2 class="font-cinzel-dec text-3xl md:text-5xl mb-12 md:mb-16 text-center text-gradient-animate pb-2 animate-on-scroll"
+                <h2 class="font-cinzel-dec text-3xl md:text-5xl mb-12 md:mb-4 text-center text-gradient-animate pb-2 animate-on-scroll"
                     x-intersect:enter="$el.classList.add('is-visible')"
                     x-intersect:leave="$el.classList.remove('is-visible')" x-text="resources[lang].exp_title">
                 </h2>
 
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 w-full animate-on-scroll"
+                <div class="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr_1.5fr] gap-8 lg:gap-12 w-full items-start animate-on-scroll"
                     x-intersect:enter="$el.classList.add('is-visible')"
                     x-intersect:leave="$el.classList.remove('is-visible')">
 
-                    <div class="flex flex-col text-left group h-full">
-                        <div class="swiper swiperWedding w-full max-w-[437px] aspect-square relative rounded-sm mb-6">
+                    <div class="flex flex-col text-left group min-w-0 lg:mt-24">
+
+                        <div class="swiper swiperWedding w-full h-[300px] relative rounded-sm mb-4 bg-gray-200">
                             <div class="swiper-wrapper">
                                 <div class="swiper-slide">
-                                    <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Wedding."
-                                        target="_blank" class="w-full h-full block">
-                                        <img src="Wedding 1.png" class="w-full h-full object-cover">
-                                    </a>
+                                    <img src="Wedding 1.png" class="w-full h-full object-cover">
                                 </div>
                                 <div class="swiper-slide">
-                                    <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Wedding."
-                                        target="_blank" class="w-full h-full block">
-                                        <img src="Wedding 2.jpg" class="w-full h-full object-cover">
-                                    </a>
+                                    <img src="Wedding 2.jpg" class="w-full h-full object-cover">
                                 </div>
                                 <div class="swiper-slide">
-                                    <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Wedding."
-                                        target="_blank" class="w-full h-full block">
-                                        <img src="Wedding 3.jpg" class="w-full h-full object-cover">
-                                    </a>
+                                    <img src="Wedding 3.jpg" class="w-full h-full object-cover">
                                 </div>
                                 <div class="swiper-slide">
-                                    <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Wedding."
-                                        target="_blank" class="w-full h-full block">
-                                        <img src="Wedding 4.jpg" class="w-full h-full object-cover">
-                                    </a>
+                                    <img src="Wedding 4.jpg" class="w-full h-full object-cover">
                                 </div>
                                 <div class="swiper-slide">
-                                    <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Wedding."
-                                        target="_blank" class="w-full h-full block">
-                                        <img src="Wedding 5.jpg" class="w-full h-full object-cover">
-                                    </a>
+                                    <img src="Wedding 5.jpg" class="w-full h-full object-cover">
                                 </div>
                             </div>
-                            <div class="swiper-pagination"></div>
+                        </div>
+
+                        <div class="flex justify-center items-center gap-4 mb-6">
+                            <button type="button" aria-label="Slide left"
+                                class="prev-wed w-[40px] h-[40px] border border-black rounded-full flex items-center justify-center text-black hover:bg-[#C5A059] hover:border-[#C5A059] hover:text-white transition-all duration-300 group cursor-pointer z-20">
+                                <i class="fas fa-chevron-left text-sm"></i>
+                            </button>
+                            <button type="button" aria-label="Slide right"
+                                class="next-wed w-[40px] h-[40px] border border-black rounded-full flex items-center justify-center text-black hover:bg-[#C5A059] hover:border-[#C5A059] hover:text-white transition-all duration-300 group cursor-pointer z-20">
+                                <i class="fas fa-chevron-right text-sm"></i>
+                            </button>
                         </div>
 
                         <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Wedding."
                             target="_blank"
-                            class="font-cinzel-dec font-bold text-2xl md:text-3xl text-black mb-4 tracking-wide border-b-2 border-transparent hover:border-[#C5A059] w-fit transition-colors"
+                            class="font-cinzel-dec font-bold text-2xl md:text-3xl text-black mb-4 uppercase tracking-wide border-b-2 border-transparent hover:border-[#C5A059] w-fit transition-colors"
                             x-text="resources[lang].exp_wed_title">
                         </a>
 
@@ -780,100 +809,88 @@
                     </div>
 
                     <div
-                        class="flex flex-col justify-between gap-8 h-full py-4 lg:px-4 border-y lg:border-y-0 lg:border-x border-black/10 bg-[#f8f9f0]">
+                        class="flex flex-col justify-between gap-4 h-full py-4 lg:px-4 border-y lg:border-y-0 lg:border-x border-black/10 bg-[#f8f9f0] min-w-0">
 
                         <div
-                            class="flex flex-col items-start p-6 hover:bg-[#f2f2e8] transition-colors duration-300 rounded-sm">
+                            class="flex flex-col items-start p-4 hover:bg-[#f2f2e8] transition-colors duration-300 rounded-sm">
                             <span
-                                class="font-cinzel text-[10px] md:text-xs font-bold text-[#C5A059] tracking-[0.2em] uppercase mb-2"
-                                x-text="resources[lang].offer_label">
-                            </span>
-                            <h4 class="font-cinzel-dec font-bold text-xl text-black mb-3"
-                                x-text="resources[lang].offer1_title">
-                            </h4>
-                            <p class="font-marcellus text-sm text-[#737373] leading-relaxed mb-4"
-                                x-text="resources[lang].offer1_desc">
-                            </p>
+                                class="font-cinzel text-[10px] font-bold text-[#C5A059] tracking-[0.2em] uppercase mb-1"
+                                x-text="resources[lang].offer_label"></span>
+                            <h4 class="font-cinzel-dec font-bold text-lg text-black mb-2"
+                                x-text="resources[lang].offer1_title"></h4>
+                            <p class="font-marcellus text-xs text-[#737373] leading-relaxed mb-3"
+                                x-text="resources[lang].offer1_desc"></p>
                             <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20tertarik%20dengan%20paket%20Intimate%20Moments."
                                 target="_blank"
-                                class="font-cinzel text-xs font-bold text-black border-b border-black pb-0.5 hover:text-[#C5A059] hover:border-[#C5A059] transition-all"
-                                x-text="resources[lang].offer_btn">
-                            </a>
+                                class="font-cinzel text-[10px] font-bold text-black border-b border-black pb-0.5 hover:text-[#C5A059] hover:border-[#C5A059] transition-all"
+                                x-text="resources[lang].offer_btn"></a>
                         </div>
 
                         <div class="w-full h-[1px] bg-black/10 lg:block hidden"></div>
 
                         <div
-                            class="flex flex-col items-start p-6 hover:bg-[#f2f2e8] transition-colors duration-300 rounded-sm">
+                            class="flex flex-col items-start p-4 hover:bg-[#f2f2e8] transition-colors duration-300 rounded-sm">
                             <span
-                                class="font-cinzel text-[10px] md:text-xs font-bold text-[#C5A059] tracking-[0.2em] uppercase mb-2"
-                                x-text="resources[lang].offer_label">
-                            </span>
-                            <h4 class="font-cinzel-dec font-bold text-xl text-black mb-3"
-                                x-text="resources[lang].offer2_title">
-                            </h4>
-                            <p class="font-marcellus text-sm text-[#737373] leading-relaxed mb-4"
-                                x-text="resources[lang].offer2_desc">
-                            </p>
+                                class="font-cinzel text-[10px] font-bold text-[#C5A059] tracking-[0.2em] uppercase mb-1"
+                                x-text="resources[lang].offer_label"></span>
+                            <h4 class="font-cinzel-dec font-bold text-lg text-black mb-2"
+                                x-text="resources[lang].offer2_title"></h4>
+                            <p class="font-marcellus text-xs text-[#737373] leading-relaxed mb-3"
+                                x-text="resources[lang].offer2_desc"></p>
                             <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20tertarik%20dengan%20paket%20Creative%20and%20Social%20Experience."
                                 target="_blank"
-                                class="font-cinzel text-xs font-bold text-black border-b border-black pb-0.5 hover:text-[#C5A059] hover:border-[#C5A059] transition-all"
-                                x-text="resources[lang].offer_btn">
-                            </a>
+                                class="font-cinzel text-[10px] font-bold text-black border-b border-black pb-0.5 hover:text-[#C5A059] hover:border-[#C5A059] transition-all"
+                                x-text="resources[lang].offer_btn"></a>
                         </div>
 
                         <div class="w-full h-[1px] bg-black/10 lg:block hidden"></div>
 
                         <div
-                            class="flex flex-col items-start p-6 hover:bg-[#f2f2e8] transition-colors duration-300 rounded-sm">
+                            class="flex flex-col items-start p-4 hover:bg-[#f2f2e8] transition-colors duration-300 rounded-sm">
                             <span
-                                class="font-cinzel text-[10px] md:text-xs font-bold text-[#C5A059] tracking-[0.2em] uppercase mb-2"
-                                x-text="resources[lang].offer_label">
-                            </span>
-                            <h4 class="font-cinzel-dec font-bold text-xl text-black mb-3"
-                                x-text="resources[lang].offer3_title">
-                            </h4>
-                            <p class="font-marcellus text-sm text-[#737373] leading-relaxed mb-4"
-                                x-text="resources[lang].offer3_desc">
-                            </p>
+                                class="font-cinzel text-[10px] font-bold text-[#C5A059] tracking-[0.2em] uppercase mb-1"
+                                x-text="resources[lang].offer_label"></span>
+                            <h4 class="font-cinzel-dec font-bold text-lg text-black mb-2"
+                                x-text="resources[lang].offer3_title"></h4>
+                            <p class="font-marcellus text-xs text-[#737373] leading-relaxed mb-3"
+                                x-text="resources[lang].offer3_desc"></p>
                             <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20tertarik%20dengan%20paket%20Corporate%20and%20Retreat%20Escape."
                                 target="_blank"
-                                class="font-cinzel text-xs font-bold text-black border-b border-black pb-0.5 hover:text-[#C5A059] hover:border-[#C5A059] transition-all"
-                                x-text="resources[lang].offer_btn">
-                            </a>
+                                class="font-cinzel text-[10px] font-bold text-black border-b border-black pb-0.5 hover:text-[#C5A059] hover:border-[#C5A059] transition-all"
+                                x-text="resources[lang].offer_btn"></a>
                         </div>
-
                     </div>
 
-                    <div class="flex flex-col text-left group h-full">
-                        <div
-                            class="swiper swiperGathering w-full max-w-[437px] aspect-square relative rounded-sm mb-6">
+                    <div class="flex flex-col text-left group min-w-0 lg:mt-24">
+
+                        <div class="swiper swiperGathering w-full h-[300px] relative rounded-sm mb-4 bg-gray-200">
                             <div class="swiper-wrapper">
                                 <div class="swiper-slide">
-                                    <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Gathering."
-                                        target="_blank" class="w-full h-full block">
-                                        <img src="Gathering 1.jpeg" class="w-full h-full object-cover">
-                                    </a>
+                                    <img src="Gathering 1.jpeg" class="w-full h-full object-cover">
                                 </div>
                                 <div class="swiper-slide">
-                                    <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Gathering."
-                                        target="_blank" class="w-full h-full block">
-                                        <img src="Gathering 2.jpg" class="w-full h-full object-cover">
-                                    </a>
+                                    <img src="Gathering 2.jpg" class="w-full h-full object-cover">
                                 </div>
                                 <div class="swiper-slide">
-                                    <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Gathering."
-                                        target="_blank" class="w-full h-full block">
-                                        <img src="Gathering 3.jpg" class="w-full h-full object-cover">
-                                    </a>
+                                    <img src="Gathering 3.jpg" class="w-full h-full object-cover">
                                 </div>
                             </div>
-                            <div class="swiper-pagination"></div>
+                        </div>
+
+                        <div class="flex justify-center items-center gap-4 mb-6">
+                            <button type="button" aria-label="Slide left"
+                                class="prev-gath w-[40px] h-[40px] border border-black rounded-full flex items-center justify-center text-black hover:bg-[#C5A059] hover:border-[#C5A059] hover:text-white transition-all duration-300 group cursor-pointer z-20">
+                                <i class="fas fa-chevron-left text-sm"></i>
+                            </button>
+                            <button type="button" aria-label="Slide right"
+                                class="next-gath w-[40px] h-[40px] border border-black rounded-full flex items-center justify-center text-black hover:bg-[#C5A059] hover:border-[#C5A059] hover:text-white transition-all duration-300 group cursor-pointer z-20">
+                                <i class="fas fa-chevron-right text-sm"></i>
+                            </button>
                         </div>
 
                         <a href="https://wa.me/628131214035?text=Halo%20Takato%20House,%20saya%20ingin%20bertanya%20mengenai%20paket%20Gathering."
                             target="_blank"
-                            class="font-cinzel-dec font-bold text-2xl md:text-3xl text-black mb-4 tracking-wide border-b-2 border-transparent hover:border-[#C5A059] w-fit transition-colors"
+                            class="font-cinzel-dec font-bold text-2xl md:text-3xl text-black mb-4 uppercase tracking-wide border-b-2 border-transparent hover:border-[#C5A059] w-fit transition-colors"
                             x-text="resources[lang].exp_gath_title">
                         </a>
 
@@ -886,7 +903,7 @@
             </div>
         </section>
 
-        <section id="catering" class="py-16 md:py-32 bg-house-bg border-t border-black/10 overflow-hidden">
+        <section id="catering" class="py-16 md:py-16 bg-house-bg border-t border-black/10 overflow-hidden">
             <div class="max-w-[1920px] mx-auto px-5 md:px-12 flex flex-col md:flex-row items-center md:items-start">
 
                 <div class="w-full md:w-1/2 relative h-[350px] md:h-[600px] mb-10 md:mb-0 animate-on-scroll"
