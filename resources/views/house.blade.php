@@ -166,6 +166,7 @@
         document.addEventListener('alpine:init', () => {
             Alpine.data('houseApp', () => ({
                 mobileMenuOpen: false,
+                mobileNavDropdownOpen: false,
                 isScrolled: false,
                 isLoading: true,
                 lang: 'en',
@@ -491,23 +492,32 @@
 
             <div class="w-1/3 flex justify-center items-center relative h-10">
                 <h1 x-show="!isScrolled"
-                    class="font-libre font-bold text-2xl md:text-4xl text-white tracking-widest whitespace-nowrap absolute">
+                    class="font-libre font-bold text-2xl md:text-4xl text-white tracking-widest whitespace-nowrap absolute transition-opacity duration-300">
                     <a href="/" class="hover:text-[#C5A059]">TAKATO</a>
                 </h1>
 
                 <nav x-show="isScrolled" x-cloak
-                    class="hidden md:flex items-center justify-center gap-8 font-hatton font-normal text-white text-lg tracking-wide uppercase absolute">
+                    class="hidden lg:flex items-center justify-center gap-8 font-hatton font-normal text-white text-lg tracking-wide uppercase absolute w-full whitespace-nowrap">
                     <a href="#facilities" class="hover:text-[#C5A059]" x-text="resources[lang].menu_house"></a>
                     <a href="#experiences" class="hover:text-[#C5A059]" x-text="resources[lang].menu_exp"></a>
                     <a href="#catering" class="hover:text-[#C5A059]" x-text="resources[lang].menu_resto"></a>
                 </nav>
+
+                <div x-show="isScrolled" x-cloak
+                    class="lg:hidden flex items-center justify-center absolute w-full cursor-pointer"
+                    @click="mobileNavDropdownOpen = !mobileNavDropdownOpen">
+                    <span
+                        class="font-hatton text-white text-xs tracking-[0.2em] uppercase flex items-center gap-2 hover:text-[#C5A059] transition-colors">
+                        Navigation
+                        <i class="fas fa-chevron-down text-[10px] transition-transform duration-300"
+                            :class="mobileNavDropdownOpen ? 'rotate-180' : ''"></i>
+                    </span>
+                </div>
             </div>
 
             <div class="w-1/3 flex justify-end items-center gap-2 md:gap-6">
-                <a href="/booking" x-show="isScrolled" x-transition
-                    class="block bg-[#f5f5dc] text-[#4e3726] px-3 py-1.5 md:px-5 md:py-2 text-[10px] md:text-xs font-bold font-cinzel tracking-widest hover:bg-[#dbc06e] hover:text-[#4e3726] transition-all uppercase rounded-sm shadow-md whitespace-nowrap">
-                    <span class="md:hidden">BOOK</span>
-                    <span class="hidden md:inline" x-text="resources[lang].menu_book"></span>
+                <a href="/booking" x-show="isScrolled" x-transition x-text="resources[lang].menu_book"
+                    class="hidden lg:block bg-[#f5f5dc] text-[#4e3726] px-5 py-2 text-xs font-bold font-cinzel tracking-widest hover:bg-[#dbc06e] hover:text-[#4e3726] transition-all uppercase rounded-sm shadow-md whitespace-nowrap">
                 </a>
 
                 <div class="font-libre font-bold text-white text-xs md:text-sm tracking-widest flex items-center">
@@ -522,18 +532,39 @@
             </div>
         </div>
 
+        <div x-show="isScrolled && mobileNavDropdownOpen" x-transition.origin.top
+            class="lg:hidden bg-[#432f20] w-full border-t border-white/10 flex flex-col items-center py-6 gap-5 shadow-inner">
+
+            <a href="#facilities" @click="mobileNavDropdownOpen = false"
+                class="font-hatton text-white text-sm tracking-widest uppercase hover:text-[#C5A059]"
+                x-text="resources[lang].menu_house"></a>
+            <a href="#experiences" @click="mobileNavDropdownOpen = false"
+                class="font-hatton text-white text-sm tracking-widest uppercase hover:text-[#C5A059]"
+                x-text="resources[lang].menu_exp"></a>
+            <a href="#catering" @click="mobileNavDropdownOpen = false"
+                class="font-hatton text-white text-sm tracking-widest uppercase hover:text-[#C5A059]"
+                x-text="resources[lang].menu_resto"></a>
+
+            <div class="w-12 h-[1px] bg-white/20"></div>
+
+            <a href="/booking" x-text="resources[lang].menu_book"
+                class="block bg-[#f5f5dc] text-[#4e3726] px-6 py-2 text-[10px] font-bold font-cinzel tracking-widest hover:bg-[#dbc06e] transition-all uppercase rounded-sm shadow-md whitespace-nowrap">
+            </a>
+        </div>
+
         <div x-show="!isScrolled" class="w-full flex flex-col">
             <div class="w-full h-1 md:h-0.5 bg-white opacity-90"></div>
-            <div class="w-full bg-transparent hidden md:block py-4">
-                <div class="max-w-[1920px] mx-auto w-full px-12 flex justify-center text-center">
-                    <div class="flex justify-center gap-16 font-hatton text-white text-sm md:text-lg tracking-wider">
+            <div class="w-full bg-transparent py-3 md:py-4">
+                <div class="max-w-[1920px] mx-auto w-full px-4 md:px-12 flex justify-center text-center">
+                    <div
+                        class="flex justify-center gap-6 md:gap-16 font-hatton text-white text-[10px] md:text-lg tracking-wider">
                         <a href="#facilities" class="hover:text-[#C5A059]">FACILITIES</a>
                         <a href="#experiences" class="hover:text-[#C5A059]">EXPERIENCES</a>
                         <a href="#catering" class="hover:text-[#C5A059]">CATERINGS</a>
                     </div>
                 </div>
             </div>
-            <div class="w-full h-1 md:h-0.5 bg-white opacity-90 hidden md:block"></div>
+            <div class="w-full h-1 md:h-0.5 bg-white opacity-90"></div>
         </div>
     </header>
 

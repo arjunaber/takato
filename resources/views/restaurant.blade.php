@@ -136,6 +136,7 @@
         document.addEventListener('alpine:init', () => {
             Alpine.data('restoApp', () => ({
                 mobileMenuOpen: false,
+                mobileNavDropdownOpen: false,
                 isScrolled: false,
                 isLoading: true,
 
@@ -340,43 +341,74 @@
     </div>
 
     <header class="fixed top-0 left-0 w-full z-50 nav-transition flex flex-col"
-        :class="isScrolled ? 'bg-[#387a62]' : 'bg-transparent'">
+        :class="isScrolled ? 'bg-[#387a62] shadow-xl' : 'bg-transparent'">
 
         <div
-            class="max-w-[1920px] mx-auto w-full px-6 md:px-12 py-3 md:py-4 flex justify-between items-center relative text-white">
+            class="max-w-[1920px] mx-auto w-full px-6 lg:px-12 py-3 lg:py-4 flex justify-between items-center relative text-white">
+
             <button @click="mobileMenuOpen = true"
-                class="text-xl md:text-3xl focus:outline-none font-bold font-poppins">
+                class="text-xl lg:text-3xl focus:outline-none font-bold font-poppins hover:text-[#cb6843] transition-colors">
                 <i class="fas fa-bars"></i>
             </button>
 
             <div
                 class="absolute left-1/2 transform -translate-x-1/2 flex flex-col items-center hover:scale-105 transition-transform">
                 <a href="/"
-                    class="font-poppins font-bold text-xl md:text-3xl tracking-widest mb-0 md:mb-1 cursor-pointer">
+                    class="font-poppins font-bold text-xl lg:text-3xl tracking-widest mb-0 lg:mb-1 cursor-pointer">
                     TAKATO
                 </a>
             </div>
 
-            <div class="font-poppins font-bold text-[10px] md:text-xl tracking-wider text-right">
-                COFFEE & <br class="md:hidden">KITCHEN
+            <div class="font-poppins font-bold text-[10px] lg:text-xl tracking-wider text-right">
+                COFFEE & <br class="lg:hidden">KITCHEN
             </div>
         </div>
 
-        <div class="w-full h-1 md:h-1.5 transition-colors duration-500"
+        <div class="w-full h-1 lg:h-1.5 transition-colors duration-500"
             :class="isScrolled ? 'bg-black' : 'bg-white opacity-90'"></div>
 
-        <div class="w-full py-2 md:py-4 hidden md:block transition-colors duration-500"
-            :class="isScrolled ? 'bg-[#f5f5dc] text-[#006d4f]' : 'bg-transparent text-white'">
-            <div
-                class="max-w-[1920px] mx-auto w-full px-6 md:px-12 flex justify-center gap-6 md:gap-16 font-poppins font-bold text-xs md:text-sm tracking-[0.2em]">
-                <a href="#happening" class="hover:text-[#cb6843] transition-colors">HAPPENING</a>
-                <a href="#gallery" class="hover:text-[#cb6843] transition-colors">GALLERY</a>
-                <a href="#menu-contact" class="hover:text-[#cb6843] transition-colors">MENU</a>
-                <a href="#menu-contact" class="hover:text-[#cb6843] transition-colors">CONTACT</a>
+        <div class="w-full transition-colors duration-500 border-b lg:border-none"
+            :class="[
+                isScrolled ? 'bg-[#f5f5dc] text-[#006d4f]' : 'bg-transparent text-white',
+                (!isScrolled) ? 'hidden lg:block' : 'block'
+            ]">
+
+            <div class="max-w-[1920px] mx-auto w-full px-6 lg:px-12 py-2 lg:py-4">
+
+                <div class="hidden lg:flex justify-center gap-16 font-poppins font-bold text-sm tracking-[0.2em]">
+                    <a href="#happening" class="hover:text-[#cb6843] transition-colors">HAPPENING</a>
+                    <a href="#gallery" class="hover:text-[#cb6843] transition-colors">GALLERY</a>
+                    <a href="#menu-contact" class="hover:text-[#cb6843] transition-colors">MENU</a>
+                    <a href="#menu-contact" class="hover:text-[#cb6843] transition-colors">CONTACT</a>
+                </div>
+
+                <div class="lg:hidden flex items-center justify-center cursor-pointer group"
+                    @click="mobileNavDropdownOpen = !mobileNavDropdownOpen">
+                    <span
+                        class="font-poppins font-bold text-xs tracking-[0.2em] flex items-center gap-2 group-hover:text-[#cb6843] transition-colors">
+                        NAVIGATION
+                        <i class="fas fa-chevron-down text-[10px] transition-transform duration-300"
+                            :class="mobileNavDropdownOpen ? 'rotate-180' : ''"></i>
+                    </span>
+                </div>
+
             </div>
         </div>
 
-        <div class="w-full h-1 md:h-1.5 transition-colors duration-500 hidden md:block"
+        <div x-show="isScrolled && mobileNavDropdownOpen" x-transition.origin.top
+            class="lg:hidden bg-[#2a5c4a] w-full border-t border-[#f5f5dc]/20 flex flex-col items-center py-6 gap-5 shadow-inner absolute top-full left-0 z-40">
+
+            <a href="#happening" @click="mobileNavDropdownOpen = false"
+                class="font-poppins font-bold text-[#f5f5dc] text-sm tracking-widest uppercase hover:text-[#cb6843]">HAPPENING</a>
+            <a href="#gallery" @click="mobileNavDropdownOpen = false"
+                class="font-poppins font-bold text-[#f5f5dc] text-sm tracking-widest uppercase hover:text-[#cb6843]">GALLERY</a>
+            <a href="#menu-contact" @click="mobileNavDropdownOpen = false"
+                class="font-poppins font-bold text-[#f5f5dc] text-sm tracking-widest uppercase hover:text-[#cb6843]">MENU</a>
+            <a href="#menu-contact" @click="mobileNavDropdownOpen = false"
+                class="font-poppins font-bold text-[#f5f5dc] text-sm tracking-widest uppercase hover:text-[#cb6843]">CONTACT</a>
+        </div>
+
+        <div class="w-full h-1 lg:h-1.5 transition-colors duration-500 hidden lg:block"
             :class="isScrolled ? 'bg-black' : 'bg-white'"></div>
     </header>
 
@@ -401,7 +433,8 @@
             </div>
 
             <div class="absolute inset-0 flex items-center justify-center z-30 pointer-events-none">
-                <img src="biko.png" alt="Takato Symbol" class="w-[150px] md:w-[250px] opacity-90 drop-shadow-2xl block">
+                <img src="biko.png" alt="Takato Symbol"
+                    class="w-[150px] md:w-[250px] opacity-90 drop-shadow-2xl block">
             </div>
         </section>
 
