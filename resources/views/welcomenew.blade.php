@@ -19,6 +19,13 @@
     <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
 
     <style>
+        /* --- SOLUSI ZOOM 90% TAPI FOTO TETAP FULL --- */
+        html {
+            font-size: 14.4px;
+            /* ~90% dari 16px default */
+            height: 100%;
+        }
+
         /* --- VARIABLES --- */
         :root {
             --takato-brown: #4e3726;
@@ -29,8 +36,7 @@
             --takato-gray: #737373;
         }
 
-        body,
-        html {
+        body {
             margin: 0;
             padding: 0;
             font-family: 'Marcellus', serif;
@@ -229,6 +235,15 @@
                 isLoading: true,
                 lang: 'EN',
 
+                // Gallery Logic
+                galleryActiveIndex: 1, // Start middle (clone logic)
+                galleryImages: ['Gallery 1.png', 'Gallery 3.png',
+                    'Gallery 5.png'
+                ], // Ganti dengan gambar gallery asli
+                galleryVirtualSlides: [],
+                galleryTransition: '0.5s',
+                galleryInterval: null,
+
                 resources: {
                     ID: {
                         menu_house: "House",
@@ -292,7 +307,32 @@
                     setTimeout(() => {
                         this.isLoading = false;
                     }, 3000);
+
+                    // Initialize Gallery Slider
+                    this.initGallery();
+                },
+
+                initGallery() {
+                    // Simple infinite loop logic: Clone last to first, first to last
+                    this.galleryVirtualSlides = [
+                        this.galleryImages[this.galleryImages.length - 1],
+                        ...this.galleryImages,
+                        this.galleryImages[0]
+                    ];
+                },
+
+                handleGalleryLoop() {
+                    setTimeout(() => {
+                        if (this.galleryActiveIndex >= this.galleryVirtualSlides.length - 1) {
+                            this.galleryTransition = '0s';
+                            this.galleryActiveIndex = 1;
+                        } else if (this.galleryActiveIndex <= 0) {
+                            this.galleryTransition = '0s';
+                            this.galleryActiveIndex = this.galleryVirtualSlides.length - 2;
+                        }
+                    }, 500);
                 }
+
             }))
         })
     </script>
@@ -301,7 +341,8 @@
 <body x-data="app">
 
     <div id="loading-screen" :class="!isLoading ? 'loader-hidden' : ''">
-        <div class="water-fill-text tracking-widest text-4xl md:text-7xl uppercase z-10" data-text="TAKATO">TAKATO</div>
+        <div class="water-fill-text tracking-widest text-4xl md:text-7xl uppercase z-10" data-text="TAKATO">TAKATO
+        </div>
     </div>
 
     <div x-show="mobileMenuOpen"
@@ -424,7 +465,7 @@
 
         <section id="house-resto" class="snap-section bg-[#f5f5dc] px-4 md:px-12 py-12 md:py-0">
             <div
-                class="max-w-[1920px] mx-auto w-full flex flex-col md:flex-row gap-8 md:gap-6 h-full items-center justify-center">
+                class="max-w-[1920px] mx-auto w-full flex flex-col md:flex-row gap-8 md:gap-6 h-full items-center justify-center relative">
 
                 <div class="w-full md:w-1/2 flex flex-col h-auto animate-on-scroll"
                     x-intersect:enter="$el.classList.add('is-visible')"
@@ -442,7 +483,7 @@
                                 <img src="house-logo.png"
                                     onerror="this.src='https://placehold.co/150x150/000000/ffffff/png?text=VIEW'"
                                     alt="View"
-                                    class="w-32 md:w-48 h-auto object-contain invert brightness-0 filter">
+                                    class="w-50 md:w-56 h-auto object-contain invert brightness-0 filter">
                             </div>
                         </div>
                     </a>
@@ -587,16 +628,18 @@
                             class="flex flex-col md:flex-row items-center md:items-start justify-center md:justify-start gap-4 md:gap-8 font-marcellus text-[#f5f5dc]/80">
                             <li>
                                 <a href="/privacy-and-policy" x-text="resources[lang].footer_policy"
-                                    class="font-bold text-white hover:text-[#dbc06e] transition-colors whitespace-nowrap">
+                                    class="text-white hover:text-[#dbc06e] transition-colors whitespace-nowrap">
                                 </a>
                             </li>
                             <li>
                                 <a href="/terms-and-conditions" x-text="resources[lang].footer_terms"
-                                    class="font-bold text-white hover:text-[#dbc06e] transition-colors whitespace-nowrap">
+                                    class="text-white hover:text-[#dbc06e] transition-colors whitespace-nowrap">
                                 </a>
                             </li>
                             <li class="flex flex-col items-center md:items-start gap-2">
-                                <a href="/feedback" class="hover:text-[#cb6843]">Feedback & Suggestions</a>
+                                <a href="/feedback"
+                                    class="text-white hover:text-[#dbc06e] transition-colors whitespace-nowrap">Feedback
+                                    & Suggestions</a>
                             </li>
                         </ul>
                     </div>
@@ -611,14 +654,14 @@
 
                         <li>
                             <a href="https://wa.me/628131214035" target="_blank"
-                                class="font-bold text-white hover:text-[#dbc06e] transition-colors flex items-center justify-center md:justify-start gap-2 whitespace-nowrap">
+                                class="text-white hover:text-[#dbc06e] transition-colors flex items-center justify-center md:justify-start gap-2 whitespace-nowrap">
                                 <i class="fab fa-whatsapp"></i> +62 813-1214-035
                             </a>
                         </li>
 
                         <li>
                             <a href="mailto:info.takato@gmail.com"
-                                class="font-bold text-white hover:text-[#dbc06e] transition-colors flex items-center justify-center md:justify-start gap-2 whitespace-nowrap">
+                                class="text-white hover:text-[#dbc06e] transition-colors flex items-center justify-center md:justify-start gap-2 whitespace-nowrap">
                                 <i class="fas fa-envelope"></i> info.takato@gmail.com
                             </a>
                         </li>
