@@ -605,47 +605,47 @@
                 <div class="swiper swiperGallery w-full overflow-hidden rounded-sm">
                     <div class="swiper-wrapper">
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="house1.png"
+                            <img src="house1.jpg"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="house2.png"
+                            <img src="house2.jpg"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="house3.png"
+                            <img src="house3.jpg"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="house4.png"
+                            <img src="house4.jpg"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="house5.png"
+                            <img src="house5.jpg"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="house6.png"
+                            <img src="house6.jpg"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="house7.png"
+                            <img src="house7.jpg"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="house8.png"
+                            <img src="house8.jpg"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="house9.png"
+                            <img src="house9.jpg"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="house10.png"
+                            <img src="house10.jpg"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="house11.png"
+                            <img src="house11.jpg"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                     </div>
@@ -937,11 +937,11 @@
                     x-intersect:enter="$el.classList.add('is-visible')"
                     x-intersect:leave="$el.classList.remove('is-visible')">
                     <div class="absolute top-0 left-0 w-3/4 h-3/4 overflow-hidden z-0 rounded-sm">
-                        <img src="catering2.jpg" class="w-full h-full object-cover opacity-90">
+                        <img src="catering2 (1).jpg" class="w-full h-full object-cover opacity-90">
                     </div>
                     <div
                         class="absolute bottom-0 right-4 md:right-16 w-2/3 h-2/3 overflow-hidden z-10 catering-img-shadow group rounded-sm">
-                        <img src="catering1.png"
+                        <img src="catering1 (1).png"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                     </div>
                 </div>
