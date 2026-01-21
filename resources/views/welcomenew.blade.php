@@ -339,6 +339,9 @@
             <a href="#partnership" @click="mobileMenuOpen = false" x-text="resources[lang].menu_partner"
                 class="font-cinzel-dec font-bold text-xl md:text-3xl text-white hover:text-[#dbc06e] transition-colors tracking-wider">
             </a>
+            <a href="/booking" @click="mobileMenuOpen = false" x-text="resources[lang].check_avail"
+                class="font-cinzel-dec font-bold text-xl md:text-3xl text-white hover:text-[#dbc06e] transition-colors tracking-wider">
+            </a>
             <a href="/login" x-text="resources[lang].menu_login"
                 class="font-cinzel-dec font-bold text-lg md:text-2xl text-white mt-8 md:mt-12 hover:text-[#dbc06e] transition-colors tracking-wider">
             </a>

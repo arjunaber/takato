@@ -269,7 +269,7 @@
                 },
 
                 // Hero Slider Logic
-                slides: ['housein1.png', 'housein2.png', 'housein3.png', 'housein4.png'],
+                slides: ['standard 2.png'],
                 virtualSlides: [],
                 activeIndex: 1,
                 slideInterval: null,
@@ -471,6 +471,9 @@
             <a href="/#partnership" @click="mobileMenuOpen = false" x-text="resources[lang].menu_partner"
                 class="font-cinzel-dec font-bold text-xl md:text-3xl text-white hover:text-[#dbc06e] transition-colors tracking-wider">
             </a>
+            <a href="/booking" @click="mobileMenuOpen = false" x-text="resources[lang].menu_book"
+                class="font-cinzel-dec font-bold text-xl md:text-3xl text-white hover:text-[#dbc06e] transition-colors tracking-wider">
+            </a>
             <a href="/login" x-text="resources[lang].menu_login"
                 class="font-cinzel-dec font-bold text-lg md:text-2xl text-white mt-4 hover:text-[#dbc06e] transition-colors tracking-wider">
             </a>
@@ -569,20 +572,12 @@
     </header>
 
     <main>
-        <section id="home"
-            class="h-[100dvh] w-full relative overflow-hidden bg-black group cursor-grab active:cursor-grabbing">
-            <div class="flex h-full w-full"
-                :style="`transform: translateX(calc(-${activeIndex * 100}% + ${dragOffset}px)); transition-duration: ${transitionDuration}; transition-timing-function: ease-out;`"
-                @touchstart="touchStart($event)" @touchmove="touchMove($event)" @touchend="touchEnd()"
-                @mousedown="touchStart($event)" @mousemove="touchMove($event)" @mouseup="touchEnd()"
-                @mouseleave="touchEnd()">
-                <template x-for="(slide, index) in virtualSlides" :key="index">
-                    <div class="min-w-full h-full relative shrink-0">
-                        <img :src="slide" class="w-full h-full object-cover pointer-events-none select-none">
-                        <div class="absolute inset-0 bg-black/40"></div>
-                    </div>
-                </template>
+        <section id="home" class="h-[100dvh] w-full relative overflow-hidden bg-black">
+            <div class="w-full h-full relative">
+                <img src="standard 2.png" class="w-full h-full object-cover pointer-events-none select-none">
+                <div class="absolute inset-0 bg-black/40"></div>
             </div>
+
             <div class="absolute inset-0 flex items-center justify-center z-10 pointer-events-none px-4">
                 <img src="house-logo.png" alt="Takato House Logo"
                     class="w-[200px] md:w-[350px] drop-shadow-2xl opacity-90 block"

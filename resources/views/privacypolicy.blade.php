@@ -69,6 +69,7 @@
             menu_house: 'House',
             menu_resto: 'Coffee & Kitchen',
             menu_partner: 'Partnership',
+            menu_book: 'Check Availability',
             menu_login: 'Login'
         }
     }
@@ -94,6 +95,9 @@
             <a href="/#partnership"
                 class="font-cinzel-dec font-bold text-2xl md:text-3xl text-white hover:text-[#dbc06e] transition-colors tracking-wider"
                 x-text="resources[lang].menu_partner"></a>
+            <a href="/booking"
+                class="font-cinzel-dec font-bold text-2xl md:text-3xl text-white hover:text-[#dbc06e] transition-colors tracking-wider"
+                x-text="resources[lang].menu_book"></a>
             <a href="/login"
                 class="font-cinzel-dec font-bold text-xl md:text-2xl text-white mt-8 md:mt-12 hover:text-[#dbc06e] transition-colors tracking-wider"
                 x-text="resources[lang].menu_login"></a>

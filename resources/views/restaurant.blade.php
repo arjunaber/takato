@@ -336,6 +336,7 @@
             <a href="/house" class="hover:text-[#cb6843] transition-colors">House</a>
             <a href="/restaurant" class="hover:text-[#cb6843] transition-colors">Coffee & Kitchen</a>
             <a href="/#partnership" class="hover:text-[#cb6843] transition-colors">Partnership</a>
+            <a href="/booking" class="hover:text-[#cb6843] transition-colors">Check Availability</a>
             <a href="/login" class="hover:text-[#cb6843] transition-colors">Login</a>
         </nav>
     </div>
