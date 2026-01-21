@@ -640,6 +640,14 @@
                             <img src="house9.png"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
+                        <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
+                            <img src="house10.png"
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
+                            <img src="house11.png"
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
                     </div>
                 </div>
 
