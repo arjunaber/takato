@@ -8,21 +8,14 @@ use App\Models\Product;
 use App\Models\Addon;
 use App\Models\Ingredient;
 use App\Models\RecipeItem;
-use Illuminate\Support\Facades\DB;
 
 class ProductDataSeeder extends Seeder
 {
     public function run(): void
     {
-        // Kosongkan tabel relasi agar bisa di-seed ulang
-        DB::statement('SET FOREIGN_KEY_CHECKS=0');
-        RecipeItem::truncate();
-        DB::table('addon_product')->truncate();
-        Ingredient::truncate();
-        Addon::truncate();
-        Category::truncate();
-        Product::truncate(); // Ini juga akan menghapus varian karena cascadeOnDelete
-        DB::statement('SET FOREIGN_KEY_CHECKS=1');
+        if (! app()->environment('local', 'testing') || Category::exists() || Addon::exists() || Ingredient::exists()) {
+            throw new \RuntimeException('Contoh katalog hanya bisa diisi pada database lokal dengan katalog kosong.');
+        }
 
         // === 1. Buat Kategori ===
         $catMakanan = Category::create(['name' => '🍜 Makanan Utama', 'icon' => '🍜']);

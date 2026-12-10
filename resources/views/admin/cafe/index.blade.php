@@ -26,8 +26,7 @@
 
         .pos-container {
             display: flex;
-            /* SOLUSI AMAN: Kurangi 55px (estimasi tinggi navbar/header admin). */
-            height: calc(100vh - 55px);
+            height: 100%;
             width: 100%;
         }
 
@@ -910,8 +909,34 @@
         }
 
         @media (max-width: 768px) {
+            .main-content {
+                overflow-y: auto !important;
+            }
+
+            .pos-container {
+                height: auto;
+                display: grid;
+            }
+
+            .product-list,
+            .cart {
+                padding: 12px;
+                min-width: 0;
+                height: auto;
+            }
+
+            .product-content {
+                max-height: 48vh;
+                max-height: 48dvh;
+            }
+
+            .cart-actions-bottom {
+                margin-bottom: env(safe-area-inset-bottom, 0px);
+            }
+
             .modal-content {
                 max-height: 95vh;
+                max-height: 95dvh;
             }
 
             .product-nav {

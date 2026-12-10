@@ -217,6 +217,7 @@
             color: var(--takato-beige);
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('admin-mobile.css') }}">
 </head>
 
 <body>
@@ -556,6 +557,7 @@
             }
         }
     </script>
+    <script src="{{ asset('admin-mobile.js') }}" type="module"></script>
 </body>
 
 </html>

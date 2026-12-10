@@ -1,61 +1,34 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Takato
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Situs publik, reservasi Takato House, dan POS. Proyek memakai Laravel 12 serta mendukung PHP 8.2 dan 8.3. Gunakan MySQL atau MariaDB untuk data aplikasi.
 
-## About Laravel
+## Jalankan lokal
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Buat database kosong bernama takato_local dan cocokkan pengaturannya dengan .env.example. Dari root proyek, jalankan perintah berikut. Lewati Copy-Item jika .env lokal sudah ada.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+    Copy-Item .env.example .env
+    composer install
+    php artisan key:generate
+    php artisan migrate
+    php artisan serve
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Untuk login pertama, isi TAKATO_OWNER_EMAIL dan TAKATO_OWNER_PASSWORD di .env dengan kredensial Anda. Gunakan kata sandi minimal 12 karakter. Jalankan php artisan db:seed, lalu kosongkan kembali kedua variabel tersebut. Seeder membuat owner pertama dan tipe pesanan awal.
 
-## Learning Laravel
+Aset frontend siap pakai terdapat di public/build. Jika mengubah Blade, CSS, atau JavaScript, jalankan npm ci dan npm run build. Sertakan keluaran build terbaru dan manifest saat commit. Uji dengan composer test.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Auto-deploy dari GitHub di Hostinger Single
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+1. Di hPanel buka **Tingkat lanjut → Konfigurasi PHP → Opsi PHP**. Hapus hanya proc_open dari kolom disableFunctions, simpan, lalu jalankan **Penempatan → Deploy ulang**. Composer memakai fungsi ini untuk menjalankan proses instalasi. PHP 8.3 yang sudah terpilih kompatibel dengan proyek. [Pengaturan fungsi PHP Hostinger](https://www.hostinger.com/support/3212034-how-to-enable-disabled-php-functions-in-hostinger/)
+2. Hubungkan repo dan gunakan branch main dengan folder public_html. Hostinger memasang Composer saat deploy. Aset frontend sudah tersedia di repo. [Deployment Git Hostinger](https://www.hostinger.com/support/1583302-how-to-deploy-a-git-repository-in-hostinger/)
+3. Buat database dan user MySQL melalui **Database** di hPanel. Pakai nama lengkap database dan user sesuai awalan akun yang ditampilkan.
+4. Di File Manager, buat folder takato_data sejajar dengan public_html di folder domain. Salin isi public_html/deploy/hostinger/.env.example ke takato_data/.env. Isi APP_URL dengan URL HTTPS domain sementara, konfigurasi DB_*, serta email dan kata sandi owner pertama. Biarkan APP_KEY kosong saat instalasi baru. Saat memindahkan situs yang sudah ada, gunakan APP_KEY asal.
+5. Buka **Tingkat lanjut → Cron Jobs**, pilih jenis PHP, dan masukkan path lengkap dari File Manager menuju public_html/deploy/hostinger/setup.php. Jadwalkan setiap lima menit. Setup mengisi APP_KEY sekali, menjalankan migrasi yang tertunda, membuat owner pertama, dan membangun cache aplikasi. Pada jadwal berikutnya, setup melewati konfigurasi yang sudah diproses. [Cron Jobs Hostinger](https://www.hostinger.com/support/1583465-how-to-set-up-a-cron-job-at-hostinger/)
+6. Setelah Cron Job berhasil, uji /up, /login, /booking, dan POS pada domain sementara. Kosongkan TAKATO_OWNER_EMAIL dan TAKATO_OWNER_PASSWORD di .env setelah akun pertama berhasil dibuat. Katalog, meja, dan kasir dapat disiapkan dari panel owner.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+File lingkungan, sesi, bukti pembayaran, dan gambar produk tersimpan di takato_data sehingga data tersebut berada di luar folder yang diperbarui Git. GitHub tidak memerlukan kata sandi database atau kredensial Midtrans.
 
-## Laravel Sponsors
+Untuk memakai domain sendiri, gunakan **Change domain** di hPanel dan ubah APP_URL di takato_data/.env. Pastikan path Cron Job menunjuk ke folder domain yang aktif. Jika Midtrans digunakan, perbarui URL notifikasi ke https://domain-baru/api/midtrans-webhook. Isi MIDTRANS_CLIENT_KEY dan MIDTRANS_SERVER_KEY sesuai mode. Gunakan MIDTRANS_SIGNATURE_KEY jika akun Midtrans menyediakan kunci tanda tangan terpisah. [Perubahan domain Hostinger](https://www.hostinger.com/support/6807580-connecting-a-different-domain-to-your-existing-website-at-hostinger/) · [Notifikasi Midtrans](https://docs.midtrans.com/docs/https-notification-webhooks)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Audit dependensi
 
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Jalankan composer audit --locked --no-dev sebelum mengarahkan domain publik ke aplikasi. Sejumlah advisori Laravel 12 masih dilaporkan pada lockfile proyek. Build yang berhasil tidak menutup temuan tersebut.

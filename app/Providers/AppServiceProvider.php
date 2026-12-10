@@ -23,8 +23,8 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        if (request()->header('X-Forwarded-Proto') === 'https') {
-            \Illuminate\Support\Facades\URL::forceScheme('https');
+        if (parse_url(config('app.url'), PHP_URL_SCHEME) === 'https') {
+            URL::forceScheme('https');
         }
 
         Paginator::useBootstrapFive();

@@ -10,6 +10,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
         :root {
             /* === PALET WARNA EARTH TONE (Sesuai Gambar) === */
             --primary: #A05C35;
@@ -57,6 +61,7 @@
             margin: 0;
             display: flex;
             height: 100vh;
+            height: 100dvh;
             overflow: hidden;
         }
 
@@ -134,6 +139,7 @@
             display: flex;
             flex-direction: column;
             height: 100vh;
+            height: 100dvh;
             min-width: 0;
         }
 
@@ -193,7 +199,8 @@
 
         .main-content {
             flex-grow: 1;
-            overflow-y: auto;
+            min-height: 0;
+            overflow: auto;
             padding: 32px;
         }
 
@@ -434,6 +441,70 @@
         .gap-2 {
             gap: 8px;
         }
+
+        .sidebar-backdrop {
+            display: none;
+        }
+
+        @media (max-width: 767px) {
+            .sidebar {
+                position: fixed;
+                inset: 0 auto 0 0;
+                width: min(var(--sidebar-width), 85vw);
+                min-width: 0;
+                margin-left: 0 !important;
+                visibility: hidden;
+                transform: translateX(-100%);
+                transition: transform 0.25s, visibility 0.25s;
+            }
+
+            .sidebar-open .sidebar {
+                visibility: visible;
+                transform: translateX(0);
+            }
+
+            .sidebar-open .sidebar-backdrop {
+                display: block;
+                position: fixed;
+                inset: 0;
+                z-index: 99;
+                background: rgb(0 0 0 / 40%);
+                border: 0;
+            }
+
+            .navbar {
+                padding: 8px 12px;
+                gap: 8px;
+            }
+
+            .navbar-right {
+                min-width: 0;
+            }
+
+            .navbar .username {
+                margin-right: 4px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            #sidebar-toggle {
+                width: 44px;
+                height: 44px;
+                margin-right: 0;
+            }
+
+            .main-content {
+                padding: 14px;
+            }
+
+            .main-content form input:not([type='checkbox']):not([type='radio']),
+            .main-content form select,
+            .main-content form textarea {
+                font-size: 16px;
+                max-width: 100%;
+            }
+        }
     </style>
 
     @stack('styles')
@@ -441,7 +512,7 @@
 
 <body>
 
-    <aside class="sidebar">
+    <aside id="admin-sidebar" class="sidebar">
         <div class="sidebar-header">
             Takato POS
         </div>
@@ -514,11 +585,13 @@
             @endauth
         </nav>
     </aside>
+    <button type="button" class="sidebar-backdrop" tabindex="-1" aria-label="Tutup menu"></button>
 
     <div class="main-wrapper">
         <nav class="navbar">
             <div class="navbar-left">
-                <button id="sidebar-toggle" title="Toggle Sidebar">&#9776;</button>
+                <button id="sidebar-toggle" type="button" aria-label="Menu admin"
+                    aria-controls="admin-sidebar" aria-expanded="false">&#9776;</button>
             </div>
             <div class="navbar-right">
                 @auth
@@ -541,20 +614,42 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const toggleButton = document.getElementById('sidebar-toggle');
-            const body = document.body;
+            const sidebar = document.getElementById('admin-sidebar');
+            const backdrop = document.querySelector('.sidebar-backdrop');
+            const mobile = window.matchMedia('(max-width: 767px)');
             const storageKey = 'sidebarState';
 
-            const currentState = localStorage.getItem(storageKey);
-            if (currentState === 'closed') {
-                body.classList.add('sidebar-closed');
+            function setExpanded(expanded) {
+                document.body.classList.toggle('sidebar-open', mobile.matches && expanded);
+                document.body.classList.toggle('sidebar-closed', !mobile.matches && !expanded);
+                sidebar.inert = !expanded;
+                toggleButton.setAttribute('aria-expanded', String(expanded));
             }
 
+            function restore() {
+                setExpanded(!mobile.matches && localStorage.getItem(storageKey) !== 'closed');
+            }
+            restore();
+            mobile.addEventListener('change', restore);
+
             toggleButton.addEventListener('click', function() {
-                body.classList.toggle('sidebar-closed');
-                if (body.classList.contains('sidebar-closed')) {
-                    localStorage.setItem(storageKey, 'closed');
-                } else {
-                    localStorage.setItem(storageKey, 'open');
+                const expanded = toggleButton.getAttribute('aria-expanded') !== 'true';
+                setExpanded(expanded);
+                if (mobile.matches && expanded) {
+                    sidebar.querySelector('a')?.focus();
+                }
+                if (!mobile.matches) {
+                    localStorage.setItem(storageKey, expanded ? 'open' : 'closed');
+                }
+            });
+            function closeMobileMenu() {
+                setExpanded(false);
+                toggleButton.focus();
+            }
+            backdrop.addEventListener('click', closeMobileMenu);
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && document.body.classList.contains('sidebar-open')) {
+                    closeMobileMenu();
                 }
             });
         });

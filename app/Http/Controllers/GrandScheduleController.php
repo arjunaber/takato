@@ -141,7 +141,7 @@ class GrandScheduleController extends Controller
         $proofPath = null;
 
         if ($request->hasFile('transfer_proof')) {
-            $proofPath = $request->file('transfer_proof')->store('proofs', 'public');
+            $proofPath = $request->file('transfer_proof')->store('proofs', 'local');
         } else {
             $existing = GrandSchedule::whereIn('id', $oldIds)->first();
             $proofPath = $existing ? $existing->transfer_proof : null;
@@ -205,7 +205,7 @@ class GrandScheduleController extends Controller
         } catch (\Exception $e) {
             DB::rollBack();
             if ($request->hasFile('transfer_proof') && $proofPath) {
-                Storage::disk('public')->delete($proofPath);
+                Storage::disk('local')->delete($proofPath);
             }
             return redirect()->back()->with('error', 'Update Failed: ' . $e->getMessage());
         }
@@ -327,12 +327,36 @@ class GrandScheduleController extends Controller
         return view('booking');
     }
 
+    public function paymentProof(GrandSchedule $grandSchedule)
+    {
+        $path = $grandSchedule->transfer_proof;
+        abort_unless($path && str_starts_with($path, 'proofs/'), 404);
+
+        $disk = Storage::disk('local');
+        if (! $disk->exists($path)) {
+            $disk = Storage::disk('public');
+        }
+        abort_unless($disk->exists($path), 404);
+
+        return $disk->response($path, headers: ['Cache-Control' => 'private, no-store']);
+    }
+
     public function getCalendarData(Request $request)
     {
-        $start = $request->start;
-        $end = $request->end;
+        $range = $request->validate([
+            'start' => ['required', 'date'],
+            'end' => ['required', 'date', 'after_or_equal:start'],
+        ]);
+        $start = Carbon::parse($range['start'])->toDateString();
+        $end = Carbon::parse($range['end'])->toDateString();
+        $isStaff = $request->routeIs('admin.grand-schedules.calendar-data');
+        $columns = ['date', 'status', 'price', 'day_type'];
+        if ($isStaff) {
+            $columns = array_merge($columns, ['booked_email', 'booked_phone', 'notes']);
+        }
 
-        $schedules = GrandSchedule::whereBetween('date', [$start, $end])->get();
+        $schedules = GrandSchedule::whereBetween('date', [$start, $end])
+            ->whereIn('status', ['booked', 'event'])->get($columns);
 
         $events = [];
 
@@ -342,10 +366,6 @@ class GrandScheduleController extends Controller
             // Jika statusnya 'available', kita 'continue' (lanjut ke loop berikutnya).
             // Artinya: Data ini TIDAK dimasukkan ke array $events, 
             // sehingga tidak akan muncul kotak/tulisan apapun di kalender.
-            if ($sched->status === 'available') {
-                continue;
-            }
-
             // --- LOGIKA UNTUK BOOKED & EVENT SAJA ---
 
             if ($sched->status === 'booked') {
@@ -364,7 +384,7 @@ class GrandScheduleController extends Controller
             }
 
             // Logic privasi admin
-            if ($request->is_admin && $sched->status == 'booked') {
+            if ($isStaff && $request->boolean('is_admin') && $sched->status === 'booked') {
                 $contactInfo = $sched->booked_email ?? $sched->booked_phone ?? 'No Contact';
                 $title = "Booked ($contactInfo)";
             }
@@ -382,9 +402,7 @@ class GrandScheduleController extends Controller
                     'price' => $sched->price,
                     'day_type' => $sched->day_type,
                     'is_event' => ($sched->status === 'event' || $sched->day_type === 'special_event'),
-                    'booked_email' => $sched->booked_email,
-                    'booked_phone' => $sched->booked_phone,
-                    'notes' => $sched->notes
+                    ...($isStaff ? $sched->only(['booked_email', 'booked_phone', 'notes']) : []),
                 ]
             ];
         }

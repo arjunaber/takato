@@ -375,6 +375,7 @@
             background: var(--takato-gold);
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('admin-mobile.css') }}">
 </head>
 
 <body>
@@ -643,7 +644,7 @@
                                                             class="btn btn-sm btn-outline-dark mt-1 view-proof-btn p-0 px-2"
                                                             style="font-size: 0.75rem; border-radius: 0;"
                                                             data-bs-toggle="modal" data-bs-target="#proofModal"
-                                                            data-img="{{ asset('storage/' . $group['transfer_proof']) }}">
+                                                            data-img="{{ route('admin.grand-schedules.payment-proof', $group['ids'][0]) }}">
                                                             <i class="fas fa-image me-1"></i> View Proof
                                                         </button>
                                                     @else
@@ -693,7 +694,7 @@
                                                 {{-- DATA BARU --}}
                                                 data-payment_status="{{ $group['payment_status'] ?? 'unpaid' }}"
                                                 data-has_proof="{{ $group['transfer_proof'] ? 'yes' : 'no' }}"
-                                                data-proof_url="{{ $group['transfer_proof'] ? asset('storage/' . $group['transfer_proof']) : '' }}"
+                                                data-proof_url="{{ $group['transfer_proof'] ? route('admin.grand-schedules.payment-proof', $group['ids'][0]) : '' }}"
                                                 title="Edit Schedule Range">
                                                 <i class="fas fa-pen" style="font-size: 0.8rem;"></i>
                                             </button>
@@ -1095,6 +1096,7 @@
             });
         });
     </script>
+    <script src="{{ asset('admin-mobile.js') }}" type="module"></script>
 </body>
 
 </html>

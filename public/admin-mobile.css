@@ -1,0 +1,52 @@
+@media (max-width: 991px) {
+    #mainContent {
+        margin-left: 0;
+        min-width: 0;
+        padding: 86px 12px 20px;
+    }
+
+    #sidebar {
+        max-width: 85vw;
+        overflow-y: auto;
+    }
+
+    #sidebar.sidebar-collapsed {
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .navbar {
+        padding-inline: 12px;
+    }
+
+    .navbar-brand {
+        max-width: calc(100vw - 115px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .navbar-collapse {
+        background: #fff;
+        padding: 12px;
+    }
+
+    .table-responsive {
+        max-width: 100%;
+        overscroll-behavior-x: contain;
+    }
+
+    .fc .fc-toolbar {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .fc .fc-toolbar-title {
+        font-size: clamp(1rem, 4vw, 1.5rem);
+    }
+
+    input.form-control,
+    textarea.form-control,
+    select.form-select {
+        font-size: 16px;
+    }
+}

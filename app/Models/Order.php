@@ -59,13 +59,12 @@ class Order extends Model
 
                 Log::info("Mengurangi stok {$ingredient->name}: {$ingredient->stock} - {$stockToReduce}");
 
-                if ($ingredient->stock < $stockToReduce) {
-                    // Lemparkan error. Ini akan ditangkap oleh DB::rollBack()
+                $updated = Ingredient::whereKey($ingredient->id)
+                    ->where('stock', '>=', $stockToReduce)
+                    ->decrement('stock', $stockToReduce);
+                if (! $updated) {
                     throw new \Exception("Stok tidak cukup untuk: " . $ingredient->name);
                 }
-
-                // Kurangi stok
-                $ingredient->decrement('stock', $stockToReduce);
             }
         }
     }

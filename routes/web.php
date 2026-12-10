@@ -1,11 +1,9 @@
 <?php
 
 use App\Http\Controllers\GrandScheduleController;
-use App\Http\Controllers\MenuController;
 use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Middleware\AdminMiddleware;
-use App\Http\Controllers\BookingController;
+use Illuminate\Support\Facades\Storage;
 use App\Http\Controllers\Pos\PosController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\CategoryController;
@@ -16,8 +14,6 @@ use App\Http\Controllers\Admin\DiscountController;
 use App\Http\Controllers\Admin\OrderTypeController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\RecipeController;
-use App\Http\Controllers\WebhookController;
-use App\Http\Middleware\VerifyCsrfToken;
 use App\Http\Controllers\Admin\StockRequestController;
 use App\Http\Controllers\Admin\ShiftController;
 use App\Http\Controllers\Admin\StrukConfigController;
@@ -25,7 +21,6 @@ use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\TableMonitoringController;
 use App\Http\Controllers\Online\OnlineOrderController;
 use App\Http\Controllers\AccountController;
-use App\Models\Table;
 
 
 // Public routes
@@ -57,17 +52,28 @@ Route::get('/feedback', function () {
     return view('feedback');
 });
 
+Route::get('/storage/images/products/{filename}', function (string $filename) {
+    $disk = Storage::disk('public');
+    $path = 'images/products/'.$filename;
+    abort_unless($disk->exists($path), 404);
+
+    return $disk->response($path, headers: [
+        'Cache-Control' => 'public, max-age=604800',
+        'X-Content-Type-Options' => 'nosniff',
+    ]);
+})->where('filename', '[A-Za-z0-9_-]+\.(?i:jpe?g|png|gif|webp|bmp|avif)');
+
 Route::get('/booking', [GrandScheduleController::class, 'userView'])->name('booking');
 Route::get('/api/grand-schedules/calendar-data', [GrandScheduleController::class, 'getCalendarData'])->name('grand-schedules.calendar-data');
 Route::post('/api/grand-schedules/calculate-price', [GrandScheduleController::class, 'calculatePrice'])->name('grand-schedules.calculate-price');
 Route::get('grand-schedules/{id}/invoice', [GrandScheduleController::class, 'printInvoice'])
-    ->name('admin.grand-schedules.invoice');
+    ->middleware(['auth', 'admin_or_owner']);
 
 // Authentication Routes
 Route::controller(LoginController::class)->group(function () {
     Route::get('/login', 'showLoginForm')->name('login');
-    Route::post('/login', 'login');
-    Route::post('/logout', 'logout')->name('logout');
+    Route::post('/login', 'login')->middleware('throttle:10,1');
+    Route::post('/logout', 'logout')->middleware('auth')->name('logout');
 });
 
 
@@ -76,9 +82,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin_or_owner'])->
     // ========================================
     // DASHBOARD / HOME
     // ========================================
-    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
-    // ATAU jika ingin langsung ke monitoring meja:
-    // Route::get('/', [TableMonitoringController::class, 'index'])->name('dashboard');
+    Route::get('/', [DashboardController::class, 'index'])->name('home');
 
 
     // ========================================
@@ -93,11 +97,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin_or_owner'])->
         Route::get('/by-area', [TableMonitoringController::class, 'getByArea'])->name('by-area');
         Route::get('/statistics', [TableMonitoringController::class, 'getStatistics'])->name('statistics');
         Route::get('/{table}/details', [TableMonitoringController::class, 'getTableDetails'])->name('details');
-        Route::post('/{table}/position', [TableMonitoringController::class, 'savePosition'])->name('save-position');
         Route::post('/reset-layout', [TableMonitoringController::class, 'resetLayout'])->name('reset-layout');
-        Route::post('/save-layout', [TableMonitoringController::class, 'saveLayout'])->name('admin.tables.save-layout');
-        Route::post('/{table}/clear-table', [TableMonitoringController::class, 'clearTable'])->name('admin.tables.clear-table');
-        Route::get('/table}/details', [TableMonitoringController::class, 'getTableDetails'])->name('admin.tables.details');
+        Route::post('/save-layout', [TableMonitoringController::class, 'saveLayout'])->name('save-layout');
+        Route::post('/{table}/clear-table', [TableMonitoringController::class, 'clearTable'])->name('clear-table');
     });
 
 
@@ -137,6 +139,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin_or_owner'])->
     Route::post('/grand-schedules/bulk-store', [GrandScheduleController::class, 'bulkStore'])->name('grand-schedules.bulk-store');
     Route::get('/grand-schedules/{id}/invoice', [GrandScheduleController::class, 'printInvoice'])
         ->name('grand-schedules.invoice');
+    Route::get('/grand-schedules/{grandSchedule}/payment-proof', [GrandScheduleController::class, 'paymentProof'])
+        ->name('grand-schedules.payment-proof');
 
 
     // ========================================
@@ -173,7 +177,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin_or_owner'])->
         Route::post('/open', [ShiftController::class, 'openShift'])->name('open');
         Route::post('/close', [ShiftController::class, 'closeShift'])->name('close');
         Route::get('/active', [ShiftController::class, 'getActiveShift'])->name('active');
-        Route::get('/history', [ShiftController::class, 'getShiftHistory'])->name('history');
     });
 });
 
@@ -183,7 +186,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'owner'])->group(fun
     Route::get('/pick', function () {
         return view('admin.pick');
     })->name('pick');
-    Route::resource('accounts', AccountController::class);
+    Route::resource('accounts', AccountController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::post('/ingredients/adjust-stock', [IngredientController::class, 'adjustStock'])->name('ingredients.adjust-stock');
@@ -197,7 +200,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'owner'])->group(fun
     Route::resource('products', ProductController::class);
     Route::resource('ingredients', IngredientController::class);
     Route::resource('addons', AddonController::class);
-    Route::resource('discounts', DiscountController::class);
+    Route::resource('discounts', DiscountController::class)->except('show');
     Route::resource('order-types', OrderTypeController::class);
 
     Route::prefix('config/struk')->name('config.struk.')->group(function () {
@@ -217,4 +220,3 @@ Route::prefix('online/order')->name('online.order.')->group(function () {
     Route::get('/{table}', [OnlineOrderController::class, 'index'])->name('menu');
     Route::post('/store', [OnlineOrderController::class, 'store'])->name('store');
 });
-// Route::post('/midtrans-webhook', [WebhookController::class, 'webhook']);

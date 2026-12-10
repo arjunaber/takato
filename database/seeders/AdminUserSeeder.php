@@ -5,51 +5,27 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB; // PENTING: IMPORT DB
+use Illuminate\Support\Facades\Validator;
 
 class AdminUserSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
-    public function run()
+    public function run(): void
     {
-        $users = [
-            [
-                'name' => 'Owner Takato',
-                'email' => 'owner@takato.com',
-                'password' => Hash::make('0wn3rP@ssw0rd'),
-                'role' => 'owner',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'name' => 'Admin Kasir',
-                'email' => 'admin@takato.com',
-                'password' => Hash::make('P@ssw0rdAdm1n'),
-                'role' => 'admin',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'name' => 'Pengguna Customer',
-                'email' => 'customer@takato.com',
-                'password' => Hash::make('password'),
-                'role' => 'customer',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'name' => 'Kasir Satu',
-                'email' => 'kasir1@takato.com',
-                'password' => Hash::make('password'),
-                'role' => 'admin',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-        ];
+        if (User::where('role', 'owner')->exists()) {
+            return;
+        }
 
-        // Menggunakan metode insert() langsung ke DB untuk menghindari masalah event model.
-        DB::table('users')->insert($users);
+        $credentials = Validator::make([
+            'name' => env('TAKATO_OWNER_NAME', 'Owner Takato'),
+            'email' => env('TAKATO_OWNER_EMAIL'),
+            'password' => env('TAKATO_OWNER_PASSWORD'),
+        ], [
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:12', 'max:72'],
+        ])->validate();
+
+        $credentials['password'] = Hash::make($credentials['password']);
+        User::create($credentials + ['role' => 'owner']);
     }
 }

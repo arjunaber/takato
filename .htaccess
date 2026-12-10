@@ -1,25 +1,22 @@
-<IfModule mod_rewrite.c>
-    <IfModule mod_negotiation.c>
-        Options -MultiViews -Indexes
-    </IfModule>
+Options -MultiViews -Indexes
+DirectoryIndex index.php
+RewriteEngine On
 
-    RewriteEngine On
+RewriteRule ^\.well-known/acme-challenge/[A-Za-z0-9_-]+$ - [END]
+RewriteRule (^|/)\. - [F,END]
+RewriteRule ^public(?:/|$) - [F,END,NC]
 
-    # Handle Authorization Header
-    RewriteCond %{HTTP:Authorization} .
-    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteRule ^storage/images/products/[^/]+\.(?:jpe?g|png|gif|webp|bmp|avif)$ index.php [END,NC]
+RewriteRule ^(?:app|bootstrap|config|database|deploy|node_modules|resources|routes|storage|tests|vendor)(?:/|$) - [F,END,NC]
+RewriteRule ^(?:artisan|composer\.(?:json|lock)|package(?:-lock)?\.json|phpunit\.xml|readme\.md|vite\.config\.js|tailwind\.config\.js|_ide_helper\.php)$ - [F,END,NC]
 
-    # Handle X-XSRF-Token Header
-    RewriteCond %{HTTP:x-xsrf-token} .
-    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+RewriteCond %{HTTP:Authorization} .
+RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteCond %{HTTP:X-XSRF-Token} .
+RewriteRule ^ - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
 
-    # Redirect Trailing Slashes If Not A Folder...
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_URI} (.+)/$
-    RewriteRule ^ %1 [L,R=301]
+RewriteRule ^(?:index\.php|robots\.txt)$ - [END]
+RewriteCond %{DOCUMENT_ROOT}/public/$1 -f
+RewriteRule ^(.+\.(?:css|js|jpe?g|png|gif|webp|avif|svg|ico|woff2?))$ public/$1 [END,NC]
 
-    # Send Requests To Front Controller...
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteRule ^ index.php [L]
-</IfModule>
+RewriteRule ^ index.php [END]

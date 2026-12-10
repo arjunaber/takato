@@ -16,10 +16,13 @@ use App\Models\Table;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 
 class OnlineOrderController extends Controller
 {
+    private const ORDER_TYPES = ['Dine In', 'Takeaway'];
+
     public function __construct()
     {
         // Pastikan konfigurasi Midtrans sudah dimuat sebelum digunakan
@@ -63,8 +66,7 @@ class OnlineOrderController extends Controller
         $discounts = Discount::orderBy('name')->get();
 
         // Filter Order Types: Hanya Dine In dan Takeaway
-        $allowedOrderTypes = ['Dine In', 'Takeaway'];
-        $orderTypes = OrderType::whereIn('name', $allowedOrderTypes)->orderBy('id')->get();
+        $orderTypes = OrderType::whereIn('name', self::ORDER_TYPES)->orderBy('id')->get();
 
         return view('online.menu_order', [
             'tableNumber' => $tableNumber,
@@ -82,6 +84,10 @@ class OnlineOrderController extends Controller
      */
     public function store(Request $request)
     {
+        if (! config('midtrans.server_key') || ! config('midtrans.client_key')) {
+            return response()->json(['success' => false, 'message' => 'Pembayaran online belum tersedia.'], 503);
+        }
+
         // Pengecekan Shift AKTIF hanya untuk mencatat KASIR mana yang MENANGANI order ini.
         // Catatan: Biasanya order online tidak terikat ke shift kasir, kecuali ada integrasi khusus.
         $activeShift = CashierShift::where('user_id', \Auth::id())
@@ -90,14 +96,14 @@ class OnlineOrderController extends Controller
 
         $data = $request->validate([
             'tableNumber' => 'required|string|max:50', // Tetap terima string nama meja dari FE
-            'cartItems' => 'required|array|min:1',
-            'cartItems.*.product_id' => 'nullable|exists:products,id',
-            'cartItems.*.selectedVariant.id' => 'required_without:cartItems.*.isCustom|exists:variants,id',
-            'cartItems.*.quantity' => 'required|integer|min:1',
-            'cartItems.*.finalPrice' => 'required|numeric|min:0',
-            'total' => 'required|numeric|min:0',
-            'tax' => 'required|numeric|min:0',
-            'subtotal' => 'required|numeric|min:0',
+            'cartItems' => 'required|array|min:1|max:100',
+            'cartItems.*.product_id' => 'required|integer|min:1',
+            'cartItems.*.selectedVariant.id' => 'required|integer|min:1',
+            'cartItems.*.selectedAddons' => 'sometimes|array|max:30',
+            'cartItems.*.selectedAddons.*.id' => 'required|integer|min:1',
+            'cartItems.*.selectedOrderType.id' => 'nullable|integer|min:1',
+            'cartItems.*.quantity' => 'required|integer|min:1|max:100',
+            'cartItems.*.note' => 'nullable|string|max:500',
         ]);
 
         // 💡 INTEGRASI TABLE: Cari objek Table berdasarkan nama/nomor meja
@@ -116,7 +122,11 @@ class OnlineOrderController extends Controller
             DB::beginTransaction();
 
             // 1. Validasi stok sebelum menyimpan
-            $this->validateStock($data['cartItems']);
+            $variants = Variant::with(['product.addons', 'ingredients'])
+                ->whereIn('id', array_column(array_column($data['cartItems'], 'selectedVariant'), 'id'))
+                ->get()->keyBy('id');
+            $orderTypes = OrderType::whereIn('name', self::ORDER_TYPES)->get()->keyBy('id');
+            $this->validateStock($data['cartItems'], $variants);
 
             // 2. Buat Order
             $order = Order::create([
@@ -127,18 +137,27 @@ class OnlineOrderController extends Controller
                 'is_online_order' => true,
                 'status' => 'pending', // Order pending menunggu pembayaran
                 'payment_status' => 'unpaid',
-                'subtotal' => $data['subtotal'],
-                'tax_amount' => $data['tax'],
-                'total' => $data['total'],
+                'subtotal' => 0,
+                'tax_amount' => 0,
+                'total' => 0,
                 'payment_method' => 'gateway',
             ]);
 
             Log::info("Order ID: {$order->id} berhasil dibuat dengan table_id: {$order->table_id}.");
 
             // 3. Simpan Order Items
+            $subtotal = 0;
             foreach ($data['cartItems'] as $item) {
-                $this->createOrderItem($order, $item);
+                $variant = $variants->get($item['selectedVariant']['id']);
+                $typeId = $item['selectedOrderType']['id'] ?? null;
+                $type = $typeId ? $orderTypes->get($typeId) : null;
+                if ($typeId && ! $type) {
+                    throw ValidationException::withMessages(['cartItems' => 'Tipe pesanan tidak valid.']);
+                }
+                $subtotal += $this->createOrderItem($order, $item, $variant, $type)->subtotal;
             }
+            $total = (int) round($subtotal * 1.10);
+            $order->update(['subtotal' => $subtotal, 'tax_amount' => $total - $subtotal, 'total' => $total]);
 
             // 4. Buat Snap Token Midtrans
             $params = [
@@ -167,6 +186,9 @@ class OnlineOrderController extends Controller
                 'invoice_number' => $order->invoice_number,
                 'snap_token' => $snapToken
             ], 201);
+        } catch (ValidationException $e) {
+            DB::rollBack();
+            throw $e;
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error('Gagal menyimpan pesanan online: ' . $e->getMessage() . ' | Line: ' . $e->getLine());
@@ -293,108 +315,60 @@ class OnlineOrderController extends Controller
         });
     }
 
-    private function validateStock($cartItems)
+    private function validateStock(array $items, $variants): void
     {
-        foreach ($cartItems as $item) {
-            $isCustom = $item['isCustom'] ?? false;
-
-            if ($isCustom) {
-                continue;
-            }
-
-            $variantId = $item['selectedVariant']['id'] ?? null;
-            if (!$variantId) {
-                throw new \Exception('Varian tidak valid untuk produk: ' . ($item['name'] ?? 'Unknown') . '. Pilih varian.');
-            }
-
-            $variant = Variant::with('ingredients')->find($variantId);
-            if (!$variant) {
-                throw new \Exception('Varian tidak ditemukan.');
+        $requiredStock = [];
+        foreach ($items as $item) {
+            $variant = $variants->get($item['selectedVariant']['id']);
+            if (! $variant || (int) $variant->product_id !== (int) $item['product_id']) {
+                throw ValidationException::withMessages(['cartItems' => 'Varian produk tidak valid.']);
             }
 
             foreach ($variant->ingredients as $ingredient) {
-                $stockNeeded = $ingredient->pivot->quantity_used * $item['quantity'];
-                if ($ingredient->stock < $stockNeeded) {
-                    throw new \Exception('Stok tidak cukup untuk: ' . $ingredient->name . ' (' . $variant->product->name . ')');
+                $id = $ingredient->id;
+                $requiredStock[$id] = ($requiredStock[$id] ?? 0) + $ingredient->pivot->quantity_used * $item['quantity'];
+                if ($requiredStock[$id] > $ingredient->stock) {
+                    throw ValidationException::withMessages(['cartItems' => 'Stok tidak cukup untuk '.$ingredient->name.'.']);
                 }
             }
         }
     }
 
-    private function createOrderItem($order, $item)
+    private function createOrderItem(Order $order, array $item, Variant $variant, ?OrderType $type)
     {
-        $isCustom = $item['isCustom'] ?? false;
-
-        // --- Ambil data dengan null coalescing yang aman ---
-        $basePrice = (float) ($item['selectedVariant']['price'] ?? $item['finalPrice']);
-        $addonPrice = 0;
-        $orderTypeFee = 0;
-        $discountAmount = 0.00;
-        $discountId = 1;
-
-        // Handle selectedAddons
-        $selectedAddons = $item['selectedAddons'] ?? [];
-        if (!empty($selectedAddons) && is_array($selectedAddons)) {
-            $addonPrice = array_sum(array_column($selectedAddons, 'price'));
+        $addons = $variant->product->addons->whereIn('id', array_column($item['selectedAddons'] ?? [], 'id'));
+        if ($addons->count() !== count($item['selectedAddons'] ?? [])) {
+            throw ValidationException::withMessages(['cartItems' => 'Add-on produk tidak valid.']);
         }
 
-        $priceAfterAddons = $basePrice + $addonPrice;
+        $basePrice = (float) $variant->price;
+        $priceWithAddons = $basePrice + $addons->sum('price');
+        $typeFee = $type?->type === 'percentage'
+            ? $priceWithAddons * $type->value
+            : (float) ($type?->value ?? 0);
+        $unitPrice = round($priceWithAddons + $typeFee, 2);
 
-        // Handle selectedOrderType
-        $selectedOrderType = $item['selectedOrderType'] ?? null;
-        if ($selectedOrderType) {
-            $orderTypeValue = (float) ($selectedOrderType['value'] ?? 0);
-            if (($selectedOrderType['type'] ?? 'fixed') == 'percentage') {
-                $orderTypeFee = $priceAfterAddons * $orderTypeValue;
-            } else {
-                $orderTypeFee = $orderTypeValue;
-            }
-        }
-
-        $priceAfterMarkup = $priceAfterAddons + $orderTypeFee;
-
-        // Diskon diabaikan di mode online
-        $unitPriceFinal = max(0, $priceAfterMarkup - $discountAmount);
-
-        // --- Buat nama item yang aman ---
-        $variantName = $item['selectedVariant']['name'] ?? 'Standard';
-        $itemName = $isCustom ?
-            ($item['name'] ?? 'Custom Item') . ' (Custom)' : ($item['name'] ?? 'Unknown Product') . ' (' . $variantName . ')';
-
-        // --- Buat Order Item ---
         $orderItem = $order->orderItems()->create([
-            'product_id' => $isCustom ? null : ($item['product_id'] ?? null),
-            'variant_id' => $isCustom ? null : ($item['selectedVariant']['id'] ?? null),
-            'item_name' => $itemName,
+            'product_id' => $variant->product_id,
+            'variant_id' => $variant->id,
+            'item_name' => $variant->product->name.' ('.$variant->name.')',
             'base_price' => $basePrice,
             'quantity' => $item['quantity'],
             'notes' => $item['note'] ?? null,
-            'order_type_id' => $selectedOrderType['id'] ?? null,
-            'discount_id' => $discountId,
-            'order_type_fee' => $orderTypeFee,
-            'discount_amount' => $discountAmount,
-            'unit_price_final' => $unitPriceFinal,
-            'subtotal' => $unitPriceFinal * $item['quantity'],
+            'order_type_id' => $type?->id,
+            'discount_amount' => 0,
+            'order_type_fee' => $typeFee,
+            'unit_price_final' => $unitPrice,
+            'subtotal' => $unitPrice * $item['quantity'],
         ]);
 
-        // Sync addons jika ada
-        if (!empty($selectedAddons) && is_array($selectedAddons)) {
-            $addonsToSync = [];
-            foreach ($selectedAddons as $addon) {
-                if (isset($addon['id']) && isset($addon['name'])) {
-                    $addonsToSync[$addon['id']] = [
-                        'addon_name' => $addon['name'],
-                        'addon_price' => (float)($addon['price'] ?? 0)
-                    ];
-                }
-            }
-            if (!empty($addonsToSync)) {
-                $orderItem->addons()->sync($addonsToSync);
-            }
-        }
+        $orderItem->addons()->attach($addons->mapWithKeys(fn ($addon) => [
+            $addon->id => ['addon_name' => $addon->name, 'addon_price' => $addon->price],
+        ])->all());
 
         return $orderItem;
     }
+
 
     private function reduceStockForOrder(Order $order)
     {

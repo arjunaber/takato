@@ -2,93 +2,73 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Order;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 
 class WebhookController extends Controller
 {
     public function webhook(Request $request)
     {
-        $payload = $request->all();
-        $serverKey = config('midtrans.server_key');
+        $signatureKey = config('midtrans.signature_key') ?: config('midtrans.server_key');
+        if (! $signatureKey) {
+            return response()->json(['error' => 'Payment gateway unavailable'], 503);
+        }
 
-        // Validasi Signature
-        $hashed = hash("sha512", $payload['order_id'] . $payload['status_code'] . $payload['gross_amount'] . $serverKey);
-        if (($payload['signature_key'] ?? '') !== $hashed) {
-            Log::warning('Webhook Midtrans: Signature tidak valid.', $payload);
+        $validator = Validator::make($request->all(), [
+            'order_id' => ['required', 'string', 'max:100'],
+            'status_code' => ['required', 'digits:3'],
+            'gross_amount' => ['required', 'numeric', 'min:0'],
+            'signature_key' => ['required', 'string', 'size:128'],
+            'transaction_status' => ['required', 'string', 'max:30'],
+            'transaction_id' => ['required', 'string', 'max:100'],
+            'fraud_status' => ['nullable', 'string', 'max:30'],
+        ]);
+        if ($validator->fails()) {
+            return response()->json(['error' => 'Invalid notification'], 422);
+        }
+
+        $payload = $validator->validated();
+        $signature = hash('sha512', $payload['order_id'].$payload['status_code'].$payload['gross_amount'].$signatureKey);
+        if (! hash_equals($signature, $payload['signature_key'])) {
             return response()->json(['error' => 'Invalid signature'], 403);
         }
 
-        // === FIX LOGIKA PENCARIAN ORDER ===
-        $midtransOrderId = $payload['order_id'];
+        return DB::transaction(function () use ($payload) {
+            $invoice = $payload['order_id'];
+            $orders = Order::where('payment_method', 'gateway')->lockForUpdate();
+            $order = (clone $orders)->where('invoice_number', $invoice)->first();
 
-        // 1. Coba cari exact match (untuk pembayaran normal)
-        $order = Order::where('invoice_number', $midtransOrderId)->first();
-
-        // 2. Jika tidak ketemu, coba hapus suffix timestamp (untuk Open Bill/Split Bill/Retry)
-        // Asumsi format: INV-XXXX-TIMESTAMP. Kita buang bagian setelah tanda '-' terakhir.
-        if (!$order) {
-            $lastDashPosition = strrpos($midtransOrderId, '-');
-            if ($lastDashPosition !== false) {
-                $realInvoiceNumber = substr($midtransOrderId, 0, $lastDashPosition);
-                $order = Order::where('invoice_number', $realInvoiceNumber)->first();
-
-                Log::info("Webhook: Mencoba mencari dengan ID asli: $realInvoiceNumber (Original: $midtransOrderId)");
+            if (! $order && preg_match('/^(.+)-\d{10}$/', $invoice, $matches)) {
+                $order = $orders->where('invoice_number', $matches[1])->first();
             }
-        }
-
-        if (!$order) {
-            Log::error('Webhook Midtrans: Order tetap tidak ditemukan.', ['received_id' => $midtransOrderId]);
-            return response()->json(['error' => 'Order not found'], 404);
-        }
-        // ==================================
-
-        $status = $payload['transaction_status'];
-        Log::info("MIDTRANS CALLBACK STATUS: {$status} untuk order {$order->invoice_number}");
-
-        try {
-            DB::beginTransaction();
-
-            // Cek double process: Jika order sudah 'paid', jangan proses lagi (untuk menghindari stok terpotong 2x)
-            if ($order->payment_status === 'paid' && ($status === 'settlement' || $status === 'capture')) {
-                DB::rollBack(); // Tidak ada perubahan DB
-                return response()->json(['message' => 'Order already paid, skipping.'], 200);
+            if (! $order) {
+                return response()->json(['error' => 'Order not found'], 404);
+            }
+            if ((float) $payload['gross_amount'] !== (float) (int) $order->total) {
+                return response()->json(['error' => 'Amount mismatch'], 422);
+            }
+            if ($order->payment_status === 'paid') {
+                return response()->json(['message' => 'Order already paid']);
             }
 
-            switch ($status) {
-                case 'pending':
-                    $order->status = 'pending';
-                    $order->payment_status = 'unpaid';
-                    break;
+            $status = $payload['transaction_status'];
+            $successful = (int) $payload['status_code'] === 200
+                && ($payload['fraud_status'] ?? 'accept') === 'accept';
 
-                case 'settlement':
-                case 'capture':
-                    $order->status = 'completed';
-                    $order->payment_status = 'paid';
-                    $order->payment_gateway_ref = $payload['transaction_id'];
-
-                    // Pastikan method reduceStock ada di Model Order
-                    $order->reduceStock();
-                    break;
-
-                case 'deny':
-                case 'cancel':
-                case 'expire':
-                    $order->status = 'cancelled';
-                    $order->payment_status = 'unpaid';
-                    break;
+            if (in_array($status, ['settlement', 'capture'], true) && $successful) {
+                $order->reduceStock();
+                $order->update([
+                    'status' => 'completed',
+                    'payment_status' => 'paid',
+                    'payment_gateway_ref' => $payload['transaction_id'],
+                ]);
+            } elseif (in_array($status, ['deny', 'cancel', 'expire'], true)) {
+                $order->update(['status' => 'cancelled']);
             }
 
-            $order->save();
-            DB::commit();
-
-            return response()->json(['message' => 'Webhook processed'], 200);
-        } catch (\Exception $e) {
-            DB::rollBack();
-            Log::error('Webhook Error: ' . $e->getMessage());
-            return response()->json(['error' => 'Server Error: ' . $e->getMessage()], 500);
-        }
+            return response()->json(['message' => 'Webhook processed']);
+        }, attempts: 3);
     }
 }

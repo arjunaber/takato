@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TAKATO - House</title>
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    @vite('resources/css/app.css')
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -18,30 +18,7 @@
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 
-    <script src="https://unpkg.com/@alpinejs/intersect@3.x.x/dist/cdn.min.js" defer></script>
-    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'house-bg': '#f8f9f0',
-                        'house-nav': '#4e3726',
-                        'house-text': '#737373',
-                        'house-gold': '#C5A059',
-                    },
-                    fontFamily: {
-                        'cinzel-dec': ['"Cinzel Decorative"', 'cursive'],
-                        'libre': ['"Libre Baskerville"', 'serif'],
-                        'hatton': ['"DM Serif Display"', 'serif'],
-                        'marcellus': ['"Marcellus"', 'serif'],
-                        'cinzel': ['"Cinzel"', 'serif'],
-                    }
-                }
-            }
-        }
-    </script>
+    @vite('resources/js/app.js')
 
     <style>
         /* --- SOLUSI ZOOM ~80-90% --- */
@@ -287,7 +264,6 @@
                     ];
                     this.startSlideshow();
 
-                    // Hide Loading Screen
                     setTimeout(() => {
                         this.isLoading = false;
                     }, 2500);
@@ -574,7 +550,9 @@
     <main>
         <section id="home" class="h-[100dvh] w-full relative overflow-hidden bg-black">
             <div class="w-full h-full relative">
-                <img src="standard 2.png" class="w-full h-full object-cover pointer-events-none select-none">
+                <img src="photos/house-1600.webp" srcset="photos/house-640.webp 640w, photos/house-1600.webp 1600w"
+                    sizes="100vw" fetchpriority="high" alt="Takato House"
+                    class="w-full h-full object-cover pointer-events-none select-none">
                 <div class="absolute inset-0 bg-black/40"></div>
             </div>
 
@@ -605,47 +583,47 @@
                 <div class="swiper swiperGallery w-full overflow-hidden rounded-sm">
                     <div class="swiper-wrapper">
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="house1.jpg"
+                            <img src="photos/house-gallery-1-800.webp" loading="lazy" decoding="async"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="house2.jpg"
+                            <img src="photos/house-gallery-2-800.webp" loading="lazy" decoding="async"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="house3.jpg"
+                            <img src="photos/house-gallery-3-800.webp" loading="lazy" decoding="async"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="house4.jpg"
+                            <img src="photos/house-gallery-4-800.webp" loading="lazy" decoding="async"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="house5.jpg"
+                            <img src="photos/house-gallery-5-800.webp" loading="lazy" decoding="async"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="house6.jpg"
+                            <img src="photos/house-gallery-6-800.webp" loading="lazy" decoding="async"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="house7.jpg"
+                            <img src="photos/house-gallery-7-800.webp" loading="lazy" decoding="async"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="house8.jpg"
+                            <img src="photos/house-gallery-8-800.webp" loading="lazy" decoding="async"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="house9.jpg"
+                            <img src="photos/house-gallery-9-800.webp" loading="lazy" decoding="async"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="house10.jpg"
+                            <img src="photos/house-gallery-10-800.webp" loading="lazy" decoding="async"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                         <div class="swiper-slide !w-full md:!w-[883px] aspect-[883/510] relative overflow-hidden">
-                            <img src="house11.jpg"
+                            <img src="photos/house-gallery-11-800.webp" loading="lazy" decoding="async"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         </div>
                     </div>
@@ -937,7 +915,7 @@
                     x-intersect:enter="$el.classList.add('is-visible')"
                     x-intersect:leave="$el.classList.remove('is-visible')">
                     <div class="absolute top-0 left-0 w-3/4 h-3/4 overflow-hidden z-0 rounded-sm">
-                        <img src="catering2 (1).jpg" class="w-full h-full object-cover opacity-90">
+                        <img src="photos/catering-850.webp" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-90">
                     </div>
                     <div
                         class="absolute bottom-0 right-4 md:right-16 w-2/3 h-2/3 overflow-hidden z-10 catering-img-shadow group rounded-sm">

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TAKATO - Luxury Sanctuary</title>
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    @vite('resources/css/app.css')
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,8 +15,7 @@
         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cinzel+Decorative:wght@400;700;900&family=Libre+Baskerville:wght@400;700&family=Marcellus&display=swap"
         rel="stylesheet">
 
-    <script src="https://unpkg.com/@alpinejs/intersect@3.x.x/dist/cdn.min.js" defer></script>
-    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    @vite('resources/js/app.js')
 
     <style>
         /* --- SOLUSI ZOOM 90% TAPI FOTO TETAP FULL --- */
@@ -88,14 +87,18 @@
 
         /* Mobile specific adjustments to prevent cut-off content */
         @media (max-width: 768px) {
+            .snap-container {
+                scroll-snap-type: none;
+            }
+
             .snap-section {
                 height: auto;
-                /* Allow auto height on mobile */
-                min-height: 100dvh;
                 padding-top: 4rem;
                 padding-bottom: 2rem;
-                overflow-y: auto;
-                /* Allow internal scrolling if content is huge */
+            }
+
+            .snap-section:not(:first-child) {
+                min-height: auto;
             }
         }
 
@@ -385,7 +388,8 @@
             x-intersect:enter="inView = true" x-intersect:leave="inView = false">
 
             <div class="absolute inset-0 z-0">
-                <img src="img2.jpg" alt="Takato Home" class="w-full h-full object-cover opacity-60">
+                <img src="photos/home-1600.webp" srcset="photos/home-640.webp 640w, photos/home-1600.webp 1600w"
+                    sizes="100vw" fetchpriority="high" alt="Takato Home" class="w-full h-full object-cover opacity-60">
                 <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/70"></div>
             </div>
 
@@ -450,7 +454,7 @@
 
                     <a href="/house" class="block w-full">
                         <div class="relative w-full h-[40vh] md:h-[70vh] overflow-hidden group mb-4 md:mb-6">
-                            <img src="standard 2.png"
+                            <img src="photos/house-640.webp" loading="lazy" decoding="async"
                                 class="w-full h-full object-cover transition-transform duration-[800ms] group-hover:scale-110">
                             <div
                                 class="absolute inset-0 bg-black/0 group-hover:bg-black transition-colors duration-500 z-10">
@@ -483,7 +487,7 @@
 
                     <a href="/restaurant" class="block w-full">
                         <div class="relative w-full h-[40vh] md:h-[70vh] overflow-hidden group mb-4 md:mb-6">
-                            <img src="standard.png"
+                            <img src="photos/coffee-850.webp" loading="lazy" decoding="async"
                                 onerror="this.src='https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1000&auto=format&fit=crop'"
                                 class="w-full h-full object-cover transition-transform duration-[800ms] group-hover:scale-110">
                             <div

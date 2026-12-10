@@ -14,7 +14,9 @@ return new class extends Migration
     {
         // Perintah SQL murni untuk mengubah kolom tanpa menghapus data
         // Kita menambahkan 'event' ke dalam daftar ENUM
-        DB::statement("ALTER TABLE grand_schedules MODIFY COLUMN status ENUM('available', 'booked', 'event') NOT NULL DEFAULT 'available'");
+        Schema::table('grand_schedules', function (Blueprint $table) {
+            $table->enum('status', ['available', 'booked', 'event'])->default('available')->change();
+        });
     }
 
     /**
@@ -26,6 +28,8 @@ return new class extends Migration
         DB::table('grand_schedules')->where('status', 'event')->update(['status' => 'available']);
 
         // Kembalikan ke definisi awal
-        DB::statement("ALTER TABLE grand_schedules MODIFY COLUMN status ENUM('available', 'booked') NOT NULL DEFAULT 'available'");
+        Schema::table('grand_schedules', function (Blueprint $table) {
+            $table->enum('status', ['available', 'booked'])->default('available')->change();
+        });
     }
 };

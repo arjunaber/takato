@@ -179,7 +179,7 @@
             overflow: hidden;
             width: 100%;
             max-width: 450px;
-            margin: 1rem;
+            margin: 1rem auto;
         }
 
         .form-side {
@@ -256,8 +256,26 @@
 
         /* RESPONSIVE */
         @media (max-width: 767.98px) {
+            body {
+                min-height: 100dvh;
+                height: auto;
+                padding-block: 12px;
+            }
+
+            .container {
+                width: 100%;
+                max-width: 100%;
+                min-width: 0;
+            }
+
+            .login-card {
+                min-width: 0;
+                width: 100%;
+            }
+
             .form-side {
                 padding: 2rem 1.5rem;
+                min-width: 0;
             }
 
             :root {

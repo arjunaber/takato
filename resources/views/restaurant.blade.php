@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TAKATO - Coffee & Kitchen</title>
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    @vite('resources/css/app.css')
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,8 +15,7 @@
         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cinzel+Decorative:wght@400;700;900&family=Libre+Baskerville:wght@400;700&family=Marcellus&family=Poppins:wght@400;600;700&display=swap"
         rel="stylesheet">
 
-    <script src="https://unpkg.com/@alpinejs/intersect@3.x.x/dist/cdn.min.js" defer></script>
-    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    @vite('resources/js/app.js')
 
     <style>
         /* --- ZOOM OUT 90% --- */
@@ -146,16 +145,23 @@
                 // ==========================================
                 // LOGIKA SLIDER HOME
                 // ==========================================
-                originalSlides: ['headercafe.png'],
+                originalSlides: ['photos/restaurant-1600.webp'],
+                virtualSlides: [],
+                activeIndex: 1,
+                slideInterval: null,
+                dragOffset: 0,
+                startX: 0,
+                isDragging: false,
+                transitionDuration: '0.5s',
 
                 // ==========================================
                 // LOGIKA SLIDER GALLERY
                 // ==========================================
                 galleryOriginalImages: [
-                    'Gallery 1.png',
-                    'Gallery 3.png',
-                    'Gallery 5.png',
-                    'Gallery 7.png',
+                    'photos/restaurant-gallery-1-800.webp',
+                    'photos/restaurant-gallery-3-800.webp',
+                    'photos/restaurant-gallery-5-800.webp',
+                    'photos/restaurant-gallery-7-800.webp',
                 ],
                 galleryVirtualSlides: [],
                 galleryActiveIndex: 3,
@@ -425,8 +431,9 @@
 
                     <template x-for="(slide, index) in virtualSlides" :key="index">
                         <div class="w-full h-full relative select-none flex-shrink-0" style="flex: 0 0 100%;">
-                            <img :src="slide" class="w-full h-full object-cover block pointer-events-none"
-                                draggable="false">
+                            <img :src="slide" srcset="photos/restaurant-640.webp 640w, photos/restaurant-1600.webp 1600w"
+                                sizes="100vw" fetchpriority="high" alt="Takato Coffee & Kitchen"
+                                class="w-full h-full object-cover block pointer-events-none" draggable="false">
                             <div class="absolute inset-0 bg-black/20"></div>
                         </div>
                     </template>
@@ -505,7 +512,8 @@
                     <template x-for="(img, index) in galleryVirtualSlides" :key="index">
                         <div class="shrink-0 h-full border-r border-white/50 relative select-none"
                             :class="isMobile ? 'w-full' : 'w-1/3'">
-                            <img :src="img" class="w-full h-full object-cover pointer-events-none block"
+                            <img :src="img" loading="lazy" decoding="async" alt=""
+                                class="w-full h-full object-cover pointer-events-none block"
                                 draggable="false">
                         </div>
                     </template>
@@ -589,7 +597,7 @@
 
                     <div
                         class="w-full md:w-1/2 relative border-b-2 md:border-b-0 md:border-r-4 border-black h-[250px] md:h-auto">
-                        <img src="samping rsvp.png" class="absolute inset-0 w-full h-full object-cover block">
+                        <img src="photos/rsvp-850.webp" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover block">
                     </div>
 
                     <div class="w-full md:w-1/2 bg-[#cb6843] relative flex flex-row items-stretch min-h-[200px]">

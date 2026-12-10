@@ -5,29 +5,26 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
-// // Determine if the application is in maintenance mode...
-// if (file_exists($maintenance = __DIR__ . '/storage/framework/maintenance.php')) {
-//     require $maintenance;
-// }
-
-// // Register the Composer autoloader...
-// require __DIR__ . '/../takato_app/vendor/autoload.php';
-
-// // Bootstrap Laravel and handle the request...
-// /** @var Application $app */
-// // PERUBAHAN #2: Menunjuk ke folder bootstrap di luar public_html
-// $app = require_once __DIR__ . '/../takato_app/bootstrap/app.php';
+$basePath = dirname(__DIR__);
+$storagePath = $basePath.'/storage';
+if (basename(__DIR__) === 'public_html') {
+    $basePath .= '/takato_app';
+    $storagePath = $basePath.'/storage';
+} elseif (basename($basePath) === 'public_html') {
+    $storagePath = dirname($basePath).'/takato_data/storage';
+}
 
 // Determine if the application is in maintenance mode...
-if (file_exists($maintenance = __DIR__ . '/../storage/framework/maintenance.php')) {
+if (is_file($maintenance = $storagePath . '/framework/maintenance.php')) {
     require $maintenance;
 }
 
 // Register the Composer autoloader...
-require __DIR__ . '/../vendor/autoload.php';
+require $basePath . '/vendor/autoload.php';
 
 // Bootstrap Laravel and handle the request...
 /** @var Application $app */
-$app = require_once __DIR__ . '/../bootstrap/app.php';
+$app = require_once $basePath . '/bootstrap/app.php';
+$app->usePublicPath(__DIR__);
 
 $app->handleRequest(Request::capture());
