@@ -116,6 +116,16 @@
             overflow: hidden;
         }
 
+        .swiper.experience-gallery {
+            height: auto;
+            aspect-ratio: 4 / 3;
+        }
+
+        .experience-gallery .swiper-wrapper {
+            position: absolute;
+            inset: 0;
+        }
+
         /* Custom Pagination for Experience Sliders */
         .swiper-pagination-bullet-active {
             background-color: #C5A059 !important;
@@ -771,7 +781,7 @@
 
                     <div class="flex flex-col text-left group min-w-0 lg:mt-24 items-center">
 
-                        <div class="swiper swiperWedding w-full h-[300px] relative rounded-sm mb-2 bg-gray-200">
+                        <div class="swiper swiperWedding experience-gallery relative overflow-hidden rounded-sm mb-2 bg-gray-200">
                             <div class="swiper-wrapper">
                                 <div class="swiper-slide">
                                     <img src="Wedding 1.png" class="w-full h-full object-cover">
@@ -868,7 +878,7 @@
 
                     <div class="flex flex-col text-left group min-w-0 lg:mt-24 items-center">
 
-                        <div class="swiper swiperGathering w-full h-[300px] relative rounded-sm mb-2 bg-gray-200">
+                        <div class="swiper swiperGathering experience-gallery relative overflow-hidden rounded-sm mb-2 bg-gray-200">
                             <div class="swiper-wrapper">
                                 <div class="swiper-slide">
                                     <img src="Gathering 1.jpeg" class="w-full h-full object-cover">

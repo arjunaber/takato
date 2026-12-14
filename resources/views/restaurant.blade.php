@@ -89,6 +89,42 @@
             height: auto;
         }
 
+        html:has(.menu-dialog[open]) {
+            overflow: hidden;
+        }
+
+        .menu-dialog {
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            margin: 0;
+            overflow: hidden;
+            background-color: var(--takato-beige);
+        }
+
+        .menu-dialog[open] {
+            display: grid;
+            grid-template-rows: auto minmax(0, 1fr);
+        }
+
+        .menu-dialog-view {
+            overflow: auto;
+            overscroll-behavior: contain;
+        }
+
+        .menu-dialog-image {
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .menu-dialog-view.is-zoomed .menu-dialog-image {
+            width: max(125%, 80rem);
+            max-width: none;
+            height: auto;
+        }
+
         /* --- LOADING SCREEN --- */
         #loading-screen {
             position: fixed;
@@ -138,6 +174,10 @@
                 mobileNavDropdownOpen: false,
                 isScrolled: false,
                 isLoading: true,
+                menuTitle: '',
+                menuImage: null,
+                menuZoomed: false,
+                menuScrollY: 0,
 
                 // Responsive Check
                 isMobile: window.innerWidth < 768,
@@ -206,6 +246,20 @@
                     window.addEventListener('resize', () => {
                         this.isMobile = window.innerWidth < 768;
                     });
+                },
+
+                openMenu(trigger) {
+                    this.menuTitle = trigger.dataset.menuTitle;
+                    this.menuImage = trigger.dataset.menuImage;
+                    this.menuScrollY = window.scrollY;
+                    trigger.focus({ preventScroll: true });
+                    this.$nextTick(() => this.$refs.menuDialog.showModal());
+                },
+
+                closeMenu() {
+                    this.$refs.menuDialog.close();
+                    window.scrollTo({ top: this.menuScrollY, behavior: 'instant' });
+                    this.menuZoomed = false;
                 },
 
                 // HOME FUNCTIONS
@@ -550,39 +604,38 @@
                     </h2>
                 </div>
 
-                <div
-                    class="relative w-full min-h-[25vh] md:min-h-[35vh] flex items-center justify-center bg-[#cb6843]">
-                    <div class="absolute left-1/2 top-0 bottom-0 w-1 md:w-2 bg-black -translate-x-1/2 z-20"></div>
-
-                    <div
-                        class="relative z-10 flex flex-row w-full max-w-5xl px-2 md:px-6 justify-center items-center text-white">
-                        <a href="menu.pdf" target="_blank"
-                            class="text-center group cursor-pointer flex-1 pr-2 md:pr-12 block mt-2">
-                            <h3
-                                class="font-poppins font-bold text-xl md:text-2xl underline decoration-2 decoration-white underline-offset-4 md:underline-offset-8 group-hover:text-[#f5f5dc] group-hover:decoration-[#f5f5dc] transition-all">
-                                FOOD
-                            </h3>
-                        </a>
-
-                        <div class="w-2 md:w-8"></div>
-
-                        <a href="menu.pdf" target="_blank"
-                            class="text-center group cursor-pointer flex-1 pl-2 md:pl-12 block mt-2">
-                            <h3
-                                class="font-poppins font-bold text-xl md:text-2xl underline decoration-2 decoration-white underline-offset-4 md:underline-offset-8 group-hover:text-[#f5f5dc] group-hover:decoration-[#f5f5dc] transition-all">
-                                DRINKS
-                            </h3>
-                        </a>
-                    </div>
-
-                    <div
-                        class="absolute bottom-2 md:bottom-4 left-0 w-full flex flex-col gap-1 items-center opacity-50">
-                        <div class="w-[95%] h-[1px] md:h-[2px] bg-white"></div>
-                        <div class="w-[95%] h-[1px] md:h-[2px] bg-white"></div>
-                        <div class="w-[95%] h-[1px] md:h-[2px] bg-white"></div>
-                    </div>
+                <div class="grid grid-cols-2 divide-x-2 md:divide-x-4 divide-black bg-[#cb6843] text-white">
+                    <button type="button" aria-haspopup="dialog" aria-controls="restaurant-menu-dialog"
+                        data-menu-title="Food Menu" data-menu-image="{{ asset('photos/menu-food.jpg') }}"
+                        @click="openMenu($el)"
+                        class="py-10 md:py-16 text-2xl font-bold underline underline-offset-4 hover:text-[#f5f5dc] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 transition-colors">
+                        FOOD
+                    </button>
+                    <button type="button" aria-haspopup="dialog" aria-controls="restaurant-menu-dialog"
+                        data-menu-title="Drinks Menu" data-menu-image="{{ asset('photos/menu-drinks.jpg') }}"
+                        @click="openMenu($el)"
+                        class="py-10 md:py-16 text-2xl font-bold underline underline-offset-4 hover:text-[#f5f5dc] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 transition-colors">
+                        DRINKS
+                    </button>
                 </div>
             </div>
+
+            <dialog id="restaurant-menu-dialog" class="menu-dialog" x-ref="menuDialog"
+                aria-labelledby="restaurant-menu-title" @cancel.prevent="closeMenu()">
+                <header class="flex items-center justify-between gap-2 bg-[#387a62] px-4 py-2 text-white">
+                    <h2 id="restaurant-menu-title" class="font-bold text-lg" x-text="menuTitle"></h2>
+                    <div class="flex items-center gap-2">
+                        <button type="button" class="px-3 py-2 text-sm underline underline-offset-4"
+                            @click="menuZoomed = !menuZoomed; $refs.menuView.scrollTo(0, 0)"
+                            x-text="menuZoomed ? 'Fit to screen' : 'Zoom in'"></button>
+                        <button type="button" autofocus class="px-3 py-2 text-sm font-bold border border-white rounded-sm"
+                            @click="closeMenu()">Close</button>
+                    </div>
+                </header>
+                <div class="menu-dialog-view" x-ref="menuView" :class="menuZoomed && 'is-zoomed'">
+                    <img class="menu-dialog-image" :src="menuImage" :alt="menuTitle + ' with items and prices'">
+                </div>
+            </dialog>
 
 
             <div class="flex flex-col w-full">
